@@ -344,3 +344,4 @@
 .note-kind { margin-top: var(--s2); padding: var(--s3); border-radius: var(--r); background: var(--primary-soft); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
 .disclaimer { margin-top: var(--s4); font-size: 12.5px; line-height: 1.5; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: var(--s3); }
 .seg button:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.field-err { color: #9b2c22; }

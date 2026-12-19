@@ -32,7 +32,7 @@ export async function api<T = unknown>(path: string, opts: RequestInit & { json?
   if (!res.ok) {
     const detail = (data as { detail?: unknown }).detail;
     const msg = typeof detail === "string" ? detail
-      : Array.isArray(detail) ? detail.map((d: { msg?: string }) => d.msg).join(", ")
+      : Array.isArray(detail) ? detail.map((d: { msg?: string }) => (d.msg ?? "").replace(/^Value error, /, "")).join(", ")
       : `Request failed (${res.status})`;
     if (res.status === 401 && token) tokenStore.set(null);
     throw new ApiError(res.status, msg);

@@ -3,25 +3,33 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 
 from .config import get_settings
 from .db import get_db
-from .security import create_token, current_user, hash_password, verify_password
+from .security import create_token, current_user, hash_password, password_problem, verify_password
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+def check_new_password(v: str) -> str:
+    if problem := password_problem(v):
+        raise ValueError(problem)
+    return v
 
 
 class RegisterIn(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     email: EmailStr
-    password: str = Field(min_length=6, max_length=128)
+    password: str
+
+    _pw = field_validator("password")(check_new_password)
 
 
 class LoginIn(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(max_length=512)  # no length rules here: a wrong password is just a 401
 
 
 def public_user(u: dict) -> dict:
