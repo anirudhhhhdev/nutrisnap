@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, Res
 from fastapi.concurrency import run_in_threadpool
 from PIL import Image
 
+from . import ratelimit
 from .config import get_settings
 from .db import get_db
 from .foods import by_id, catalogue, public_food
@@ -82,6 +83,10 @@ async def recognize(request: Request, image: UploadFile = File(...), multi: bool
                     user: dict = Depends(current_user)):
     rec = recognizer()
     s = get_settings()
+    # CLIP inference is the heaviest thing this server does: limit it per account and per address
+    lim = ratelimit.limiters()
+    ratelimit.check(lim.recognize_user, user["_id"], "You've recognised a lot of photos this hour.")
+    ratelimit.check(lim.recognize_ip, ratelimit.client_ip(request), "Too many photos from this network this hour.")
     limit = int(s.max_upload_mb * 1024 * 1024)
     if int(request.headers.get("content-length") or 0) > limit + 1024 * 64:
         raise HTTPException(413, f"Image is larger than {s.max_upload_mb:g} MB")

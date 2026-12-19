@@ -87,8 +87,9 @@ export type DayLog = {
 };
 
 export type Profile = {
+  targets_enabled?: boolean;
   age: number;
-  sex: "male" | "female";
+  sex: "male" | "female" | "unspecified";
   height_cm: number;
   weight_kg: number;
   activity: "sedentary" | "light" | "moderate" | "active" | "very_active";
@@ -102,9 +103,16 @@ export type Targets = Nutrients & {
   };
 };
 
+export type Eligibility = {
+  allowed_goals: Profile["goal"][];
+  notices: ("under_18" | "low_bmi" | "log_only")[];
+  bmi: number | null;
+};
+
 export type ProfileResp = {
   profile: Profile | null;
   targets: Targets | null;
+  eligibility?: Eligibility | null;
   activity_levels: { id: Profile["activity"]; factor: number; label: string }[];
 };
 

@@ -337,3 +337,11 @@
   .toasts { bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100% - 32px); }
 }
 .note-line.note-head { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 600; }
+
+/* ---------- profile safety notes (B1) ---------- */
+.check-row { display: flex; gap: var(--s2); align-items: center; font-size: 14.5px; cursor: pointer; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--primary); }
+.note-kind { margin-top: var(--s2); padding: var(--s3); border-radius: var(--r); background: var(--primary-soft); color: var(--ink); font-size: 13.5px; line-height: 1.5; }
+.disclaimer { margin-top: var(--s4); font-size: 12.5px; line-height: 1.5; color: var(--ink-2); border-top: 1px solid var(--line); padding-top: var(--s3); }
+.seg button:disabled { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.field-err { color: #9b2c22; }

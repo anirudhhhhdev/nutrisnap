@@ -31,8 +31,19 @@ class Settings(BaseSettings):
     max_upload_mb: float = 8.0
     onnx_threads: int = 2
     knn_memory_limit: int = 500
-    login_max_failures: int = 5
+    login_max_failures: int = 5         # per (IP, email) in the window -> 429
     login_window_seconds: int = 300
+    login_ip_max_failures: int = 30     # per IP across all emails, 15 minutes
+    login_backoff_max_s: int = 30       # per-email growing delay never exceeds this
+    register_per_hour: int = 5          # per IP
+    recognize_per_hour_user: int = 30
+    recognize_per_hour_ip: int = 60
+    demo_writes_per_hour: int = 30      # the shared demo account, all clients together
+
+    # Client IP (see app/ratelimit.client_ip). Off in development: forwarded headers are ignored.
+    trust_proxy: bool = False
+    proxy_hops: int = 1                 # Render appends one entry to X-Forwarded-For
+    proxy_secret: str = ""              # sent by the Vercel rewrite as X-Proxy-Secret
 
     jwt_secret_ephemeral: bool = False
 

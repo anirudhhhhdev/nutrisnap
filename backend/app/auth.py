@@ -1,27 +1,33 @@
-import time
-from collections import defaultdict, deque
 from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 
-from .config import get_settings
+from . import ratelimit
 from .db import get_db
-from .security import create_token, current_user, hash_password, verify_password
+from .security import create_token, current_user, hash_password, password_problem, verify_password
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+def check_new_password(v: str) -> str:
+    if problem := password_problem(v):
+        raise ValueError(problem)
+    return v
 
 
 class RegisterIn(BaseModel):
     name: str = Field(min_length=1, max_length=60)
     email: EmailStr
-    password: str = Field(min_length=6, max_length=128)
+    password: str
+
+    _pw = field_validator("password")(check_new_password)
 
 
 class LoginIn(BaseModel):
     email: EmailStr
-    password: str
+    password: str = Field(max_length=512)  # no length rules here: a wrong password is just a 401
 
 
 def public_user(u: dict) -> dict:
@@ -29,7 +35,8 @@ def public_user(u: dict) -> dict:
 
 
 @router.post("/register", status_code=201)
-async def register(body: RegisterIn):
+async def register(body: RegisterIn, request: Request):
+    ratelimit.check(ratelimit.limiters().register_ip, ratelimit.client_ip(request), "Too many sign-ups from this network.")
     doc = {
         "name": body.name.strip(),
         "email": body.email.lower(),
@@ -44,32 +51,29 @@ async def register(body: RegisterIn):
     return {"token": create_token(str(res.inserted_id)), "user": public_user(doc)}
 
 
-# In-memory failed-login limiter: per (client IP, email), sliding window. Good enough for a single
-# process; a multi-worker deployment would need a shared store (e.g. Redis).
-_failures: dict[tuple[str, str], deque] = defaultdict(deque)
-
-
-def _recent_failures(key: tuple[str, str]) -> deque:
-    s = get_settings()
-    q = _failures[key]
-    while q and q[0] < time.monotonic() - s.login_window_seconds:
-        q.popleft()
-    return q
-
-
 @router.post("/login")
 async def login(body: LoginIn, request: Request):
-    s = get_settings()
-    key = (request.client.host if request.client else "?", body.email.lower())
-    q = _recent_failures(key)
-    if len(q) >= s.login_max_failures:
-        retry = int(q[0] + s.login_window_seconds - time.monotonic()) + 1
-        raise HTTPException(429, f"Too many failed attempts. Try again in {retry} s.", headers={"Retry-After": str(retry)})
-    u = await get_db().users.find_one({"email": body.email.lower()})
+    """Three limits (docs/HOW_IT_WORKS.md, "Login protection"):
+    1. per (IP, email): 5 failures in 5 minutes -> 429 for that pair only;
+    2. per IP, any email: 30 failures in 15 minutes (one machine trying many accounts);
+    3. per email, any IP: after 5 failures each attempt waits 1, 2, 4 ... 30 s. A growing delay,
+       never a long lock, so a stranger can't lock the real owner out.
+    """
+    lim = ratelimit.limiters()
+    email = body.email.lower()
+    ip = ratelimit.client_ip(request)
+    for retry in (lim.login_ip_email.retry_after((ip, email)), lim.login_ip.retry_after(ip),
+                  lim.email_backoff.retry_after(email)):
+        if retry is not None:
+            raise ratelimit.too_many(retry, "Too many failed attempts.")
+    u = await get_db().users.find_one({"email": email})
     if not u or not verify_password(body.password, u["password_hash"]):
-        q.append(time.monotonic())
+        lim.login_ip_email.hit((ip, email))
+        lim.login_ip.hit(ip)
+        lim.email_backoff.fail(email)
         raise HTTPException(401, "Incorrect email or password")
-    _failures.pop(key, None)
+    lim.login_ip_email.reset((ip, email))
+    lim.email_backoff.reset(email)
     return {"token": create_token(str(u["_id"])), "user": public_user(u)}
 
 

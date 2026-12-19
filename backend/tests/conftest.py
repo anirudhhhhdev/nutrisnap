@@ -3,10 +3,14 @@ import uuid
 from pathlib import Path
 
 os.environ["MONGO_DB"] = f"test_nutrisnap_{uuid.uuid4().hex[:8]}"
+# every test client shares one address; individual tests lower these limits to test them
+for _k in ("REGISTER_PER_HOUR", "RECOGNIZE_PER_HOUR_USER", "RECOGNIZE_PER_HOUR_IP", "DEMO_WRITES_PER_HOUR"):
+    os.environ[_k] = "100000"
 
 import pytest
 from fastapi.testclient import TestClient
 
+from app import ratelimit
 from app.config import get_settings
 from app.main import app
 
@@ -21,7 +25,8 @@ def client():
     with TestClient(app) as c:
         yield c
     import pymongo
-    pymongo.MongoClient(get_settings().mongo_uri).drop_database(os.environ["MONGO_DB"])
+    with pymongo.MongoClient(get_settings().mongo_uri) as mc:
+        mc.drop_database(os.environ["MONGO_DB"])
 
 
 def _register(client) -> dict:
@@ -40,3 +45,11 @@ def auth_headers(client):
 def new_user(client):
     """A fresh user per test, for tests that need an empty diary."""
     return _register(client)
+
+
+@pytest.fixture(autouse=True)
+def fresh_rate_limits():
+    """Rate-limit state never leaks between tests."""
+    ratelimit.reset()
+    yield
+    ratelimit.reset()

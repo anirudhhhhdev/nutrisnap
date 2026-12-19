@@ -2,9 +2,11 @@ const TOKEN_KEY = "nutrisnap.token";
 
 export class ApiError extends Error {
   status: number;
-  constructor(status: number, message: string) {
+  retryAfter: number | null;
+  constructor(status: number, message: string, retryAfter: number | null = null) {
     super(message);
     this.status = status;
+    this.retryAfter = retryAfter;
   }
 }
 
@@ -32,10 +34,12 @@ export async function api<T = unknown>(path: string, opts: RequestInit & { json?
   if (!res.ok) {
     const detail = (data as { detail?: unknown }).detail;
     const msg = typeof detail === "string" ? detail
-      : Array.isArray(detail) ? detail.map((d: { msg?: string }) => d.msg).join(", ")
+      : Array.isArray(detail) ? detail.map((d: { msg?: string }) => (d.msg ?? "").replace(/^Value error, /, "")).join(", ")
+      : res.status === 429 ? "You're going a bit fast. Please wait a moment and try again."
       : `Request failed (${res.status})`;
     if (res.status === 401 && token) tokenStore.set(null);
-    throw new ApiError(res.status, msg);
+    const retry = Number(res.headers.get("Retry-After"));
+    throw new ApiError(res.status, msg, Number.isFinite(retry) && retry > 0 ? retry : null);
   }
   return data as T;
 }

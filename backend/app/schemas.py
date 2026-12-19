@@ -1,21 +1,31 @@
 from datetime import date as Date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 MealType = Literal["breakfast", "lunch", "snacks", "dinner"]
-Sex = Literal["male", "female"]
+Sex = Literal["male", "female", "unspecified"]  # unspecified = "prefer not to say"
 Activity = Literal["sedentary", "light", "moderate", "active", "very_active"]
 Goal = Literal["lose", "maintain", "gain"]
 
 
 class ProfileIn(BaseModel):
-    age: int = Field(ge=13, le=100)
-    sex: Sex
-    height_cm: float = Field(ge=120, le=230)
-    weight_kg: float = Field(ge=30, le=250)
-    activity: Activity
-    goal: Goal
+    """targets_enabled=False means "just logging": no body data needed and no calorie targets."""
+    targets_enabled: bool = True
+    age: int | None = Field(default=None, ge=13, le=100)
+    sex: Sex | None = None
+    height_cm: float | None = Field(default=None, ge=120, le=230)
+    weight_kg: float | None = Field(default=None, ge=30, le=250)
+    activity: Activity | None = None
+    goal: Goal | None = None
+
+    @model_validator(mode="after")
+    def complete_when_targets_on(self):
+        if self.targets_enabled:
+            missing = [k for k in ("age", "sex", "height_cm", "weight_kg", "activity", "goal") if getattr(self, k) is None]
+            if missing:
+                raise ValueError(f"To calculate targets we need: {', '.join(missing)}")
+        return self
 
 
 class MealIn(BaseModel):

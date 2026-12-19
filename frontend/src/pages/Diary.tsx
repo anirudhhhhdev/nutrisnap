@@ -140,7 +140,7 @@ export default function Diary() {
         <section className="day-summary" aria-label="Day summary">
           <KcalRing value={day?.totals.kcal ?? 0} target={targets?.kcal ?? null} />
           <MacroBars totals={day?.totals ?? { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 }} targets={targets} />
-          {!targets && <p className="xs muted"><Link to="/profile">Set up your profile</Link> to see targets.</p>}
+          {!targets && <p className="xs muted">No calorie target. <Link to="/profile">Profile</Link> lets you set one up or keep logging only.</p>}
         </section>
 
         <section className="notebook" aria-label="Meals">
