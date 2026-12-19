@@ -21,7 +21,8 @@ def client():
     with TestClient(app) as c:
         yield c
     import pymongo
-    pymongo.MongoClient(get_settings().mongo_uri).drop_database(os.environ["MONGO_DB"])
+    with pymongo.MongoClient(get_settings().mongo_uri) as mc:
+        mc.drop_database(os.environ["MONGO_DB"])
 
 
 def _register(client) -> dict:

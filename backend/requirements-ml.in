@@ -1,0 +1,8 @@
+# Training / evaluation extras (not needed to serve the app). Lock: requirements-ml.txt
+-c requirements.txt
+-r requirements.in
+scikit-learn
+pyarrow
+requests
+pyyaml
+matplotlib
