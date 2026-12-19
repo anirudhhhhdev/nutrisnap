@@ -7,9 +7,12 @@ import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { kcal } from "../lib/nutrition";
-import type { Profile as P, ProfileResp, Targets } from "../lib/types";
+import type { Eligibility, Profile as P, ProfileResp, Targets } from "../lib/types";
 
-const DEFAULTS: P = { age: 25, sex: "female", height_cm: 160, weight_kg: 60, activity: "light", goal: "maintain" };
+const DEFAULTS: P = { targets_enabled: true, age: 25, sex: "female", height_cm: 160, weight_kg: 60, activity: "light", goal: "maintain" };
+const SEXES: { key: P["sex"]; label: string }[] = [
+  { key: "female", label: "Female" }, { key: "male", label: "Male" }, { key: "unspecified", label: "Prefer not to say" },
+];
 const GOALS: { key: P["goal"]; label: string }[] = [
   { key: "lose", label: "Lose weight" }, { key: "maintain", label: "Maintain" }, { key: "gain", label: "Gain" },
 ];
@@ -20,6 +23,7 @@ export default function Profile() {
   const [form, setForm] = useState<P>(DEFAULTS);
   const [levels, setLevels] = useState<ProfileResp["activity_levels"]>([]);
   const [targets, setTargets] = useState<Targets | null>(null);
+  const [elig, setElig] = useState<Eligibility | null>(null);
   const [saved, setSaved] = useState(false);
   const [hasSaved, setHasSaved] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -32,21 +36,28 @@ export default function Profile() {
   useEffect(() => {
     api<ProfileResp>("/api/profile").then((r) => {
       setLevels(r.activity_levels);
-      if (r.profile) { setForm(r.profile); setHasSaved(true); }
+      if (r.profile) { setForm({ ...DEFAULTS, ...r.profile }); setHasSaved(true); }
       setTargets(r.targets);
+      setElig(r.eligibility ?? null);
     }).catch(() => setError("Couldn't load your profile."));
     api<{ items: typeof learned; total: number }>("/api/corrections").then((r) => { setLearned(r.items); setLearnedTotal(r.total ?? 0); }).catch(() => undefined);
   }, []);
 
   // live preview
-  const valid = form.age >= 13 && form.age <= 100 && form.height_cm >= 120 && form.height_cm <= 230 && form.weight_kg >= 30 && form.weight_kg <= 250;
+  const enabled = form.targets_enabled !== false;
+  const payload = enabled ? { ...form, targets_enabled: true } : { targets_enabled: false };
+  const valid = !enabled || (form.age >= 13 && form.age <= 100 && form.height_cm >= 120 && form.height_cm <= 230 && form.weight_kg >= 30 && form.weight_kg <= 250);
+  const key = JSON.stringify(payload);
   useEffect(() => {
     if (!valid) return;
     const t = setTimeout(() => {
-      api<{ targets: Targets }>("/api/profile/estimate", { method: "POST", json: form }).then((r) => setTargets(r.targets)).catch(() => undefined);
+      api<{ targets: Targets | null; eligibility: Eligibility }>("/api/profile/estimate", { method: "POST", json: JSON.parse(key) })
+        .then((r) => { setTargets(r.targets); setElig(r.eligibility); }).catch(() => undefined);
     }, 250);
     return () => clearTimeout(t);
-  }, [form, valid]);
+  }, [key, valid]);
+  const allowed = elig?.allowed_goals ?? ["lose", "maintain", "gain"];
+  const goalOk = !enabled || allowed.includes(form.goal);
 
   const set = <K extends keyof P>(k: K, v: P[K]) => { setForm((f) => ({ ...f, [k]: v })); setSaved(false); };
   const num = (k: "age" | "height_cm" | "weight_kg") => (e: React.ChangeEvent<HTMLInputElement>) => set(k, Number(e.target.value));
@@ -55,8 +66,8 @@ export default function Profile() {
     e.preventDefault();
     setBusy(true); setError(null);
     try {
-      const r = await api<ProfileResp>("/api/profile", { method: "PUT", json: form });
-      setTargets(r.targets); setSaved(true);
+      const r = await api<ProfileResp>("/api/profile", { method: "PUT", json: payload });
+      setTargets(r.targets); setElig(r.eligibility ?? null); setSaved(true);
       const first = !user?.has_profile;
       setHasSaved(true);
       await refresh();
@@ -89,6 +100,11 @@ export default function Profile() {
 
       <div className="profile-grid">
         <form className="panel profile-form" onSubmit={submit}>
+          <label className="check-row">
+            <input type="checkbox" checked={!enabled} onChange={(e) => set("targets_enabled", !e.target.checked)} name="log_only" />
+            <span>I don’t want calorie targets, just logging</span>
+          </label>
+          {enabled && <>
           <div className="row3">
             <label className="field"><span>Age</span>
               <div className="input-suffix"><input className="input num" type="number" min={13} max={100} value={form.age} onChange={num("age")} name="age" required /><em>yrs</em></div>
@@ -101,11 +117,12 @@ export default function Profile() {
             </label>
           </div>
           <div className="field"><span id="sex-l">Sex (for the BMR formula)</span>
-            <div className="seg" role="group" aria-labelledby="sex-l">
-              {(["female", "male"] as const).map((s) => (
-                <button type="button" key={s} aria-pressed={form.sex === s} onClick={() => set("sex", s)}>{s === "female" ? "Female" : "Male"}</button>
+            <div className="seg block" role="group" aria-labelledby="sex-l">
+              {SEXES.map((s) => (
+                <button type="button" key={s.key} aria-pressed={form.sex === s.key} onClick={() => set("sex", s.key)}>{s.label}</button>
               ))}
             </div>
+            {form.sex === "unspecified" && <p className="xs muted">The formula has one number for men (+5) and one for women (−161). We use the average of the two (−78), so your estimate sits between them.</p>}
           </div>
           <label className="field"><span>Activity</span>
             <select className="select" value={form.activity} name="activity" onChange={(e) => set("activity", e.target.value as P["activity"])}>
@@ -117,12 +134,26 @@ export default function Profile() {
           <div className="field"><span id="goal-l">Goal</span>
             <div className="seg block" role="group" aria-labelledby="goal-l">
               {GOALS.map((g) => (
-                <button type="button" key={g.key} aria-pressed={form.goal === g.key} onClick={() => set("goal", g.key)}>{g.label}</button>
+                <button type="button" key={g.key} aria-pressed={form.goal === g.key} disabled={!allowed.includes(g.key)}
+                  onClick={() => set("goal", g.key)}>{g.label}</button>
               ))}
             </div>
+            {elig?.notices.includes("under_18") && (
+              <p className="note-kind" role="note" data-testid="note-under-18">
+                Calorie targets are made for adults, so we don’t give them to anyone under 18. Growing bodies need enough energy.
+                You can still log what you eat. If you’re thinking about your weight, please talk to a parent or a doctor.
+              </p>
+            )}
+            {elig?.notices.includes("low_bmi") && (
+              <p className="note-kind" role="note" data-testid="note-low-bmi">
+                Your BMI is {elig.bmi}, which is below the healthy range (18.5), so we don’t offer a weight-loss goal.
+                If you’d like help with your weight, a doctor or dietitian is the best person to ask.
+              </p>
+            )}
           </div>
+          </>}
           {error && <div className="alert alert-error" role="alert"><AlertTriangle aria-hidden="true" />{error}</div>}
-          <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !valid} data-testid="save-profile">
+          <button className="btn btn-primary btn-lg" type="submit" disabled={busy || !valid || !goalOk} data-testid="save-profile">
             {saved ? <><Check aria-hidden="true" /> Saved</> : hasSaved ? "Update targets" : "Save and start logging"}
           </button>
         </form>
@@ -147,11 +178,18 @@ export default function Profile() {
                   <code>= {kcal(targets.kcal)} kcal (rounded)</code></span></li>
                 <li><span className="step">Macros</span><span>Protein {b.protein_rule}; fat {b.fat_rule}; carbs {b.carbs_rule}; fibre {b.fibre_rule}.</span></li>
               </ol>
-              <p className="xs faint">Estimates for healthy adults, not medical advice. Food values are approximate (IFCT 2017 / USDA).</p>
             </>
+          ) : !enabled ? (
+            <p className="muted">Targets are off. You can log meals and see totals; switch targets on here any time.</p>
+          ) : elig && !goalOk ? (
+            <p className="muted">No calorie target for this choice. See the note next to the goals.</p>
           ) : (
             <p className="muted">Fill in the form to see your numbers.</p>
           )}
+          <p className="disclaimer" data-testid="medical-disclaimer">
+            Not medical advice. These are rough estimates for healthy adults. If you’re pregnant, have a medical condition
+            or a history of disordered eating, please talk to a professional before following any calorie target.
+          </p>
         </section>
       </div>
 

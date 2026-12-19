@@ -13,7 +13,12 @@ ACTIVITY = {
 GOAL_DELTA = {"lose": -500, "maintain": 0, "gain": 300}
 PROTEIN_G_PER_KG = {"lose": 1.6, "maintain": 1.2, "gain": 1.6}
 FAT_SHARE = 0.25
-MIN_KCAL = {"male": 1500, "female": 1200}
+# Calorie floors for a "lose" goal. "unspecified" uses the higher, more cautious floor.
+MIN_KCAL = {"male": 1500, "female": 1200, "unspecified": 1500}
+# Mifflin-St Jeor sex constant. "Prefer not to say" uses the mean of the two published constants.
+SEX_CONSTANT = {"male": 5, "female": -161, "unspecified": (5 - 161) / 2}
+ADULT_AGE = 18        # Mifflin-St Jeor was derived from adults (19-78 y); no targets for minors
+UNDERWEIGHT_BMI = 18.5  # WHO cut-off; below it we never offer weight loss
 
 
 def grams_for(food: dict, serving_label: str, quantity: float) -> float:
@@ -31,24 +36,52 @@ def nutrients_for(food: dict, grams: float) -> dict:
 
 
 def bmr_mifflin(sex: str, weight_kg: float, height_cm: float, age: int) -> float:
-    """Mifflin-St Jeor (1990): 10W + 6.25H - 5A + s, s = +5 (male) / -161 (female)."""
-    s = 5 if sex == "male" else -161
-    return 10 * weight_kg + 6.25 * height_cm - 5 * age + s
+    """Mifflin-St Jeor (1990): 10W + 6.25H - 5A + s, s = +5 (male) / -161 (female) / -78 (unspecified)."""
+    return 10 * weight_kg + 6.25 * height_cm - 5 * age + SEX_CONSTANT[sex]
 
 
-def targets(profile: dict) -> dict:
+def bmi(weight_kg: float, height_cm: float) -> float:
+    return weight_kg / (height_cm / 100) ** 2
+
+
+def eligibility(profile: dict) -> dict:
+    """Which goals this profile may choose, and why some are not offered.
+
+    - targets switched off: no goals, logging only
+    - under 18: no calorie targets at all (the formula is for adults; talk to a parent or doctor)
+    - BMI under 18.5: no weight-loss goal
+    """
+    if not profile.get("targets_enabled", True):
+        return {"allowed_goals": [], "notices": ["log_only"], "bmi": None}
+    notices: list[str] = []
+    b = round(bmi(profile["weight_kg"], profile["height_cm"]), 1)
+    if profile["age"] < ADULT_AGE:
+        return {"allowed_goals": [], "notices": ["under_18"], "bmi": b}
+    allowed = list(GOAL_DELTA)
+    if b < UNDERWEIGHT_BMI:
+        allowed.remove("lose")
+        notices.append("low_bmi")
+    return {"allowed_goals": allowed, "notices": notices, "bmi": b}
+
+
+def targets(profile: dict) -> dict | None:
+    """Daily targets, or None when the profile may not have them (see `eligibility`)."""
+    if profile.get("goal") not in eligibility(profile)["allowed_goals"]:
+        return None
     sex, w, h, a = profile["sex"], profile["weight_kg"], profile["height_cm"], profile["age"]
     goal, activity = profile["goal"], profile["activity"]
     bmr = bmr_mifflin(sex, w, h, a)
     factor = ACTIVITY[activity][0]
     tdee = bmr * factor
-    kcal = max(tdee + GOAL_DELTA[goal], MIN_KCAL[sex])
+    # The floor stops a deficit going too low, but never lifts the target above maintenance.
+    kcal = max(tdee + GOAL_DELTA[goal], min(MIN_KCAL[sex], tdee))
     kcal = round(kcal / 10) * 10
     protein = round(PROTEIN_G_PER_KG[goal] * w)
     fat = round(kcal * FAT_SHARE / 9)
     carbs = max(0, round((kcal - protein * 4 - fat * 9) / 4))
     fibre = round(kcal / 1000 * 14)
-    s = "+ 5" if sex == "male" else "- 161"
+    c = SEX_CONSTANT[sex]
+    s = f"+ {c:g}" if c >= 0 else f"- {-c:g}"
     return {
         "kcal": kcal, "protein": protein, "carbs": carbs, "fat": fat, "fibre": fibre,
         "breakdown": {
