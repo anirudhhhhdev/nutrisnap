@@ -21,7 +21,10 @@ RUN python -m scripts.download_models \
 RUN useradd --create-home --uid 10001 app && chown -R app /app
 USER app
 
-ENV ENV=production
+ENV ENV=production \
+    TRUST_PROXY=true
 EXPOSE 8000
-# Render sets $PORT. Proxy headers are trusted so rate limiting sees the client IP.
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# Render sets $PORT. uvicorn's own proxy-header handling is off (--no-proxy-headers): with
+# --forwarded-allow-ips='*' it trusted the client-controlled leftmost X-Forwarded-For entry, which let
+# anyone reset the login rate limit. app/ratelimit.client_ip reads only the entries Render/Vercel add.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-proxy-headers"]
