@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { api, tokenStore } from "./api";
+import { api, ApiError, tokenStore } from "./api";
 
 export type User = { id: string; name: string; email: string; has_profile: boolean };
 type AuthResp = { token: string; user: User };
@@ -21,7 +21,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!tokenStore.get()) { setLoading(false); return; }
-    api<User>("/api/auth/me").then(setUser).catch(() => tokenStore.set(null)).finally(() => setLoading(false));
+    // Only a 401 means the session is bad. A 503 or a network error (e.g. the free server is still
+    // waking up) must not log the user out; api() retries those, and the token is kept.
+    api<User>("/api/auth/me").then(setUser)
+      .catch((e) => { if (e instanceof ApiError && e.status === 401) tokenStore.set(null); })
+      .finally(() => setLoading(false));
   }, []);
 
   const finish = (r: AuthResp) => { tokenStore.set(r.token); setUser(r.user); };

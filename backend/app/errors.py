@@ -4,6 +4,7 @@ import logging
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from pymongo.errors import PyMongoError
 
 log = logging.getLogger(__name__)
 
@@ -21,6 +22,12 @@ def install(app: FastAPI) -> None:
     async def validation_error(_: Request, exc: RequestValidationError):
         errors = [{"loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors()]
         return JSONResponse({"detail": errors, "code": "validation_error"}, status_code=422)
+
+    @app.exception_handler(PyMongoError)
+    async def db_error(_: Request, exc: PyMongoError):
+        log.warning("database error: %s", type(exc).__name__)
+        return JSONResponse({"detail": "The database is unavailable. Please try again shortly.", "code": "unavailable"},
+                            status_code=503)
 
     @app.exception_handler(Exception)
     async def unhandled(_: Request, exc: Exception):

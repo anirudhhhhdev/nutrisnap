@@ -3,8 +3,10 @@ from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
 from bson import ObjectId
+from bson.errors import InvalidId
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from pymongo.errors import PyMongoError
 
 from .config import get_settings
 from .db import get_db
@@ -48,9 +50,14 @@ async def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bear
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Not authenticated")
     try:
         payload = jwt.decode(creds.credentials, get_settings().jwt_secret, algorithms=["HS256"])
-        user = await get_db().users.find_one({"_id": ObjectId(payload["sub"])})
-    except Exception:
-        user = None
+        uid = ObjectId(payload["sub"])
+    except (jwt.PyJWTError, KeyError, TypeError, InvalidId):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired session")
+    try:
+        user = await get_db().users.find_one({"_id": uid})
+    except PyMongoError:
+        # the database is down: that is our problem, not a bad session, so don't log the user out
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The database is unavailable. Please try again shortly.")
     if not user:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired session")
     return user

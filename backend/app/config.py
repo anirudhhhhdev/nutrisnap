@@ -44,6 +44,7 @@ class Settings(BaseSettings):
     trust_proxy: bool = False
     proxy_hops: int = 1                 # Render appends one entry to X-Forwarded-For
     proxy_secret: str = ""              # sent by the Vercel rewrite as X-Proxy-Secret
+    admin_token: str = ""               # X-Admin-Token shows /api/health details in production
 
     jwt_secret_ephemeral: bool = False
 
