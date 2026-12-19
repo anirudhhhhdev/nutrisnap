@@ -136,8 +136,16 @@ def reset() -> None:
     _limiters = None
 
 
+def human_wait(seconds: int) -> str:
+    if seconds < 60:
+        return f"{seconds} s"
+    minutes = math.ceil(seconds / 60)
+    return "1 minute" if minutes == 1 else f"{minutes} minutes"
+
+
 def too_many(retry: int, message: str) -> HTTPException:
-    return HTTPException(429, f"{message} Try again in {retry} s.", headers={"Retry-After": str(retry)})
+    """429 with Retry-After (seconds) and a message a person can read."""
+    return HTTPException(429, f"{message} Please try again in {human_wait(retry)}.", headers={"Retry-After": str(retry)})
 
 
 def check(limiter: SlidingWindow, key: Hashable, message: str) -> None:

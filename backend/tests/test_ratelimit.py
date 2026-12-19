@@ -154,3 +154,8 @@ def test_register_is_limited_per_ip(client, proxied, monkeypatch):
     r = client.post("/api/auth/register", headers={"X-Forwarded-For": "203.0.113.51"},
                     json={"name": "R", "email": f"r{uuid.uuid4().hex[:8]}@example.com", "password": "goodpass123"})
     assert r.status_code == 201
+
+
+def test_human_wait():
+    from app.ratelimit import human_wait
+    assert human_wait(5) == "5 s" and human_wait(60) == "1 minute" and human_wait(1234) == "21 minutes"
