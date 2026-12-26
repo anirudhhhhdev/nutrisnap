@@ -5,6 +5,7 @@ extend-exclude = ["frontend"]
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = [
+  "E741",  # short names like l are fine in numeric code
   "B008",  # Depends(...) in a default argument is the documented FastAPI style
   "B904",  # HTTPException raised inside except: the original error is not shown to users anyway
   "B905",  # zip() without strict=
@@ -12,7 +13,7 @@ ignore = [
 
 [lint.per-file-ignores]
 "experiments/**" = ["E402", "E501", "E702", "E741", "B023"]  # research scripts that set sys.path first
-"backend/tests/**" = ["E501"]
+"backend/tests/**" = ["E402", "E501"]  # conftest sets env vars before importing the app
 "e2e/**" = ["E501"]
 [lint.isort]
 known-first-party = ["app", "ml", "scripts", "tests"]

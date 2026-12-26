@@ -137,7 +137,7 @@ async def usual_portion(food_id: str = Query(max_length=60), user: dict = Depend
                                      {"serving_label": 1, "quantity": 1, "size": 1}).sort("created_at", -1).limit(20).to_list(20)
     if not docs:
         return {"usual": None}
-    counts = Counter((d["serving_label"], d["quantity"], d.get("size", "medium")) for d in docs)  # keeps newest-first order for ties
+    counts = Counter((d["serving_label"], d["quantity"], d.get("size", "medium")) for d in docs)  # ties: newest first
     (label, qty, size), n = counts.most_common(1)[0]
     return {"usual": {"serving_label": label, "quantity": qty, "size": size, "times": n}}
 
@@ -160,7 +160,8 @@ async def update_meal(meal_id: str, body: MealPatch, user: dict = Depends(writer
         if label is None:
             raise HTTPException(422, "Pick a serving size for the new food")
         # an unchanged custom food uses the copy stored in the meal
-        food = m["custom_food"] if food_id == m["food_id"] and m.get("custom_food") else await resolve_food(food_id, user)
+        same_custom = food_id == m["food_id"] and m.get("custom_food")
+        food = m["custom_food"] if same_custom else await resolve_food(food_id, user)
         upd.update(computed_fields(food, label, changes.get("quantity", m["quantity"]),
                                    changes.get("size", m.get("size", "medium"))))
     if not upd:

@@ -71,8 +71,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 errors.install(app)
-for r in (auth.router, account.router, foods.router, custom_foods.router, recognize.router, meals.router, profile.router, trends.router):
-    app.include_router(r)
+for module in (auth, account, foods, custom_foods, recognize, meals, profile, trends):
+    app.include_router(module.router)
 
 
 def is_admin(request: Request) -> bool:
