@@ -48,7 +48,7 @@ async def register(body: RegisterIn, request: Request):
     except DuplicateKeyError:
         raise HTTPException(409, "An account with this email already exists")
     doc["_id"] = res.inserted_id
-    return {"token": create_token(str(res.inserted_id)), "user": public_user(doc)}
+    return {"token": create_token(doc), "user": public_user(doc)}
 
 
 @router.post("/login")
@@ -74,7 +74,7 @@ async def login(body: LoginIn, request: Request):
         raise HTTPException(401, "Incorrect email or password")
     lim.login_ip_email.reset((ip, email))
     lim.email_backoff.reset(email)
-    return {"token": create_token(str(u["_id"])), "user": public_user(u)}
+    return {"token": create_token(u), "user": public_user(u)}
 
 
 @router.get("/me")

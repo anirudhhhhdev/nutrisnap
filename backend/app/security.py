@@ -39,10 +39,12 @@ def verify_password(password: str, hashed: str) -> bool:
         return False
 
 
-def create_token(user_id: str) -> str:
+def create_token(user: dict) -> str:
+    """`tv` is the user's token_version. Raising it in the database revokes every older token."""
     s = get_settings()
     exp = datetime.now(timezone.utc) + timedelta(minutes=s.jwt_expire_minutes)
-    return jwt.encode({"sub": user_id, "exp": exp}, s.jwt_secret, algorithm="HS256")
+    return jwt.encode({"sub": str(user["_id"]), "tv": user.get("token_version", 0), "exp": exp},
+                      s.jwt_secret, algorithm="HS256")
 
 
 async def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bearer)) -> dict:
@@ -58,6 +60,7 @@ async def current_user(creds: HTTPAuthorizationCredentials | None = Depends(bear
     except PyMongoError:
         # the database is down: that is our problem, not a bad session, so don't log the user out
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The database is unavailable. Please try again shortly.")
-    if not user:
+    # tokens issued before token_version existed have no "tv" and count as version 0
+    if not user or payload.get("tv", 0) != user.get("token_version", 0):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid or expired session")
     return user

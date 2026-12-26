@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 
-from . import auth, errors, foods, meals, profile, ratelimit, recognize, trends
+from . import account, auth, errors, foods, meals, profile, ratelimit, recognize, trends
 from .config import get_settings
 from .db import close_client, ensure_indexes, get_db
 
@@ -71,7 +71,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 errors.install(app)
-for r in (auth.router, foods.router, recognize.router, meals.router, profile.router, trends.router):
+for r in (auth.router, account.router, foods.router, recognize.router, meals.router, profile.router, trends.router):
     app.include_router(r)
 
 
