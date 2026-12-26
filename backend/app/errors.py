@@ -9,7 +9,7 @@ from starlette.exceptions import HTTPException  # the base class: also covers un
 
 log = logging.getLogger(__name__)
 
-# keep in sync with the API section of docs/API.md
+# keep in sync with the table in docs/API.md
 CODES = {400: "bad_request", 401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed", 409: "conflict",
          413: "payload_too_large", 415: "unsupported_media_type",
          422: "validation_error", 429: "rate_limited", 503: "unavailable"}
