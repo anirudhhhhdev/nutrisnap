@@ -8,7 +8,7 @@ describe("api() errors", () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response(
       JSON.stringify({ detail: "Too many photos. Please try again in 3 minutes.", code: "rate_limited" }),
       { status: 429, headers: { "Retry-After": "170" } }));
-    const err = await api("/api/recognize").catch((e) => e);
+    const err = (await api("/api/recognize").catch((e: unknown) => e)) as ApiError;
     expect(err).toBeInstanceOf(ApiError);
     expect(err.message).toMatch(/3 minutes/);
     expect(err.retryAfter).toBe(170);
@@ -16,7 +16,7 @@ describe("api() errors", () => {
 
   it("has a friendly fallback for a bare 429", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("", { status: 429 }));
-    const err = await api("/api/x").catch((e) => e);
+    const err = (await api("/api/x").catch((e: unknown) => e)) as ApiError;
     expect(err.message).toMatch(/wait a moment/);
   });
 });
