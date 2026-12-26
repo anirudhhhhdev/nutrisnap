@@ -1,8 +1,8 @@
-import { BadgeCheck, CircleDashed } from "lucide-react";
+import { BadgeCheck, CircleDashed, PenLine } from "lucide-react";
 import type { Food } from "../lib/types";
 
 /** Shows where a food's nutrition numbers come from. Unverified estimates must look different. */
-export default function NutritionSource({ food, compact }: { food: Pick<Food, "verified" | "source" | "source_id" | "source_url" | "source_note">; compact?: boolean }) {
+export default function NutritionSource({ food, compact }: { food: Pick<Food, "custom" | "verified" | "source" | "source_id" | "source_url" | "source_note">; compact?: boolean }) {
   if (food.verified) {
     const id = food.source_id?.replace("fdc:", "") ?? "";
     return (
@@ -15,6 +15,7 @@ export default function NutritionSource({ food, compact }: { food: Pick<Food, "v
       </span>
     );
   }
+  if (food.custom) return <span className="src src-own" data-testid="nutrition-source"><PenLine aria-hidden="true" /><span>Your own numbers</span></span>;
   return (
     <span className="src src-estimate" data-testid="nutrition-source" title={food.source}>
       <CircleDashed aria-hidden="true" />

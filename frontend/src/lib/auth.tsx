@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
 import { api, ApiError, tokenStore } from "./api";
 
 export type User = { id: string; name: string; email: string; has_profile: boolean };
@@ -17,10 +18,10 @@ const Ctx = createContext<AuthCtx | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !!tokenStore.get());
 
   useEffect(() => {
-    if (!tokenStore.get()) { setLoading(false); return; }
+    if (!tokenStore.get()) return;
     // Only a 401 means the session is bad. A 503 or a network error (e.g. the free server is still
     // waking up) must not log the user out; api() retries those, and the token is kept.
     api<User>("/api/auth/me").then(setUser)
@@ -35,7 +36,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = useCallback(async (name: string, email: string, password: string) => {
     finish(await api<AuthResp>("/api/auth/register", { method: "POST", json: { name, email, password } }));
   }, []);
-  const logout = useCallback(() => { tokenStore.set(null); setUser(null); }, []);
+  const navigate = useNavigate();
+  const logout = useCallback(() => { navigate("/"); tokenStore.set(null); setUser(null); }, [navigate]);
   const refresh = useCallback(async () => { setUser(await api<User>("/api/auth/me")); }, []);
 
   return <Ctx.Provider value={{ user, loading, login, register, logout, refresh }}>{children}</Ctx.Provider>;

@@ -1,5 +1,6 @@
 import { AlertTriangle, Check, LogOut } from "lucide-react";
 import { Link } from "react-router-dom";
+import AccountPanel from "../components/AccountPanel";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { useToast } from "../components/Toast";
 import { useEffect, useState } from "react";
@@ -197,7 +198,7 @@ export default function Profile() {
         <div className="panel-head"><h2>Personalisation and privacy</h2></div>
         <p className="small muted">
           When you pick a different dish than our first guess, we keep that photo’s CLIP embedding (512 numbers, not the photo) with the dish you chose.
-          Similar photos later lean towards your answer. Only your account uses it. <Link to="/model">More about the model</Link>
+          Similar photos later lean towards your answer. Only your account uses it. <Link to="/model">More about the model</Link> · <Link to="/privacy">Privacy</Link>
         </p>
         {learned.length > 0 ? (
           <>
@@ -210,6 +211,7 @@ export default function Profile() {
           </>
         ) : <p className="small faint">Nothing stored yet.</p>}
       </section>
+      <AccountPanel />
       <ConfirmDialog open={forgetting} title="Delete learned corrections?"
         body="Your future photos will be scored by the base model only. Your diary is not affected."
         confirmLabel="Delete" onConfirm={forget} onCancel={() => setForgetting(false)} />

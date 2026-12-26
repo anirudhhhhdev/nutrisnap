@@ -51,4 +51,4 @@ def test_usual_portion(client, new_user):
     for q in (3, 2, 3):
         client.post("/api/meals", headers=new_user, json={"food_id": "roti", "date": "2026-03-10", "meal_type": "lunch",
                                                           "serving_label": "1 roti", "quantity": q})
-    assert usual() == {"serving_label": "1 roti", "quantity": 3, "times": 2}
+    assert usual() == {"serving_label": "1 roti", "quantity": 3, "size": "medium", "times": 2}

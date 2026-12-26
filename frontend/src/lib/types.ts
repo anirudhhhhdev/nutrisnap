@@ -1,14 +1,19 @@
 export type NutrientKey = "kcal" | "protein" | "carbs" | "fat" | "fibre";
 export type Nutrients = Record<NutrientKey, number>;
+/** A value the user didn't give for their own food is null: unknown, never guessed. */
+export type MaybeNutrients = { kcal: number } & Record<Exclude<NutrientKey, "kcal">, number | null>;
+export type Size = "small" | "medium" | "large";
 export type MealType = "breakfast" | "lunch" | "snacks" | "dinner";
-export type Serving = { label: string; grams: number };
+export type Serving = { label: string; grams: number | null };
 
 export type Food = {
   id: string;
   name: string;
-  cuisine: "indian" | "global";
+  cuisine: "indian" | "global" | "custom";
   category: string;
-  per100g: Nutrients;
+  per100g: MaybeNutrients | null;
+  per_serving?: MaybeNutrients;
+  custom?: boolean;
   servings: Serving[];
   aliases: string[];
   source: string;
@@ -22,11 +27,11 @@ export type Food = {
 export type Candidate = { food: Food; confidence: number; zero_shot: number };
 
 export type Recognition = {
-  photo_id: string;
+  photo_id: string | null;
   candidates: Candidate[];
   not_food: boolean;
   food_score: number;
-  also_detected: { food: Food; confidence: number }[];
+  also_detected: { food: Food; confidence: number; box?: [number, number, number, number] }[];
   personalized: boolean;
   personal_weight: number;
   suggested_meal_type: MealType;
@@ -72,11 +77,13 @@ export type Meal = {
   food_name: string;
   serving_label: string;
   quantity: number;
-  grams: number;
-  nutrients: Nutrients;
+  size?: Size;
+  grams: number | null;
+  nutrients: MaybeNutrients;
   photo_id: string | null;
   servings: Serving[];
   nutrition_verified?: boolean;
+  custom_food?: Food | null;
   created_at: string;
 };
 
@@ -129,3 +136,5 @@ export type Trends = {
   top_foods: { food_id: string; name: string; count: number; kcal: number }[];
   by_meal_type: Partial<Record<MealType, number>>;
 };
+
+export type Usual = { serving_label: string; quantity: number; size: Size; times: number };

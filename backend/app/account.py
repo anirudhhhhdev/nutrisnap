@@ -76,7 +76,7 @@ def csv_safe(value):
     return "'" + value if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
 
 
-MEAL_FIELDS = ("date", "meal_type", "food_id", "food_name", "serving_label", "quantity", "grams")
+MEAL_FIELDS = ("date", "meal_type", "food_id", "food_name", "serving_label", "quantity", "size", "grams")
 
 
 @router.get("/export")

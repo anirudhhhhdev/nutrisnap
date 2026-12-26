@@ -42,7 +42,7 @@ def login(page: Page, email: str, password: str) -> None:
 def test_full_journey():
     email = f"e2e_{uuid.uuid4().hex[:8]}@example.com"
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=os.environ.get("E2E_CHROMIUM") or None)
         ctx = browser.new_context(viewport={"width": 1440, "height": 900})
         page = ctx.new_page()
         errors: list[str] = []
@@ -108,6 +108,32 @@ def test_full_journey():
         expect(row.get_by_test_id("meal-kcal")).to_have_text("665")
         expect(row).to_contain_text("2.5 × 1 slice · 250 g")
 
+        # 5b. a second dish from the same photo, by drawing a box
+        page.get_by_role("link", name="Snap").first.click()
+        page.get_by_test_id("file-input").set_input_files(str(photo("pizza/pizza_1.jpg", "pizza.jpg")))
+        page.get_by_role("button", name="Add another item from this photo").click(timeout=30000)
+        area = page.locator(".region-area").bounding_box()
+        page.mouse.move(area["x"] + 20, area["y"] + 20)
+        page.mouse.down()
+        page.mouse.move(area["x"] + area["width"] * 0.6, area["y"] + area["height"] * 0.6, steps=5)
+        page.mouse.up()
+        page.get_by_role("button", name="Recognise this part").click()
+        expect(page.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)
+
+        # 5c. a food that isn't in the list, with typed calories; size changes the numbers
+        page.get_by_label("Search foods").fill("Nani's special")
+        page.get_by_role("button", name=re.compile("with my own calories")).click()
+        page.get_by_label("Calories (kcal)").fill("200")
+        page.get_by_role("button", name="Save food").click()
+        expect(page.get_by_test_id("picked-food")).to_have_text("Nani's special")
+        expect(page.get_by_test_id("portion-kcal")).to_have_text("200")
+        page.get_by_label("Search foods").fill("roti")
+        page.get_by_role("option", name=re.compile("Roti")).first.click()
+        expect(page.get_by_test_id("kcal-range")).to_be_visible()
+        medium = page.get_by_test_id("portion-kcal").inner_text()
+        page.get_by_role("button", name="Small").click()
+        expect(page.get_by_test_id("portion-kcal")).not_to_have_text(medium)
+
         # 6. trends renders with that day
         page.get_by_role("link", name="Trends").first.click()
         expect(page.get_by_test_id("avg-kcal")).to_contain_text("665")
@@ -134,16 +160,17 @@ def test_full_journey():
 
         # 7. screenshots with the seeded demo account (a month of data)
         page.get_by_role("button", name="Sign out").click()
-        page.get_by_role("button", name="Use demo account").click()
-        expect(page.get_by_label("Email")).to_have_value("demo@nutrisnap.app")
-        page.get_by_role("button", name="Sign in").click()
+        expect(page.get_by_role("heading", name="Photograph your meal.")).to_be_visible()  # landing page
+        shot(page, "landing-desktop")
+        page.get_by_role("button", name="Try the demo").click()
         expect(page.get_by_role("heading", name="What’s on your plate?")).to_be_visible()
-        expect(page.get_by_role("note")).to_contain_text("generated sample data")
+        expect(page.get_by_role("note")).to_contain_text("resets automatically")
         # a Commons butter-chicken photo the model is unsure about (confidence ~0.23, below the threshold)
-        page.get_by_test_id("file-input").set_input_files(str(photo("butter-chicken/butter-chicken_2.jpg", "dosa.jpg")))
-        expect(page.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)
-        expect(page.get_by_test_id("result-state")).to_be_visible()
-        shot(page, "snap-uncertain-desktop")
+        if (TESTSET / "butter-chicken/butter-chicken_2.jpg").exists():  # fetched by `python -m ml.fetch_testset`
+            page.get_by_test_id("file-input").set_input_files(str(photo("butter-chicken/butter-chicken_2.jpg", "pizza.jpg")))
+            expect(page.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)
+            expect(page.get_by_test_id("result-state")).to_be_visible()
+            shot(page, "snap-uncertain-desktop")
         page.get_by_role("link", name="Diary").first.click()
         page.get_by_role("button", name="Previous day").click()
         expect(page.get_by_test_id("meal-row").first).to_be_visible()
@@ -155,10 +182,26 @@ def test_full_journey():
         assert not errors, errors
         ctx.close()
 
+        # 7b. a guest can try one photo without an account, and the public pages fit a phone
+        g = browser.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        gp = g.new_page()
+        for path in ("/privacy", "/login", "/register", "/model", "/"):
+            gp.goto(BASE + path)
+            gp.wait_for_load_state("networkidle")
+            assert gp.evaluate("document.documentElement.scrollWidth") <= 375, path
+        shot(gp, "landing-mobile")
+        gp.get_by_test_id("guest-input").set_input_files(str(FIXTURES / "dosa.jpg"))
+        expect(gp.locator(".guest-list li")).to_have_count(5, timeout=30000)
+        g.close()
+
         # 8. mobile (375 px): snap result, diary, trends
         m = browser.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True, has_touch=True)
         mp = m.new_page()
         login(mp, "demo@nutrisnap.app", "demo1234")
+        for path in ("/profile", "/model", "/diary", "/trends", "/"):
+            mp.goto(BASE + path)
+            mp.wait_for_load_state("networkidle")
+            assert mp.evaluate("document.documentElement.scrollWidth") <= 375, path
         assert mp.evaluate("document.documentElement.scrollWidth") <= 375
         mp.get_by_test_id("file-input").set_input_files(str(photo("pani-puri/pani-puri_6.jpg", "pizza.jpg")))
         expect(mp.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)

@@ -1,19 +1,20 @@
 import { MACROS, fmt, kcal } from "../lib/nutrition";
-import type { Nutrients } from "../lib/types";
+import type { MaybeNutrients, Nutrients } from "../lib/types";
 
 /** Compact readout for a single food/portion. */
-export function NutrientReadout({ n, estimated }: { n: Nutrients; estimated?: boolean }) {
+export function NutrientReadout({ n, estimated, range }: { n: MaybeNutrients; estimated?: boolean; range?: [number, number] | null }) {
   return (
     <div className={`readout ${estimated ? "estimated" : ""}`} aria-live="polite">
       <div className="readout-kcal">
         <span className="num big">{estimated && <span className="approx" aria-label="approximately">≈</span>}<span data-testid="portion-kcal">{kcal(n.kcal)}</span></span>
         <span className="muted">kcal</span>
+        {range && <span className="xs muted num" data-testid="kcal-range">≈ {kcal(range[0])}–{kcal(range[1])} kcal</span>}
       </div>
       <dl className="readout-macros">
         {MACROS.map((m) => (
           <div key={m.key} className={`rm rm-${m.key}`}>
             <dt>{m.label}</dt>
-            <dd className="num">{fmt(n[m.key])}<small> g</small></dd>
+            <dd className="num">{n[m.key] === null ? <span title="You didn’t enter this">–</span> : <>{fmt(n[m.key])}<small> g</small></>}</dd>
           </div>
         ))}
       </dl>

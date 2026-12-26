@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field, model_validator
 MealType = Literal["breakfast", "lunch", "snacks", "dinner"]
 Sex = Literal["male", "female", "unspecified"]  # unspecified = "prefer not to say"
 Activity = Literal["sedentary", "light", "moderate", "active", "very_active"]
+Size = Literal["small", "medium", "large"]
 Goal = Literal["lose", "maintain", "gain"]
 
 
@@ -34,6 +35,7 @@ class MealIn(BaseModel):
     meal_type: MealType
     serving_label: str = Field(min_length=1, max_length=40)
     quantity: float = Field(gt=0, le=2000)
+    size: Size = "medium"
     photo_id: str | None = Field(default=None, max_length=40)
 
 
@@ -42,4 +44,5 @@ class MealPatch(BaseModel):
     meal_type: MealType | None = None
     serving_label: str | None = Field(default=None, min_length=1, max_length=40)
     quantity: float | None = Field(default=None, gt=0, le=2000)
+    size: Size | None = None
     date: Date | None = None

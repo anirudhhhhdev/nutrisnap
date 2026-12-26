@@ -1,6 +1,8 @@
 import { BarChart3, BookOpen, Camera, Cpu, LogOut, UserRound } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../lib/auth";
+import { DEMO_EMAIL } from "../lib/demo";
+import Footer from "./Footer";
 import { Wordmark } from "./Logo";
 
 const NAV = [
@@ -11,12 +13,11 @@ const NAV = [
   { to: "/model", label: "Model", icon: Cpu },
 ];
 
-export const DEMO_EMAIL = "demo@nutrisnap.app";
-
 export default function Shell() {
   const { user, logout } = useAuth();
   return (
     <div className="shell">
+      <a className="skip" href="#main">Skip to content</a>
       <aside className="sidebar">
         <div className="sidebar-top"><Wordmark /></div>
         <nav className="side-nav" aria-label="Main">
@@ -41,13 +42,14 @@ export default function Shell() {
       <header className="mobile-top">
         <Wordmark />
       </header>
-      <main className="main" id="main">
+      <main className="main" id="main" tabIndex={-1}>
         {user?.email === DEMO_EMAIL && (
           <p className="demo-banner" role="note">
-            Demo account — the meals and trends here are generated sample data, not a real person’s log.
+            Demo account – resets automatically. The meals are generated sample data, and photos you add aren’t saved.
           </p>
         )}
         <Outlet />
+        <Footer />
       </main>
       <nav className="tabbar" aria-label="Main">
         {NAV.map(({ to, label, icon: Icon, end }) => (

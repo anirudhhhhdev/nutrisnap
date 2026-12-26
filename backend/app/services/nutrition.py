@@ -21,6 +21,11 @@ ADULT_AGE = 18        # Mifflin-St Jeor was derived from adults (19-78 y); no ta
 UNDERWEIGHT_BMI = 18.5  # WHO cut-off; below it we never offer weight loss
 
 
+# Rule of thumb, not a measurement: a "small" serving is 25% lighter and a "large" one 25% heavier than
+# the listed serving. The UI shows the same +-25% as a range, because serving weights are estimates.
+SIZE_FACTOR = {"small": 0.75, "medium": 1.0, "large": 1.25}
+
+
 def grams_for(food: dict, serving_label: str, quantity: float) -> float | None:
     """None only for a custom food whose serving weight the user doesn't know."""
     if serving_label == "gram" and food.get("per100g"):
@@ -36,9 +41,11 @@ def nutrients_for(food: dict, grams: float) -> dict:
     return {k: round(food["per100g"][k] * f, 1) for k in NUTRIENTS}
 
 
-def portion_nutrients(food: dict, serving_label: str, quantity: float) -> dict:
+def portion_nutrients(food: dict, serving_label: str, quantity: float, size: str = "medium") -> dict:
     """Nutrients for a portion. A custom food's own serving uses the numbers the user typed; a value
     they left out stays None rather than being guessed."""
+    if serving_label != "gram":
+        quantity = quantity * SIZE_FACTOR[size]
     if food.get("custom") and serving_label != "gram":
         return {k: None if v is None else round(v * quantity, 1) for k, v in food["per_serving"].items()}
     f = grams_for(food, serving_label, quantity) / 100.0

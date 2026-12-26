@@ -41,6 +41,17 @@ def test_create_list_update_delete(client, new_user):
     assert len(day["groups"][1]["items"]) == 1
 
 
+def test_small_and_large_sizes(client, new_user):
+    m = add(client, new_user, size="small").json()
+    assert m["size"] == "small" and m["grams"] == 60 and m["nutrients"]["kcal"] == kcal("roti", 60)
+    r = client.patch(f"/api/meals/{m['id']}", json={"size": "large"}, headers=new_user).json()
+    assert r["grams"] == 100 and r["quantity"] == 2 and r["nutrients"]["kcal"] == kcal("roti", 100)
+    # weighed in grams: size is ignored
+    g = add(client, new_user, serving_label="gram", quantity=100, size="large").json()
+    assert g["size"] == "medium" and g["grams"] == 100
+    assert add(client, new_user, size="huge").status_code == 422
+
+
 def test_validation(client, auth_headers):
     h = auth_headers
     assert add(client, h, serving_label="1 bucket").status_code == 422

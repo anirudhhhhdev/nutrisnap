@@ -82,8 +82,7 @@ export default function Trends() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setError(null);
-    api<T>(`/api/trends?days=${days}&end=${today()}`).then(setData)
+    api<T>(`/api/trends?days=${days}&end=${today()}`).then((d) => { setData(d); setError(null); })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load trends."));
   }, [days]);
 

@@ -11,7 +11,7 @@ from .demo import is_demo, writer
 from .foods import by_id
 from .schemas import MealIn, MealPatch
 from .security import current_user
-from .services.nutrition import NUTRIENTS, grams_for, portion_nutrients
+from .services.nutrition import NUTRIENTS, SIZE_FACTOR, grams_for, portion_nutrients
 
 router = APIRouter(prefix="/api/meals", tags=["meals"])
 MEAL_ORDER = ["breakfast", "lunch", "snacks", "dinner"]
@@ -36,7 +36,7 @@ def meal_out(m: dict) -> dict:
     return {
         "id": str(m["_id"]), "date": m["date"], "meal_type": m["meal_type"],
         "food_id": m["food_id"], "food_name": m["food_name"],
-        "serving_label": m["serving_label"], "quantity": m["quantity"], "grams": m["grams"],
+        "serving_label": m["serving_label"], "quantity": m["quantity"], "size": m.get("size", "medium"), "grams": m["grams"],
         "nutrients": m["nutrients"], "photo_id": photo_id_out(m),
         "servings": food.get("servings", []),
         "nutrition_verified": bool(food.get("verified")),
@@ -45,9 +45,11 @@ def meal_out(m: dict) -> dict:
     }
 
 
-def computed_fields(food: dict, serving_label: str, quantity: float) -> dict:
+def computed_fields(food: dict, serving_label: str, quantity: float, size: str = "medium") -> dict:
+    if serving_label == "gram":
+        size = "medium"  # weighed in grams: a size makes no sense
     try:
-        grams = grams_for(food, serving_label, quantity)
+        grams = grams_for(food, serving_label, quantity * SIZE_FACTOR[size])
     except ValueError as e:
         raise HTTPException(422, str(e))
     if grams is not None and grams > 3000:
@@ -55,7 +57,8 @@ def computed_fields(food: dict, serving_label: str, quantity: float) -> dict:
     if quantity > 100 and serving_label != "gram":
         raise HTTPException(422, "That's more than 100 servings - check the quantity")
     return {"food_id": food["id"], "food_name": food["name"], "serving_label": serving_label,
-            "quantity": quantity, "grams": grams, "nutrients": portion_nutrients(food, serving_label, quantity),
+            "quantity": quantity, "size": size, "grams": grams,
+            "nutrients": portion_nutrients(food, serving_label, quantity, size),
             "custom_food": food if food.get("custom") else None}
 
 
@@ -79,7 +82,7 @@ async def record_correction(user: dict, photo: dict, food_id: str) -> None:
 async def create_meal(body: MealIn, user: dict = Depends(writer)):
     db = get_db()
     doc = {"user_id": user["_id"], "date": body.date.isoformat(), "meal_type": body.meal_type,
-           **computed_fields(await resolve_food(body.food_id, user), body.serving_label, body.quantity),
+           **computed_fields(await resolve_food(body.food_id, user), body.serving_label, body.quantity, body.size),
            "source": "search", "created_at": datetime.now(timezone.utc)}
     if body.photo_id:
         pid = oid(body.photo_id, "photo")
@@ -130,12 +133,12 @@ async def history(limit: int = Query(20, ge=1, le=100), before: str | None = Que
 async def usual_portion(food_id: str = Query(max_length=60), user: dict = Depends(current_user)):
     """The portion this user logs most often for a food (last 20 times; ties go to the most recent)."""
     docs = await get_db().meals.find({"user_id": user["_id"], "food_id": food_id},
-                                     {"serving_label": 1, "quantity": 1}).sort("created_at", -1).limit(20).to_list(20)
+                                     {"serving_label": 1, "quantity": 1, "size": 1}).sort("created_at", -1).limit(20).to_list(20)
     if not docs:
         return {"usual": None}
-    counts = Counter((d["serving_label"], d["quantity"]) for d in docs)  # keeps newest-first order for ties
-    (label, qty), n = counts.most_common(1)[0]
-    return {"usual": {"serving_label": label, "quantity": qty, "times": n}}
+    counts = Counter((d["serving_label"], d["quantity"], d.get("size", "medium")) for d in docs)  # keeps newest-first order for ties
+    (label, qty, size), n = counts.most_common(1)[0]
+    return {"usual": {"serving_label": label, "quantity": qty, "size": size, "times": n}}
 
 
 @router.patch("/{meal_id}")
@@ -150,14 +153,15 @@ async def update_meal(meal_id: str, body: MealPatch, user: dict = Depends(writer
         upd["meal_type"] = changes["meal_type"]
     if "date" in changes:
         upd["date"] = changes["date"].isoformat()
-    if {"food_id", "serving_label", "quantity"} & changes.keys():
+    if {"food_id", "serving_label", "quantity", "size"} & changes.keys():
         food_id = changes.get("food_id", m["food_id"])
         label = changes.get("serving_label", m["serving_label"] if food_id == m["food_id"] else None)
         if label is None:
             raise HTTPException(422, "Pick a serving size for the new food")
         # an unchanged custom food uses the copy stored in the meal
         food = m["custom_food"] if food_id == m["food_id"] and m.get("custom_food") else await resolve_food(food_id, user)
-        upd.update(computed_fields(food, label, changes.get("quantity", m["quantity"])))
+        upd.update(computed_fields(food, label, changes.get("quantity", m["quantity"]),
+                                   changes.get("size", m.get("size", "medium"))))
     if not upd:
         return meal_out(m)
     await db.meals.update_one({"_id": m["_id"]}, {"$set": upd})
