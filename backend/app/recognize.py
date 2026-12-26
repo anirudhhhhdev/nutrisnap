@@ -2,7 +2,7 @@ import asyncio
 import io
 import logging
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import numpy as np
 from bson import Binary
@@ -95,7 +95,7 @@ async def run_model(rec: FoodRecognizer, data: bytes, multi: bool, memory):
         return await asyncio.wait_for(run_in_threadpool(analyse_sync, rec, data, multi, memory), timeout=INFERENCE_TIMEOUT_S)
     except ImageRejected as e:
         raise HTTPException(e.status, str(e))
-    except asyncio.TimeoutError:
+    except TimeoutError:
         raise HTTPException(503, "The model took too long on this image. Try a smaller photo.")
 
 
@@ -150,7 +150,7 @@ async def recognize(request: Request, image: UploadFile = File(...), multi: bool
 
     t0 = time.perf_counter()
     _, a, thumb = await run_model(rec, data, multi, memory)
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     photo = {"user_id": user["_id"], "top": [rec.ids[i] for i in a.order], "created_at": now,
              "expires_at": now + PHOTO_LIFETIME}
     if not is_demo(user):  # everyone shares the demo login, so a photo stored there would be visible to strangers

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field, field_validator
@@ -41,7 +41,7 @@ async def register(body: RegisterIn, request: Request):
         "name": body.name.strip(),
         "email": body.email.lower(),
         "password_hash": hash_password(body.password),
-        "created_at": datetime.now(timezone.utc),
+        "created_at": datetime.now(UTC),
     }
     try:
         res = await get_db().users.insert_one(doc)

@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import bcrypt
 import jwt
@@ -42,7 +42,7 @@ def verify_password(password: str, hashed: str) -> bool:
 def create_token(user: dict) -> str:
     """`tv` is the user's token_version. Raising it in the database revokes every older token."""
     s = get_settings()
-    exp = datetime.now(timezone.utc) + timedelta(minutes=s.jwt_expire_minutes)
+    exp = datetime.now(UTC) + timedelta(minutes=s.jwt_expire_minutes)
     return jwt.encode({"sub": str(user["_id"]), "tv": user.get("token_version", 0), "exp": exp},
                       s.jwt_secret, algorithm="HS256")
 

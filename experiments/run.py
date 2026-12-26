@@ -21,7 +21,7 @@ import random
 import subprocess
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
@@ -31,12 +31,21 @@ ROOT = Path(__file__).resolve().parents[1]
 BACKEND = ROOT / "backend"
 sys.path.insert(0, str(BACKEND))
 
-from app.ml.calibration import (apply_temperature, brier_top1, coverage_curve, fit_temperature, nll,  # noqa: E402
-                                pick_threshold, reliability, softmax, top1)
+from app.ml.calibration import (  # noqa: E402
+    apply_temperature,
+    brier_top1,
+    coverage_curve,
+    fit_temperature,
+    nll,
+    pick_threshold,
+    reliability,
+    softmax,
+    top1,
+)
 from app.ml.clip_model import LOGIT_SCALE, ClipEncoder, labels_from_foods  # noqa: E402
 from app.ml.personalize import blend, knn_probs  # noqa: E402
 from app.ml.pipeline import hybrid  # noqa: E402
-from app.ml.probe import LinearProbe, train_probe  # noqa: E402
+from app.ml.probe import train_probe  # noqa: E402
 from ml.datasets import PROCESSED  # noqa: E402
 from ml.embeddings import embed_rows, load_set  # noqa: E402
 
@@ -79,7 +88,7 @@ def main() -> None:
     seed = cfg["seed"]
     rng = np.random.default_rng(seed)
     random.seed(seed)
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     run_id = f"{started:%Y-%m-%d}_{cfg['run_name']}"
     out = ROOT / "experiments" / "results" / run_id
     out.mkdir(parents=True, exist_ok=True)
@@ -351,7 +360,7 @@ def main() -> None:
     manifest = json.loads((PROCESSED / "manifest.json").read_text()) if (PROCESSED / "manifest.json").exists() else {}
     metrics = {
         "run_id": run_id, "started_at": started.isoformat(timespec="seconds"),
-        "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seed": seed,
+        "finished_at": datetime.now(UTC).isoformat(timespec="seconds"), "seed": seed,
         "data": {"splits": {"train": len(tr), "val": len(va), "test": len(te)},
                  "classes": len(set(cls)), "probe_classes": len(probe_classes), "food_list_size": len(ids),
                  "ood_commons": {"food": int(ood_food.sum()), "non_food": int((~ood_food).sum())},

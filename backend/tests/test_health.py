@@ -1,7 +1,6 @@
 """A11: public health shows only the status; startup survives a database outage; DB errors are 503, not 401."""
 import time
 
-import pytest
 from fastapi.testclient import TestClient
 from pymongo.errors import ServerSelectionTimeoutError
 

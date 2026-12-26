@@ -1,5 +1,6 @@
 from collections import Counter
-from datetime import date as Date, datetime, timezone
+from datetime import UTC, datetime
+from datetime import date as Date
 
 from bson import ObjectId
 from bson.errors import InvalidId
@@ -27,7 +28,7 @@ def oid(value: str, what: str = "meal") -> ObjectId:
 def photo_id_out(m: dict) -> str | None:
     """Photos are deleted 24 hours after upload, so don't point the UI at one that is gone."""
     exp = m.get("photo_expires_at")
-    return str(m["photo_id"]) if m.get("photo_id") and (exp is None or exp > datetime.now(timezone.utc)) else None
+    return str(m["photo_id"]) if m.get("photo_id") and (exp is None or exp > datetime.now(UTC)) else None
 
 
 def meal_out(m: dict) -> dict:
@@ -74,7 +75,7 @@ async def record_correction(user: dict, photo: dict, food_id: str) -> None:
     await db.corrections.update_one(
         {"user_id": user_id, "photo_id": photo["_id"]},
         {"$set": {"food_id": food_id, "embedding": photo["embedding"], "predicted": (photo.get("top") or [None])[0],
-                  "created_at": datetime.now(timezone.utc)}},
+                  "created_at": datetime.now(UTC)}},
         upsert=True)
 
 
@@ -83,7 +84,7 @@ async def create_meal(body: MealIn, user: dict = Depends(writer)):
     db = get_db()
     doc = {"user_id": user["_id"], "date": body.date.isoformat(), "meal_type": body.meal_type,
            **computed_fields(await resolve_food(body.food_id, user), body.serving_label, body.quantity, body.size),
-           "source": "search", "created_at": datetime.now(timezone.utc)}
+           "source": "search", "created_at": datetime.now(UTC)}
     if body.photo_id:
         pid = oid(body.photo_id, "photo")
         photo = await db.photos.find_one({"_id": pid, "user_id": user["_id"]}, {"thumb": 0})

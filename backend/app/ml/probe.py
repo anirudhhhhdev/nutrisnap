@@ -33,7 +33,7 @@ class LinearProbe:
         path.with_suffix(".json").write_text(json.dumps(self.card, indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: Path) -> "LinearProbe":
+    def load(cls, path: Path) -> LinearProbe:
         z = np.load(path)
         card_path = path.with_suffix(".json")
         card = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else {}

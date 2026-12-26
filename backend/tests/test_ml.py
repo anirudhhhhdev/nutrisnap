@@ -4,7 +4,8 @@ from PIL import Image
 
 from app.ml.calibration import softmax
 from app.ml.personalize import MAX_ALPHA, blend, knn_probs
-from app.ml.preprocess import MEAN, STD, clip_tensor as preprocess, crops
+from app.ml.preprocess import MEAN, STD, crops
+from app.ml.preprocess import clip_tensor as preprocess
 
 
 def test_preprocess_shape_and_normalisation():

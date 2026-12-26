@@ -43,7 +43,7 @@ class TipAdapter:
 
     @classmethod
     def build(cls, text_weights: np.ndarray, train_emb: np.ndarray, train_labels: np.ndarray,
-              alpha: float = 1.0, beta: float = 5.5) -> "TipAdapter":
+              alpha: float = 1.0, beta: float = 5.5) -> TipAdapter:
         C = text_weights.shape[0]
         labels = np.asarray(train_labels, dtype=int)
         if labels.size and (labels.min() < 0 or labels.max() >= C):

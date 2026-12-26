@@ -11,15 +11,13 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 
-from data import BACKEND, ROOT, load
-
 from app.ml.calibration import fit_temperature, reliability, softmax, top1  # noqa: E402
-from app.ml.clip_model import (BASELINE_TEMPLATE, ENSEMBLE_TEMPLATES, LOGIT_SCALE, ClipEncoder,  # noqa: E402
-                               labels_from_foods, l2n)
+from app.ml.clip_model import BASELINE_TEMPLATE, ENSEMBLE_TEMPLATES, LOGIT_SCALE, ClipEncoder, l2n, labels_from_foods  # noqa: E402
+from data import BACKEND, ROOT, load
 from ml.embeddings import embed_rows, load_set  # noqa: E402
 
 MD = BACKEND / "models"
@@ -48,7 +46,7 @@ def architecture() -> dict:
 
 
 def main() -> None:
-    out = ROOT / "experiments" / "results" / f"{datetime.now(timezone.utc):%Y-%m-%d}_clip_explain"
+    out = ROOT / "experiments" / "results" / f"{datetime.now(UTC):%Y-%m-%d}_clip_explain"
     out.mkdir(parents=True, exist_ok=True)
     foods = json.loads((BACKEND / "data" / "foods.json").read_text(encoding="utf-8"))["foods"]
     enc = ClipEncoder(MD, labels_from_foods(foods), MD / "cache")

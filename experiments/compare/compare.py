@@ -27,17 +27,26 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-from data import BACKEND, ROOT, load
-
 from app.ml.adapter import TipAdapter, search_alpha_beta  # noqa: E402
-from app.ml.calibration import (apply_temperature, aurc, entropy, fit_temperature, margin, nll,  # noqa: E402
-                                pick_threshold, reliability, softmax, top1)
+from app.ml.calibration import (  # noqa: E402
+    apply_temperature,
+    aurc,
+    entropy,
+    fit_temperature,
+    margin,
+    nll,
+    pick_threshold,
+    reliability,
+    softmax,
+    top1,
+)
 from app.ml.clip_model import LOGIT_SCALE, ClipEncoder, labels_from_foods  # noqa: E402
+from data import BACKEND, ROOT, load
 from ml.embeddings import embed_rows  # noqa: E402
 
 NAMES = {
@@ -62,7 +71,9 @@ def fp32_label_matrix(enc: ClipEncoder) -> np.ndarray | None:
     """Same 7-prompt ensemble, embedded with the fp32 text tower (models/optim/text_model.onnx,
     downloaded by onnx_bench.py). The app's label matrix uses the int8 text tower."""
     import hashlib
+
     import onnxruntime as ort
+
     from app.ml.clip_model import EOS, MAX_TOKENS, l2n
     path = BACKEND / "models" / "optim" / "text_model.onnx"
     if not path.exists():
@@ -104,7 +115,7 @@ def main() -> None:
     ap.add_argument("--run", default=None)
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args()
-    run = args.run or f"{datetime.now(timezone.utc):%Y-%m-%d}_compare"
+    run = args.run or f"{datetime.now(UTC):%Y-%m-%d}_compare"
     out = ROOT / "experiments" / "results" / run
     cnn_dir = out / "cnn"
 
@@ -319,7 +330,7 @@ def main() -> None:
     # ------------------------------------------------ write + plots
     out.mkdir(parents=True, exist_ok=True)
     clean = {k: {kk: vv for kk, vv in v.items() if not kk.startswith("_")} for k, v in results.items()}
-    metrics = {"run_id": run, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "seed": args.seed,
+    metrics = {"run_id": run, "created_at": datetime.now(UTC).isoformat(timespec="seconds"), "seed": args.seed,
                "data": {"classes": C, "train": len(d.train.y), "val": len(d.val.y), "test": len(d.test.y),
                         "unseen_photos_seen_classes": int(seen.sum()),
                         "test_photos_duplicating_train_or_val": int((~dedup).sum()), "unseen_photos_new_classes": int(unseen_cls.sum()),

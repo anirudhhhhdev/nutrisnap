@@ -4,7 +4,7 @@ Password reset by email is not implemented: it needs an email provider."""
 import csv
 import io
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -98,7 +98,7 @@ async def export(format: Literal["json", "csv"] = Query("json"), user: dict = De
         custom = [{k: v for k, v in d.items() if k not in ("_id", "user_id", "created_at")}
                   async for d in db.custom_foods.find({"user_id": user["_id"]})]
         body = json.dumps({
-            "exported_at": datetime.now(timezone.utc).isoformat(),
+            "exported_at": datetime.now(UTC).isoformat(),
             "account": {"name": user["name"], "email": user["email"], "created_at": user["created_at"].isoformat()},
             "profile": user.get("profile"), "meals": meals,
             "corrections": corrections, "custom_foods": custom,

@@ -3,7 +3,7 @@
 Only calories are required. Anything the user leaves out is stored as null ("not known") and never
 filled in with a guess; daily totals simply skip it.
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Response
@@ -79,7 +79,7 @@ async def create_custom(body: CustomFoodIn, user: dict = Depends(writer)):
     db = get_db()
     if await db.custom_foods.count_documents({"user_id": user["_id"]}) >= MAX_PER_USER:
         raise HTTPException(409, f"You can save up to {MAX_PER_USER} foods. Delete one you no longer use.")
-    doc = {"user_id": user["_id"], **body.model_dump(), "created_at": datetime.now(timezone.utc)}
+    doc = {"user_id": user["_id"], **body.model_dump(), "created_at": datetime.now(UTC)}
     doc["_id"] = (await db.custom_foods.insert_one(doc)).inserted_id
     return public_custom(doc)
 

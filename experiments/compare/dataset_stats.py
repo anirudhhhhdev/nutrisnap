@@ -13,7 +13,7 @@ import hashlib
 import io
 import json
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 from PIL import Image
@@ -22,7 +22,7 @@ from data import ROOT, load
 
 
 def main() -> None:
-    out = ROOT / "experiments" / "results" / f"{datetime.now(timezone.utc):%Y-%m-%d}_dataset"
+    out = ROOT / "experiments" / "results" / f"{datetime.now(UTC):%Y-%m-%d}_dataset"
     out.mkdir(parents=True, exist_ok=True)
     d = load()
     res: dict = {"classes": len(d.classes)}

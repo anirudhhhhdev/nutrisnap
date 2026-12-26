@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pymongo
 import pytest
@@ -42,11 +42,11 @@ def test_logged_photo_still_expires_after_24h(client, new_user):
     with pymongo.MongoClient(s.mongo_uri, tz_aware=True) as mc:
         db = mc[s.mongo_db]
         from bson import ObjectId
-        left = db.photos.find_one({"_id": ObjectId(pid)})["expires_at"] - datetime.now(timezone.utc)
+        left = db.photos.find_one({"_id": ObjectId(pid)})["expires_at"] - datetime.now(UTC)
         assert timedelta(hours=23) < left <= timedelta(hours=24)
         assert db.photos.index_information()["expires_at_1"]["expireAfterSeconds"] == 0
         # once it has expired the diary stops pointing at it
-        db.meals.update_one({"_id": ObjectId(m["id"])}, {"$set": {"photo_expires_at": datetime.now(timezone.utc)}})
+        db.meals.update_one({"_id": ObjectId(m["id"])}, {"$set": {"photo_expires_at": datetime.now(UTC)}})
     day = client.get("/api/meals", params={"date": "2026-03-10"}, headers=new_user).json()
     assert day["groups"][1]["items"][0]["photo_id"] is None
 

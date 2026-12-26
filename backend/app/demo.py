@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 from bson import ObjectId
 from fastapi import Depends, HTTPException, Request
@@ -99,7 +99,7 @@ def demo_meals(uid: ObjectId, now: datetime, seed: int = 42) -> list[dict]:
                     qty = rng.choice([2, 3, 3, 4])
                 food = foods[food_id]
                 grams = grams_for(food, label, qty)
-                ts = datetime(day.year, day.month, day.day, hour, rng.randint(0, 50), tzinfo=IST).astimezone(timezone.utc)
+                ts = datetime(day.year, day.month, day.day, hour, rng.randint(0, 50), tzinfo=IST).astimezone(UTC)
                 docs.append({"user_id": uid, "date": day.isoformat(), "meal_type": meal_type, "food_id": food_id,
                              "food_name": food["name"], "serving_label": label, "quantity": qty, "grams": grams,
                              "nutrients": nutrients_for(food, grams), "source": "search", "created_at": min(ts, now)})
@@ -110,7 +110,7 @@ async def reseed(uid: ObjectId, now: datetime | None = None) -> int:
     """Replace everything the demo user has. New meals go in before the old ones come out, so
     nobody sees an empty diary in between."""
     db = get_db()
-    now = now or datetime.now(timezone.utc)
+    now = now or datetime.now(UTC)
     old = [m["_id"] async for m in db.meals.find({"user_id": uid}, {"_id": 1})]
     docs = demo_meals(uid, now)
     await db.meals.insert_many(docs)
@@ -127,14 +127,14 @@ async def ensure_demo_user() -> ObjectId:
     if user:
         return user["_id"]
     return (await db.users.insert_one({"name": NAME, "email": EMAIL, "password_hash": hash_password(PASSWORD),
-                                       "profile": PROFILE, "created_at": datetime.now(timezone.utc)})).inserted_id
+                                       "profile": PROFILE, "created_at": datetime.now(UTC)})).inserted_id
 
 
 async def refresh_if_stale(user: dict) -> bool:
     """Run as a background task when the demo user signs in or opens the app."""
     if not is_demo(user):
         return False
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     before = user.get("demo_seeded_at")
     # claim the job atomically: of several visitors arriving together, only one re-seeds
     claimed = await get_db().users.update_one(

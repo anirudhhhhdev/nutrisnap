@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pymongo
 import pytest
@@ -19,7 +19,7 @@ def mongo(client):
 @pytest.fixture
 def demo_user(client, mongo):
     """A demo account whose data is as if seeded 3 days ago."""
-    old = datetime.now(timezone.utc) - timedelta(days=3)
+    old = datetime.now(UTC) - timedelta(days=3)
     client.portal.call(demo.ensure_demo_user)
     uid = mongo.users.find_one({"email": demo.EMAIL})["_id"]
     client.portal.call(demo.reseed, uid, old)
@@ -40,7 +40,7 @@ def newest(mongo, uid) -> str:
 
 
 def test_generated_meals_cover_the_last_30_days():
-    now = datetime(2026, 5, 10, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 5, 10, 12, 0, tzinfo=UTC)
     docs = demo.demo_meals(None, now)
     dates = {d["date"] for d in docs}
     assert max(dates) == "2026-05-10" and min(dates) >= "2026-04-10" and len(dates) > 20
@@ -51,13 +51,13 @@ def test_generated_meals_cover_the_last_30_days():
 
 
 def test_meals_are_mostly_indian():
-    docs = demo.demo_meals(None, datetime.now(timezone.utc))
+    docs = demo.demo_meals(None, datetime.now(UTC))
     indian = sum(demo.by_id()[d["food_id"]]["cuisine"] == "indian" for d in docs)
     assert indian / len(docs) > 0.7
 
 
 def test_stale_demo_is_reseeded_on_login(client, mongo, demo_user):
-    today = datetime.now(timezone.utc).astimezone(demo.IST).date().isoformat()
+    today = datetime.now(UTC).astimezone(demo.IST).date().isoformat()
     assert newest(mongo, demo_user) < today
     login(client)  # background tasks finish before TestClient returns
     assert newest(mongo, demo_user) == today
@@ -68,9 +68,9 @@ def test_stale_demo_is_reseeded_on_login(client, mongo, demo_user):
 
 def test_saved_session_also_triggers_reseed(client, mongo, demo_user):
     h = login(client)
-    client.portal.call(demo.reseed, demo_user, datetime.now(timezone.utc) - timedelta(days=3))
+    client.portal.call(demo.reseed, demo_user, datetime.now(UTC) - timedelta(days=3))
     client.get("/api/auth/me", headers=h)
-    assert newest(mongo, demo_user) == datetime.now(timezone.utc).astimezone(demo.IST).date().isoformat()
+    assert newest(mongo, demo_user) == datetime.now(UTC).astimezone(demo.IST).date().isoformat()
 
 
 def test_demo_writes_are_capped(client, demo_user, monkeypatch):

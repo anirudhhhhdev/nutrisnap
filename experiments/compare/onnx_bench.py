@@ -26,17 +26,16 @@ import platform
 import shutil
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import numpy as np
 import onnxruntime as ort
 
-from data import BACKEND, ROOT, load, pixels
-
 from app.ml.calibration import softmax  # noqa: E402
 from app.ml.clip_model import EOS, LOGIT_SCALE, MAX_TOKENS, ClipEncoder, l2n, labels_from_foods  # noqa: E402
 from app.ml.preprocess import clip_tensor, decode_image  # noqa: E402
+from data import BACKEND, ROOT, load, pixels
 
 HF = "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/main/onnx/"
 MD = BACKEND / "models"
@@ -94,7 +93,7 @@ def embed(sess, X: np.ndarray) -> np.ndarray:
 def main() -> None:
     import onnx
     from onnxruntime.quantization import QuantType, quantize_dynamic
-    started = datetime.now(timezone.utc)
+    started = datetime.now(UTC)
     out = ROOT / "experiments" / "results" / f"{started:%Y-%m-%d}_onnx"
     out.mkdir(parents=True, exist_ok=True)
     res: dict = {"measured_at": started.isoformat(timespec="seconds"),
@@ -228,8 +227,8 @@ def main() -> None:
 
 def stage_breakdown(n: int = 30) -> dict:
     """Where the time goes in one /api/recognize call (whole image, app settings, 2 threads)."""
-    from app.ml.pipeline import FoodRecognizer, hybrid
     from app.ml.calibration import apply_temperature
+    from app.ml.pipeline import FoodRecognizer, hybrid
     from app.ml.preprocess import quality_warnings
     foods = json.loads((BACKEND / "data" / "foods.json").read_text(encoding="utf-8"))["foods"]
     rec = FoodRecognizer(MD, foods, BACKEND / "artifacts", threads=2)
