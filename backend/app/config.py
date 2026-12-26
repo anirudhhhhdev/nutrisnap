@@ -38,7 +38,10 @@ class Settings(BaseSettings):
     register_per_hour: int = 5          # per IP
     recognize_per_hour_user: int = 30
     recognize_per_hour_ip: int = 60
-    demo_writes_per_hour: int = 30      # the shared demo account, all clients together
+    demo_writes_per_hour: int = 30      # the shared demo account, per visitor (IP)
+    demo_writes_per_hour_total: int = 200  # ... and all visitors together
+    guest_recognize_per_hour: int = 5   # "try it" on the landing page, per IP
+    guest_recognize_per_hour_total: int = 100
 
     # Client IP (see app/ratelimit.client_ip). Off in development: forwarded headers are ignored.
     trust_proxy: bool = False

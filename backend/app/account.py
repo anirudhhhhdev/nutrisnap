@@ -13,12 +13,13 @@ from pymongo import ReturnDocument
 
 from .auth import check_new_password
 from .db import get_db
+from .demo import not_demo
 from .security import create_token, current_user, hash_password, verify_password
 from .services.nutrition import NUTRIENTS
 
 router = APIRouter(prefix="/api/auth", tags=["account"])
 # every collection that holds data belonging to a user (keyed by user_id)
-USER_COLLECTIONS = ("meals", "photos", "corrections")
+USER_COLLECTIONS = ("meals", "photos", "corrections", "custom_foods")
 
 
 class ChangePasswordIn(BaseModel):
@@ -40,7 +41,7 @@ def require_password(user: dict, password: str) -> None:
 
 
 @router.post("/change-password")
-async def change_password(body: ChangePasswordIn, user: dict = Depends(current_user)):
+async def change_password(body: ChangePasswordIn, user: dict = Depends(not_demo)):
     """Revokes every existing session and returns a new token, so this device stays signed in."""
     require_password(user, body.current_password)
     updated = await get_db().users.find_one_and_update(
@@ -51,13 +52,13 @@ async def change_password(body: ChangePasswordIn, user: dict = Depends(current_u
 
 
 @router.post("/logout-all", status_code=204)
-async def logout_all(user: dict = Depends(current_user)):
+async def logout_all(user: dict = Depends(not_demo)):
     await get_db().users.update_one({"_id": user["_id"]}, {"$inc": {"token_version": 1}})
     return Response(status_code=204)
 
 
 @router.delete("/me", status_code=204)
-async def delete_account(body: DeleteIn, user: dict = Depends(current_user)):
+async def delete_account(body: DeleteIn, user: dict = Depends(not_demo)):
     """Delete the user and everything stored about them: meals, photo thumbnails and embeddings,
     and personalisation embeddings. The profile is part of the user document."""
     require_password(user, body.password)
@@ -94,11 +95,13 @@ async def export(format: Literal["json", "csv"] = Query("json"), user: dict = De
     else:
         corrections = [{"food_id": c["food_id"], "predicted": c.get("predicted"), "created_at": c["created_at"].isoformat()}
                        async for c in db.corrections.find({"user_id": user["_id"]}, {"embedding": 0})]
+        custom = [{k: v for k, v in d.items() if k not in ("_id", "user_id", "created_at")}
+                  async for d in db.custom_foods.find({"user_id": user["_id"]})]
         body = json.dumps({
             "exported_at": datetime.now(timezone.utc).isoformat(),
             "account": {"name": user["name"], "email": user["email"], "created_at": user["created_at"].isoformat()},
             "profile": user.get("profile"), "meals": meals,
-            "corrections": corrections,
+            "corrections": corrections, "custom_foods": custom,
             "note": "Each correction also has a 512-number image embedding, which is left out here.",
         }, ensure_ascii=False, indent=1)
         media = "application/json"

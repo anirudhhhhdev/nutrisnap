@@ -1,10 +1,10 @@
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, EmailStr, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 
-from . import ratelimit
+from . import demo, ratelimit
 from .db import get_db
 from .security import create_token, current_user, hash_password, password_problem, verify_password
 
@@ -52,7 +52,7 @@ async def register(body: RegisterIn, request: Request):
 
 
 @router.post("/login")
-async def login(body: LoginIn, request: Request):
+async def login(body: LoginIn, request: Request, background: BackgroundTasks):
     """Three limits (docs/HOW_IT_WORKS.md, "Login protection"):
     1. per (IP, email): 5 failures in 5 minutes -> 429 for that pair only;
     2. per IP, any email: 30 failures in 15 minutes (one machine trying many accounts);
@@ -74,9 +74,13 @@ async def login(body: LoginIn, request: Request):
         raise HTTPException(401, "Incorrect email or password")
     lim.login_ip_email.reset((ip, email))
     lim.email_backoff.reset(email)
+    if demo.is_demo(u):
+        background.add_task(demo.refresh_if_stale, u)
     return {"token": create_token(u), "user": public_user(u)}
 
 
 @router.get("/me")
-async def me(user: dict = Depends(current_user)):
+async def me(background: BackgroundTasks, user: dict = Depends(current_user)):
+    if demo.is_demo(user):  # a visitor returning with a saved session
+        background.add_task(demo.refresh_if_stale, user)
     return public_user(user)

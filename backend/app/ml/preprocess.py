@@ -93,8 +93,11 @@ def quality_warnings(img: Image.Image) -> list[str]:
     return out
 
 
+CROP_BOXES = [(0, 0, .5, .5), (.5, 0, 1, .5), (0, .5, .5, 1), (.5, .5, 1, 1), (.2, .2, .8, .8)]  # x0, y0, x1, y1
+
+
 def crops(img: Image.Image) -> list[Image.Image]:
-    """2x2 grid + a centre crop, used for the multi-item hint."""
+    """2x2 grid + a centre crop (CROP_BOXES, in pixels), used for the multi-item hint."""
     w, h = img.size
     boxes = [(0, 0, w // 2, h // 2), (w // 2, 0, w, h // 2), (0, h // 2, w // 2, h), (w // 2, h // 2, w, h),
              (w // 5, h // 5, w - w // 5, h - h // 5)]

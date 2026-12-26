@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from .db import get_db
+from .demo import writer
 from .schemas import ProfileIn
 from .security import current_user
 from .services.nutrition import ACTIVITY, eligibility, targets
@@ -35,7 +36,7 @@ async def get_profile(user: dict = Depends(current_user)):
 
 
 @router.put("")
-async def put_profile(body: ProfileIn, user: dict = Depends(current_user)):
+async def put_profile(body: ProfileIn, user: dict = Depends(writer)):
     p = clean(body)
     e = eligibility(p)
     if p["targets_enabled"] and p["goal"] not in e["allowed_goals"]:

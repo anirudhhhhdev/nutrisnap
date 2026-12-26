@@ -108,7 +108,10 @@ class Limiters:
     register_ip: SlidingWindow      # A8
     recognize_user: SlidingWindow   # A8
     recognize_ip: SlidingWindow     # A8 (also covers guest recognition)
-    demo_writes: SlidingWindow      # A2: all writes by the shared demo account
+    demo_writes_ip: SlidingWindow   # A2: writes by one visitor using the shared demo account
+    demo_writes: SlidingWindow      # A2: ... and by all of them together
+    guest_ip: SlidingWindow         # A4: recognition without an account
+    guest_total: SlidingWindow
 
 
 _limiters: Limiters | None = None
@@ -125,7 +128,10 @@ def limiters() -> Limiters:
             register_ip=SlidingWindow(s.register_per_hour, 3600),
             recognize_user=SlidingWindow(s.recognize_per_hour_user, 3600),
             recognize_ip=SlidingWindow(s.recognize_per_hour_ip, 3600),
-            demo_writes=SlidingWindow(s.demo_writes_per_hour, 3600),
+            demo_writes_ip=SlidingWindow(s.demo_writes_per_hour, 3600),
+            demo_writes=SlidingWindow(s.demo_writes_per_hour_total, 3600),
+            guest_ip=SlidingWindow(s.guest_recognize_per_hour, 3600),
+            guest_total=SlidingWindow(s.guest_recognize_per_hour_total, 3600),
         )
     return _limiters
 

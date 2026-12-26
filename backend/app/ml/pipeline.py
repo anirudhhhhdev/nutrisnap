@@ -20,7 +20,7 @@ from PIL import Image
 from .calibration import apply_temperature
 from .clip_model import ClipEncoder, labels_from_foods
 from .personalize import blend, knn_probs
-from .preprocess import PREPROCESS_VERSION, crops, quality_warnings
+from .preprocess import CROP_BOXES, PREPROCESS_VERSION, crops, quality_warnings
 from .probe import LinearProbe
 
 log = logging.getLogger(__name__)
@@ -60,7 +60,7 @@ class Analysis:
     food_score: float
     personal_weight: float = 0.0
     probe_used: bool = False
-    also_detected: list[tuple[int, float]] = field(default_factory=list)
+    also_detected: list[tuple[int, float, tuple]] = field(default_factory=list)  # class, probability, crop box
     warnings: list[str] = field(default_factory=list)
 
 
@@ -151,18 +151,19 @@ class FoodRecognizer:
         a = Analysis(emb, zs, probs, order, conf, decision, food_score, alpha, used,
                      warnings=quality_warnings(img))
         if multi:
-            seen: dict[int, float] = {}
+            seen: dict[int, tuple[float, tuple]] = {}
             cembs = self.encoder.embed_images(crops(img))
             scores = self.encoder.food_score(cembs)
-            for e, s in zip(cembs, scores):
+            for e, s, box in zip(cembs, scores, CROP_BOXES):
                 if s < 0.6:
                     continue
                 _, p, _ = self.base_probs(e)
                 j = int(p.argmax())
                 # report only confident crops that disagree with the whole-image guess
                 if j != order[0] and p[j] >= max(0.45, self.cfg["abstain_below"]):
-                    seen[j] = max(seen.get(j, 0.0), float(p[j]))
-            a.also_detected = sorted(seen.items(), key=lambda kv: -kv[1])[:3]
+                    if float(p[j]) > seen.get(j, (0.0, box))[0]:
+                        seen[j] = (float(p[j]), box)
+            a.also_detected = sorted(((j, p, box) for j, (p, box) in seen.items()), key=lambda t: -t[1])[:3]
         return a
 
     def model_card(self) -> dict:

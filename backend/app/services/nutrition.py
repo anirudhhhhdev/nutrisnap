@@ -21,18 +21,28 @@ ADULT_AGE = 18        # Mifflin-St Jeor was derived from adults (19-78 y); no ta
 UNDERWEIGHT_BMI = 18.5  # WHO cut-off; below it we never offer weight loss
 
 
-def grams_for(food: dict, serving_label: str, quantity: float) -> float:
-    if serving_label == "gram":
+def grams_for(food: dict, serving_label: str, quantity: float) -> float | None:
+    """None only for a custom food whose serving weight the user doesn't know."""
+    if serving_label == "gram" and food.get("per100g"):
         return round(quantity, 1)
     for s in food["servings"]:
         if s["label"] == serving_label:
-            return round(s["grams"] * quantity, 1)
+            return None if s["grams"] is None else round(s["grams"] * quantity, 1)
     raise ValueError(f"'{serving_label}' is not a serving size for {food['name']}")
 
 
 def nutrients_for(food: dict, grams: float) -> dict:
     f = grams / 100.0
     return {k: round(food["per100g"][k] * f, 1) for k in NUTRIENTS}
+
+
+def portion_nutrients(food: dict, serving_label: str, quantity: float) -> dict:
+    """Nutrients for a portion. A custom food's own serving uses the numbers the user typed; a value
+    they left out stays None rather than being guessed."""
+    if food.get("custom") and serving_label != "gram":
+        return {k: None if v is None else round(v * quantity, 1) for k, v in food["per_serving"].items()}
+    f = grams_for(food, serving_label, quantity) / 100.0
+    return {k: None if food["per100g"][k] is None else round(food["per100g"][k] * f, 1) for k in NUTRIENTS}
 
 
 def bmr_mifflin(sex: str, weight_kg: float, height_cm: float, age: int) -> float:

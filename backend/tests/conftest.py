@@ -4,7 +4,8 @@ from pathlib import Path
 
 os.environ["MONGO_DB"] = f"test_nutrisnap_{uuid.uuid4().hex[:8]}"
 # every test client shares one address; individual tests lower these limits to test them
-for _k in ("REGISTER_PER_HOUR", "RECOGNIZE_PER_HOUR_USER", "RECOGNIZE_PER_HOUR_IP", "DEMO_WRITES_PER_HOUR"):
+for _k in ("REGISTER_PER_HOUR", "RECOGNIZE_PER_HOUR_USER", "RECOGNIZE_PER_HOUR_IP", "DEMO_WRITES_PER_HOUR",
+           "DEMO_WRITES_PER_HOUR_TOTAL", "GUEST_RECOGNIZE_PER_HOUR", "GUEST_RECOGNIZE_PER_HOUR_TOTAL"):
     os.environ[_k] = "100000"
 
 import pytest

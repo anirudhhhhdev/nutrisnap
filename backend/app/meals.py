@@ -1,14 +1,17 @@
+from collections import Counter
 from datetime import date as Date, datetime, timezone
 
 from bson import ObjectId
 from bson.errors import InvalidId
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 
+from .custom_foods import resolve_food
 from .db import get_db
-from .foods import get_food
+from .demo import is_demo, writer
+from .foods import by_id
 from .schemas import MealIn, MealPatch
 from .security import current_user
-from .services.nutrition import NUTRIENTS, grams_for, nutrients_for
+from .services.nutrition import NUTRIENTS, grams_for, portion_nutrients
 
 router = APIRouter(prefix="/api/meals", tags=["meals"])
 MEAL_ORDER = ["breakfast", "lunch", "snacks", "dinner"]
@@ -21,33 +24,47 @@ def oid(value: str, what: str = "meal") -> ObjectId:
         raise HTTPException(404, f"No such {what}")
 
 
+def photo_id_out(m: dict) -> str | None:
+    """Photos are deleted 24 hours after upload, so don't point the UI at one that is gone."""
+    exp = m.get("photo_expires_at")
+    return str(m["photo_id"]) if m.get("photo_id") and (exp is None or exp > datetime.now(timezone.utc)) else None
+
+
 def meal_out(m: dict) -> dict:
+    # custom foods are stored inside the meal, so a meal still works after the food is deleted
+    food = m.get("custom_food") or by_id().get(m["food_id"]) or {}
     return {
         "id": str(m["_id"]), "date": m["date"], "meal_type": m["meal_type"],
         "food_id": m["food_id"], "food_name": m["food_name"],
         "serving_label": m["serving_label"], "quantity": m["quantity"], "grams": m["grams"],
-        "nutrients": m["nutrients"], "photo_id": str(m["photo_id"]) if m.get("photo_id") else None,
-        "servings": get_food(m["food_id"])["servings"],
-        "nutrition_verified": bool(get_food(m["food_id"]).get("verified")),
+        "nutrients": m["nutrients"], "photo_id": photo_id_out(m),
+        "servings": food.get("servings", []),
+        "nutrition_verified": bool(food.get("verified")),
+        "custom_food": m.get("custom_food"),
         "created_at": m["created_at"].isoformat(),
     }
 
 
-def computed_fields(food_id: str, serving_label: str, quantity: float) -> dict:
-    food = get_food(food_id)
+def computed_fields(food: dict, serving_label: str, quantity: float) -> dict:
     try:
         grams = grams_for(food, serving_label, quantity)
     except ValueError as e:
         raise HTTPException(422, str(e))
-    if grams > 3000:
+    if grams is not None and grams > 3000:
         raise HTTPException(422, "That portion is over 3 kg - check the quantity")
-    return {"food_id": food_id, "food_name": food["name"], "serving_label": serving_label,
-            "quantity": quantity, "grams": grams, "nutrients": nutrients_for(food, grams)}
+    if quantity > 100 and serving_label != "gram":
+        raise HTTPException(422, "That's more than 100 servings - check the quantity")
+    return {"food_id": food["id"], "food_name": food["name"], "serving_label": serving_label,
+            "quantity": quantity, "grams": grams, "nutrients": portion_nutrients(food, serving_label, quantity),
+            "custom_food": food if food.get("custom") else None}
 
 
-async def record_correction(user_id: ObjectId, photo: dict, food_id: str) -> None:
-    """Store (embedding, label) when the user picked something other than our top guess."""
-    db = get_db()
+async def record_correction(user: dict, photo: dict, food_id: str) -> None:
+    """Store (embedding, label) when the user picked something other than our top guess.
+    Not for the shared demo account, and not for custom foods (the model has no such label)."""
+    if is_demo(user) or food_id not in by_id():
+        return
+    db, user_id = get_db(), user["_id"]
     if photo.get("top") and photo["top"][0] == food_id:
         await db.corrections.delete_one({"user_id": user_id, "photo_id": photo["_id"]})
         return
@@ -59,10 +76,10 @@ async def record_correction(user_id: ObjectId, photo: dict, food_id: str) -> Non
 
 
 @router.post("", status_code=201)
-async def create_meal(body: MealIn, user: dict = Depends(current_user)):
+async def create_meal(body: MealIn, user: dict = Depends(writer)):
     db = get_db()
     doc = {"user_id": user["_id"], "date": body.date.isoformat(), "meal_type": body.meal_type,
-           **computed_fields(body.food_id, body.serving_label, body.quantity),
+           **computed_fields(await resolve_food(body.food_id, user), body.serving_label, body.quantity),
            "source": "search", "created_at": datetime.now(timezone.utc)}
     if body.photo_id:
         pid = oid(body.photo_id, "photo")
@@ -72,8 +89,8 @@ async def create_meal(body: MealIn, user: dict = Depends(current_user)):
         doc["photo_id"] = pid
         doc["source"] = "photo"
         doc["predicted"] = (photo.get("top") or [None])[0]
-        await db.photos.update_one({"_id": pid}, {"$unset": {"expires_at": ""}})
-        await record_correction(user["_id"], photo, body.food_id)
+        doc["photo_expires_at"] = photo.get("expires_at")
+        await record_correction(user, photo, body.food_id)
     res = await db.meals.insert_one(doc)
     doc["_id"] = res.inserted_id
     return meal_out(doc)
@@ -109,8 +126,20 @@ async def history(limit: int = Query(20, ge=1, le=100), before: str | None = Que
     return {"items": [meal_out(m) for m in docs], "next_cursor": str(docs[-1]["_id"]) if more else None}
 
 
+@router.get("/usual")
+async def usual_portion(food_id: str = Query(max_length=60), user: dict = Depends(current_user)):
+    """The portion this user logs most often for a food (last 20 times; ties go to the most recent)."""
+    docs = await get_db().meals.find({"user_id": user["_id"], "food_id": food_id},
+                                     {"serving_label": 1, "quantity": 1}).sort("created_at", -1).limit(20).to_list(20)
+    if not docs:
+        return {"usual": None}
+    counts = Counter((d["serving_label"], d["quantity"]) for d in docs)  # keeps newest-first order for ties
+    (label, qty), n = counts.most_common(1)[0]
+    return {"usual": {"serving_label": label, "quantity": qty, "times": n}}
+
+
 @router.patch("/{meal_id}")
-async def update_meal(meal_id: str, body: MealPatch, user: dict = Depends(current_user)):
+async def update_meal(meal_id: str, body: MealPatch, user: dict = Depends(writer)):
     db = get_db()
     m = await db.meals.find_one({"_id": oid(meal_id), "user_id": user["_id"]})
     if not m:
@@ -126,20 +155,22 @@ async def update_meal(meal_id: str, body: MealPatch, user: dict = Depends(curren
         label = changes.get("serving_label", m["serving_label"] if food_id == m["food_id"] else None)
         if label is None:
             raise HTTPException(422, "Pick a serving size for the new food")
-        upd.update(computed_fields(food_id, label, changes.get("quantity", m["quantity"])))
+        # an unchanged custom food uses the copy stored in the meal
+        food = m["custom_food"] if food_id == m["food_id"] and m.get("custom_food") else await resolve_food(food_id, user)
+        upd.update(computed_fields(food, label, changes.get("quantity", m["quantity"])))
     if not upd:
         return meal_out(m)
     await db.meals.update_one({"_id": m["_id"]}, {"$set": upd})
     if "food_id" in changes and changes["food_id"] != m["food_id"] and m.get("photo_id"):
         photo = await db.photos.find_one({"_id": m["photo_id"], "user_id": user["_id"]}, {"thumb": 0})
         if photo:
-            await record_correction(user["_id"], photo, changes["food_id"])
+            await record_correction(user, photo, changes["food_id"])
     m.update(upd)
     return meal_out(m)
 
 
 @router.delete("/{meal_id}", status_code=204)
-async def delete_meal(meal_id: str, user: dict = Depends(current_user)):
+async def delete_meal(meal_id: str, user: dict = Depends(writer)):
     db = get_db()
     m = await db.meals.find_one_and_delete({"_id": oid(meal_id), "user_id": user["_id"]})
     if not m:
