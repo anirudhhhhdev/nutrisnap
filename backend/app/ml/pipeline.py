@@ -137,7 +137,7 @@ class FoodRecognizer:
         zs, probs, used = self.base_probs(emb)
         alpha = 0.0
         if memory is not None and len(memory[0]):
-            kp, alpha = knn_probs(emb, memory[0], memory[1], len(self.ids))
+            kp, alpha = knn_probs(emb, memory[0], memory[1], len(self.ids), confidence=float(probs.max()))
             probs = blend(probs, kp, alpha)
         order = [int(i) for i in np.argsort(-probs)[:top_k]]
         conf = float(probs[order[0]])

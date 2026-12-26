@@ -41,6 +41,16 @@ def test_knn_fires_only_for_similar_photos():
     assert a3 == 0
 
 
+def test_corrections_stay_out_when_the_model_is_sure_unless_nearly_the_same_photo():
+    mem, labels = np.stack([unit([1, 0, 0])]), np.array([2])
+    similar = unit([0.85, np.sqrt(1 - 0.85**2), 0])
+    assert knn_probs(similar, mem, labels, 3, confidence=0.5)[1] > 0
+    assert knn_probs(similar, mem, labels, 3, confidence=0.95)[1] == 0
+    # a confident mistake that the user corrected can still be fixed
+    knn, a = knn_probs(unit([1, 0.02, 0]), mem, labels, 3, confidence=0.99)
+    assert blend(np.array([0.99, 0.01, 0.0]), knn, a).argmax() == 2
+
+
 def test_blend_can_flip_the_ranking():
     zs = np.array([0.6, 0.1, 0.3])
     knn = np.array([0.0, 0.0, 1.0])

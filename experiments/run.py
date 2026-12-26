@@ -288,7 +288,7 @@ def main() -> None:
         ME, ML = E[mem], np.array([index[primary[i]] for i in mem])
         Pp, fired = [], 0
         for i in te:
-            kp, a = knn_probs(E[i], ME, ML, len(ids))
+            kp, a = knn_probs(E[i], ME, ML, len(ids), confidence=float(Pc[i].max()))
             fired += a > 0
             Pp.append(blend(Pc[i], kp, a))
         s = scores(np.stack(Pp), A(te))
