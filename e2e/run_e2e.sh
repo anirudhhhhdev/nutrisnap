@@ -40,4 +40,4 @@ wait_for http://127.0.0.1:8004/api/health
 wait_for http://127.0.0.1:5176/
 
 cd "$ROOT"
-"$PY" -m pytest -q e2e/test_e2e.py "$@"
+if [ -n "${E2E_SCRIPT:-}" ]; then "$PY" "$E2E_SCRIPT" "$@"; else "$PY" -m pytest -q e2e/test_e2e.py "$@"; fi

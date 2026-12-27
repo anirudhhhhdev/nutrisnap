@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("E2E_BASE_URL", "http://127.0.0.1:5176")
 SHOTS = ROOT / "docs" / "screenshots"
 TESTSET = ROOT / "backend" / "ml" / "testset" / "images"
+AXE = (ROOT / "frontend/node_modules/axe-core/axe.min.js").read_text(encoding="utf-8")
 FIXTURES = ROOT / "backend" / "tests" / "fixtures"
 
 
@@ -29,6 +30,29 @@ def shot(page: Page, name: str) -> None:
     expect(page.locator(".toast")).to_have_count(0, timeout=8000)  # no stale toasts in screenshots
     page.wait_for_timeout(350)  # let bar transitions finish
     page.screenshot(path=str(SHOTS / f"{name}.png"), full_page=False)
+
+
+def fits(page: Page, where: str) -> None:
+    """Nothing scrolls sideways and no button, link or field is cut off at the edge of a phone screen."""
+    out = page.evaluate("""() => {
+        const W = document.documentElement.clientWidth, bad = [];
+        if (document.documentElement.scrollWidth > W) bad.push('page scrolls sideways');
+        for (const e of document.querySelectorAll('button, a, input, select')) {
+            const r = e.getBoundingClientRect();
+            if (!r.width || e.closest('.skip-link, .sr-only') || getComputedStyle(e).position === 'absolute') continue;
+            if (r.left < -1 || r.right > W + 1) bad.push(e.outerHTML.slice(0, 90));
+        }
+        return bad; }""")
+    assert not out, (where, out)
+
+
+def accessible(page: Page, where: str) -> None:
+    """axe-core: labels, names, roles, contrast. Fails on anything 'serious' or 'critical'."""
+    page.evaluate(AXE)
+    found = page.evaluate("""async () => (await axe.run(document, {resultTypes: ['violations']})).violations
+        .filter(v => ['serious', 'critical'].includes(v.impact))
+        .map(v => [v.id, v.help, v.nodes.slice(0, 4).map(n => n.target.join(' ') + ' ' + (n.any[0]?.message ?? ''))])""")
+    assert not found, (where, found)
 
 
 def login(page: Page, email: str, password: str) -> None:
@@ -188,7 +212,8 @@ def test_full_journey():
         for path in ("/privacy", "/login", "/register", "/model", "/"):
             gp.goto(BASE + path)
             gp.wait_for_load_state("networkidle")
-            assert gp.evaluate("document.documentElement.scrollWidth") <= 375, path
+            fits(gp, path)
+            accessible(gp, path)
         shot(gp, "landing-mobile")
         gp.get_by_test_id("guest-input").set_input_files(str(FIXTURES / "dosa.jpg"))
         expect(gp.locator(".guest-list li")).to_have_count(5, timeout=30000)
@@ -201,14 +226,18 @@ def test_full_journey():
         for path in ("/profile", "/model", "/diary", "/trends", "/"):
             mp.goto(BASE + path)
             mp.wait_for_load_state("networkidle")
-            assert mp.evaluate("document.documentElement.scrollWidth") <= 375, path
-        assert mp.evaluate("document.documentElement.scrollWidth") <= 375
+            fits(mp, path)
+            accessible(mp, path)
         mp.get_by_test_id("file-input").set_input_files(str(photo("pani-puri/pani-puri_6.jpg", "pizza.jpg")))
         expect(mp.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)
         expect(mp.get_by_test_id("portion-kcal")).to_be_visible()
         mp.evaluate("window.scrollTo(0, 170)")
         shot(mp, "snap-mobile")
-        assert mp.evaluate("document.documentElement.scrollWidth") <= 375
+        fits(mp, "result")
+        accessible(mp, "result")
+        mp.get_by_test_id("save-meal").click()
+        expect(mp.get_by_test_id("saved")).to_be_visible()
+        fits(mp, "saved")
         mp.get_by_role("navigation", name="Main").get_by_role("link", name="Diary").click()
         mp.get_by_role("button", name="Previous day").click()
         expect(mp.get_by_test_id("meal-row").first).to_be_visible()
@@ -216,6 +245,6 @@ def test_full_journey():
         mp.get_by_role("navigation", name="Main").get_by_role("link", name="Trends").click()
         expect(mp.get_by_test_id("avg-kcal")).to_be_visible()
         shot(mp, "trends-mobile")
-        assert mp.evaluate("document.documentElement.scrollWidth") <= 375
+        fits(mp, "trends")
         m.close()
         browser.close()
