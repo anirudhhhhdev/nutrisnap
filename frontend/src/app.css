@@ -370,6 +370,8 @@
 .honest { max-width: 52ch; padding-left: var(--s4); border-left: 3px solid var(--carbs); color: var(--ink-2); }
 .honest strong { color: var(--ink); }
 .hero-shot { width: 300px; height: auto; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface-2); }
+.hero-figure { margin: 0; justify-self: center; width: min-content; }
+.hero-figure figcaption { font-size: 0.8rem; margin-top: var(--s2); }
 .guest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid var(--line); }
 .guest > div:first-child { display: grid; gap: var(--s3); justify-items: start; align-content: start; }
 .guest-result { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: var(--s4); align-items: start; }

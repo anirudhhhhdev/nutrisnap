@@ -42,8 +42,14 @@ export default function Landing() {
           {error && <div className="alert alert-error" role="alert"><AlertTriangle aria-hidden="true" />{error}</div>}
           <p className="honest"><strong>The photo names the dish; you choose the amount.</strong> A photo can’t show how much is on the plate, so we don’t pretend it can.</p>
         </div>
-        <img className="hero-shot" src="/demo.gif" width={360} height={640}
-          alt="Screen recording: a photo of a dosa is recognised, a portion is chosen, and the meal is added to the diary." />
+        <figure className="hero-figure">
+          <img className="hero-shot" src="/demo.gif" width={360} height={640}
+            alt="Screen recording: a photo of poha is recognised, a portion is chosen, and the meal is added to the diary." />
+          <figcaption className="muted">
+            Poha photo: <a href="https://commons.wikimedia.org/wiki/File:Home_made_poha_served_on_a_steel_bowl_with_a_spoon_placed_on_a_table.jpg" target="_blank" rel="noreferrer">Subhrajyoti07</a>,{" "}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
       </section>
 
       <GuestTry />
