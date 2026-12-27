@@ -398,7 +398,7 @@ Captured by the e2e run from the running app (`docs/screenshots/`):
 
 - **Live demo:** https://nutrisnap-anirudh-ed2c.vercel.app
 - **API:** https://nutrisnap-api-o5pk.onrender.com/api/health
-- **Repository:** https://github.com/anirudhleetcode-max/nutrisnap
+- **Repository:** https://github.com/anirudhhhhdev/nutrisnap
 
 Production setup: React build on **Vercel** (`frontend/vercel.json` rewrites `/api/*` to the API),
 FastAPI in **Docker on Render** (`render.yaml`, `backend/Dockerfile`), data in **MongoDB Atlas**.
