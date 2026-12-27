@@ -40,10 +40,10 @@ class LinearProbe:
         return cls(z["W"], z["b"], [str(c) for c in z["classes"]], card)
 
 
-def train_probe(X: np.ndarray, y: list[str], C: float, seed: int) -> LinearProbe:
+def train_probe(X: np.ndarray, y: list[str], C: float, seed: int, balanced: bool = False) -> LinearProbe:
     from sklearn.linear_model import LogisticRegression
 
-    clf = LogisticRegression(C=C, max_iter=3000, random_state=seed)
+    clf = LogisticRegression(C=C, max_iter=3000, random_state=seed, class_weight="balanced" if balanced else None)
     clf.fit(X, y)
     W, b = clf.coef_, clf.intercept_
     if W.shape[0] == 1:  # binary case: sigmoid(z) == softmax([0, z])

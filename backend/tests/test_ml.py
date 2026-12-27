@@ -61,9 +61,19 @@ def test_blend_can_flip_the_ranking():
 
 # ---------- phase 2: hybrid, calibration, probe ----------
 from app.ml.calibration import apply_temperature, fit_temperature, pick_threshold, reliability, top1  # noqa: E402
-from app.ml.pipeline import hybrid  # noqa: E402
+from app.ml.pipeline import hybrid, hybrid_log  # noqa: E402
 from app.ml.preprocess import ImageRejected, decode_image, quality_warnings, sniff  # noqa: E402
 from app.ml.probe import LinearProbe, train_probe  # noqa: E402
+
+
+def test_hybrid_log_reorders_inside_the_group_only():
+    zs = np.array([[0.4, 0.3, 0.2, 0.1]])
+    mask = np.array([True, True, False, False])
+    probe = np.array([[0.2, 0.8, 0.0, 0.0]])
+    out = hybrid_log(zs, probe, mask, 1.0)
+    # 0.4*0.2 : 0.3*0.8 = 1 : 3, sharing the group's 0.7
+    assert np.allclose(out, [[0.175, 0.525, 0.2, 0.1]])
+    assert np.allclose(hybrid_log(zs, probe, mask, 0.0), zs)
 
 
 def test_hybrid_keeps_unseen_class_mass():

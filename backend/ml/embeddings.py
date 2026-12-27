@@ -22,10 +22,29 @@ from .datasets import MAPPING, PROCESSED
 
 BACKEND = Path(__file__).resolve().parents[1]
 TESTSET = BACKEND / "ml" / "testset"
+LICENSED = BACKEND / "ml" / "licensed"
+
+
+def load_licensed() -> list[dict]:
+    """The openly licensed Commons photos (ml/licensed), without those rejected by eye."""
+    spec = json.loads((LICENSED / "classes.json").read_text(encoding="utf-8"))
+    rejected = set(json.loads((LICENSED / "rejected.json").read_text(encoding="utf-8"))["files"])
+    rows = []
+    for it in json.loads((LICENSED / "manifest.json").read_text(encoding="utf-8"))["items"]:
+        p = LICENSED / "images" / it["file"]
+        if it["file"] in rejected or not p.exists():
+            continue
+        exact = spec["exact"].get(it["category"])
+        accept = [exact] if exact else spec["classes"][it["label"]]["accept"]
+        rows.append({"image": p.read_bytes(), "dataset": "licensed", "split": it["split"],
+                     "source_class": it["label"], "row_id": it["file"], "accept": accept})
+    return rows
 
 
 def load_set(name: str) -> list[dict]:
     """Rows with keys: image (bytes), dataset, split, source_class, row_id, accept (food ids)."""
+    if name == "licensed":
+        return load_licensed()
     if name == "commons":
         items = json.loads((TESTSET / "manifest.json").read_text(encoding="utf-8"))["items"]
         rows = []

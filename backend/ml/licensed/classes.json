@@ -1,5 +1,6 @@
 {
- "about": "Wikimedia Commons categories per class. accept: food ids that count as correct, the first one is the training label. Empty accept: not food, or several dishes on one plate.",
+ "about": "Wikimedia Commons categories per class. accept: food ids that count as correct, the first one is the training label. Empty accept: not food, or several dishes on one plate. exact: categories that name the dish more precisely; then only that dish counts.",
+ "exact": {"Palak paneer": "palak-paneer", "Dal makhani": "dal-makhani", "Dal tadka": "dal-tadka"},
  "per_class": 36,
  "classes": {
   "masala-dosa": {"accept": ["masala-dosa", "plain-dosa"], "categories": ["Dosa", "Masala dosa", "Dosas in India", "Dosas"]},

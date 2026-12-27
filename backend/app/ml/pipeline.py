@@ -17,7 +17,7 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image
 
-from .calibration import apply_temperature
+from .calibration import apply_temperature, softmax
 from .clip_model import ClipEncoder, labels_from_foods
 from .personalize import blend, knn_probs
 from .preprocess import CROP_BOXES, PREPROCESS_VERSION, crops, quality_warnings
@@ -32,6 +32,7 @@ DEFAULTS = {
     "abstain_below": 0.0,
     "not_food_below": 0.5,
     "hybrid_weight": 0.0,
+    "hybrid_mix": "average",
     "probe_file": None,
     "calibrated": False,
 }
@@ -47,6 +48,20 @@ def hybrid(zs: np.ndarray, probe_full: np.ndarray, mask: np.ndarray, w: float) -
     m = (zs * mask).sum(axis=-1, keepdims=True)
     inside = (1 - w) * zs * mask + w * m * probe_full
     return np.where(mask, inside, zs)
+
+
+def hybrid_log(zs: np.ndarray, probe_full: np.ndarray, mask: np.ndarray, w: float) -> np.ndarray:
+    """Like `hybrid`, but the probe multiplies instead of averaging: inside the group, zs * probe^w.
+
+    A probe trained on few photos is unsure in absolute terms (small probabilities) while its ranking
+    is useful; multiplying uses the ranking. Classes outside the group keep their zero-shot probability.
+    """
+    m = (zs * mask).sum(axis=-1, keepdims=True)
+    logits = np.where(mask, np.log(np.clip(zs, 1e-12, None)) + w * np.log(np.clip(probe_full, 1e-12, None)), -np.inf)
+    return np.where(mask, m * softmax(logits), zs)
+
+
+MIXES = {"average": hybrid, "log": hybrid_log}
 
 
 @dataclass
@@ -126,8 +141,8 @@ class FoodRecognizer:
         p = zs
         used = False
         if self.probe is not None:
-            p = hybrid(zs, self.probe.expand(self.probe.predict_proba(emb), self.ids),
-                       self.probe_mask, float(self.cfg["hybrid_weight"]))
+            p = MIXES[self.cfg["hybrid_mix"]](zs, self.probe.expand(self.probe.predict_proba(emb), self.ids),
+                                              self.probe_mask, float(self.cfg["hybrid_weight"]))
             used = True
         return zs, apply_temperature(p, float(self.cfg["temperature"])), used
 
