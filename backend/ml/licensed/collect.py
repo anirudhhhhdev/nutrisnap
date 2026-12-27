@@ -39,6 +39,8 @@ def get(url: str, tries: int = 14) -> bytes | None:
             if e.code not in (429, 500, 502, 503, 504):
                 return None
             asked = e.headers.get("Retry-After") or ""
+            if asked.isdigit() and int(asked) > 120:  # this address is refused for good, e.g. an unusual size
+                return None
             # wait as long as the server asks (plus a little more each time); 6 s, 12 s ... if it doesn't say
             time.sleep(min(90, int(asked) + k + 1 if asked.isdigit() else 6 * (k + 1)))
         except (urllib.error.URLError, TimeoutError, ConnectionError):
