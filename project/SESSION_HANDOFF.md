@@ -2,7 +2,7 @@
 
 - PROJECT NAME: NutriSnap
 - CURRENT DEVELOPMENT PHASE: 3, recognition quality with licensed photos
-- LAST SUCCESSFULLY COMPLETED TASK: A18 interview guide (docs/HOW_IT_WORKS.md)
+- LAST SUCCESSFULLY COMPLETED TASK: README restructure and interview guide
 - CURRENT TASK: collecting licensed photos (CURRENT_PROGRESS.md)
 - FILES MODIFIED / CREATED: `git diff --stat main...cleanup-2026-12`
 - FILES REMAINING: README.md, backend/data/foods.json, backend/artifacts

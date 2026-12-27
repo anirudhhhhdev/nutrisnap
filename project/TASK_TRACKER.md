@@ -5,10 +5,10 @@
 | A1, A2, A3, A5–A9, A11, A12, A13 | Done | |
 | A4 Landing page and demo | Done | |
 | A10 Account management | Done | Password reset by email only if the owner supplies a provider |
-| A14 CI | Done | CI badge in the README |
+| A14 CI | Done | |
 | A15 Atlas user | Steps written in docs/DEPLOYMENT.md | The owner has to do them |
 | A16 GitHub links | Links point to anirudhhhhdev/nutrisnap | The owner confirms that this is the public account |
-| A17 Interface | Mostly done | Final screenshots, README restructure, preview image |
+| A17 Interface | Mostly done | Final screenshots, preview image |
 | A18 Interview guide | Written | Update the numbers after the model is fitted again |
 | B1, B7, B12 | Done | |
 | B2 Portions | Built | Sources for serving weights |

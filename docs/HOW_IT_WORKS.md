@@ -41,7 +41,8 @@ The photo gives only the **name of the dish**. The amount always comes from you.
 
 The model runs with ONNX Runtime on a normal processor. The image part is stored with 8-bit instead of 32-bit numbers
 (*int8 quantisation*). On the build machine a photo took 19.0 ms instead of 56 ms
-([report](../experiments/reports/2026-11-26_vision-hotfix.md)). Render's own speed has not been measured yet.
+([report](../experiments/reports/2026-11-26_vision-hotfix.md)). On Render's much slower free server the original model took about 4.5 s per photo
+([measured in September](RESULTS.md)); the current one has not been measured there yet.
 The text part is needed only once, when the app is built; its result is saved.
 
 ### The int8 incident
