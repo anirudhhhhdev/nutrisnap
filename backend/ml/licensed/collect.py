@@ -23,6 +23,7 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+PARTIAL = HERE / "manifest.partial.json"  # list in progress, not in git
 MANIFEST, REJECTED, IMAGES = HERE / "manifest.json", HERE / "rejected.json", HERE / "images"
 UA = "NutriSnapEval/1.0 (student project; food photo evaluation) python-urllib"
 OK_LICENCE = re.compile(r"^(CC0|Public domain|PDM|CC BY(-SA)? \d)", re.I)
@@ -71,7 +72,8 @@ def choose() -> None:
     spec = json.loads((HERE / "classes.json").read_text())
     used = {i["title"] for i in json.loads((HERE.parent / "testset" / "manifest.json").read_text())["items"]}
     # saved after every class, so an interrupted run continues where it stopped
-    items = json.loads(MANIFEST.read_text())["items"] if MANIFEST.exists() else []
+    saved = PARTIAL if PARTIAL.exists() else MANIFEST
+    items = json.loads(saved.read_text())["items"] if saved.exists() else []
     used |= {i["title"] for i in items}
     done = {i["label"] for i in items}
     for label, c in spec["classes"].items():
@@ -108,7 +110,9 @@ def choose() -> None:
         print(f"{label}: {len(picked)}", flush=True)
         items += picked
         source = "Wikimedia Commons, ~500 px thumbnails; licence and author per photo"
-        MANIFEST.write_text(json.dumps({"source": source, "items": items}, indent=0, ensure_ascii=False))
+        PARTIAL.write_text(json.dumps({"source": source, "items": items}, indent=0, ensure_ascii=False))
+    if PARTIAL.exists():
+        PARTIAL.replace(MANIFEST)
     print(len(items), "photos listed")
 
 

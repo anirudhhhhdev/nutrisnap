@@ -30,3 +30,4 @@ data/processed/
 # large intermediate features from the comparison (re-created by train_cnn.py)
 experiments/results/*/cnn/*_features.npz
 backend/ml/licensed/images/
+backend/ml/licensed/manifest.partial.json
