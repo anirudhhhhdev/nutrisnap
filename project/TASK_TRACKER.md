@@ -9,7 +9,7 @@
 | A15 Atlas user | Steps written in docs/DEPLOYMENT.md | The owner has to do them |
 | A16 GitHub links | Links point to anirudhhhhdev/nutrisnap | The owner confirms that this is the public account |
 | A17 Interface | Mostly done | Final screenshots, README restructure, preview image |
-| A18 Interview guide | To do | docs/HOW_IT_WORKS.md with 30+ questions, "Login protection" section |
+| A18 Interview guide | Written | Update the numbers after the model is fitted again |
 | B1, B7, B12 | Done | |
 | B2 Portions | Built | Sources for serving weights |
 | B3 Several dishes | Built | Measure on multi-dish photos |

@@ -1,6 +1,6 @@
 # Waiting for the owner
 
-0. **The live API is down** (seen 27 December 2026; it worked on 19 December). MongoDB Atlas answers `bad auth : authentication failed`, so the API stops at startup. Fix: new password for the database user in Atlas, then update `MONGO_URI` on Render.
+0. **The live API is down** (seen 27 December 2026, still so at 08:50 UTC after two attempts to correct the login; it worked on 19 December). MongoDB Atlas answers `bad auth : authentication failed`, so the API stops at startup. Fix: new password for the database user in Atlas, then update `MONGO_URI` on Render.
 
 1. PROXY_SECRET on Render and Vercel, and a way to deploy the website (docs/DEPLOYMENT.md, "Updating the live app").
 2. Which GitHub account is the public one (links now use anirudhhhhdev).
