@@ -369,8 +369,8 @@
 .lede { font-size: 19px; color: var(--ink-2); max-width: 34ch; }
 .honest { max-width: 52ch; padding-left: var(--s4); border-left: 3px solid var(--carbs); color: var(--ink-2); }
 .honest strong { color: var(--ink); }
-.hero-shot { width: 300px; height: auto; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface-2); }
-.hero-figure { margin: 0; justify-self: center; width: min-content; }
+.hero-shot { width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 18px; background: var(--surface-2); }
+.hero-figure { margin: 0; justify-self: center; width: 300px; max-width: 100%; }
 .hero-figure figcaption { font-size: 0.8rem; margin-top: var(--s2); }
 .guest { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); padding: var(--s6) 0; border-top: 1px solid var(--line); }
 .guest > div:first-child { display: grid; gap: var(--s3); justify-items: start; align-content: start; }
@@ -421,7 +421,7 @@
 @media (max-width: 767px) {
   .public-top, .public > main, .footer { padding-left: var(--s4); padding-right: var(--s4); }
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--s6); padding-top: var(--s5); }
-  .hero-shot { justify-self: center; width: 250px; }
+  .hero-figure { width: 250px; }
   .guest, .how-steps { grid-template-columns: minmax(0, 1fr); }
   .guest-result { grid-template-columns: 104px minmax(0, 1fr); }
   .guest-result img { width: 104px; height: 104px; }
