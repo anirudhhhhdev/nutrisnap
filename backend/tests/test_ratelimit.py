@@ -159,3 +159,14 @@ def test_register_is_limited_per_ip(client, proxied, monkeypatch):
 def test_human_wait():
     from app.ratelimit import human_wait
     assert human_wait(5) == "5 s" and human_wait(60) == "1 minute" and human_wait(1234) == "21 minutes"
+
+
+def test_production_reads_the_visitors_address_without_extra_setting(monkeypatch):
+    """Render always puts a proxy in front. Forgetting TRUST_PROXY there would make every visitor share one limit."""
+    from app.config import Settings
+
+    monkeypatch.delenv("TRUST_PROXY", raising=False)
+    secret = "x" * 40
+    assert Settings(_env_file=None, env="production", jwt_secret=secret).trust_proxy is True
+    assert Settings(_env_file=None, env="development", jwt_secret=secret).trust_proxy is False
+    assert Settings(_env_file=None, env="production", jwt_secret=secret, trust_proxy=False).trust_proxy is False

@@ -43,13 +43,19 @@ class Settings(BaseSettings):
     guest_recognize_per_hour: int = 5   # "try it" on the landing page, per IP
     guest_recognize_per_hour_total: int = 100
 
-    # Client IP (see app/ratelimit.client_ip). Off in development: forwarded headers are ignored.
-    trust_proxy: bool = False
+    # Client IP (see app/ratelimit.client_ip). Not set: on in production, off in development.
+    trust_proxy: bool | None = None
     proxy_hops: int = 1                 # Render appends one entry to X-Forwarded-For
     proxy_secret: str = ""              # sent by the Vercel rewrite as X-Proxy-Secret
     admin_token: str = ""               # X-Admin-Token shows /api/health details in production
 
     jwt_secret_ephemeral: bool = False
+
+    @model_validator(mode="after")
+    def default_trust_proxy(self):
+        if self.trust_proxy is None:
+            self.trust_proxy = self.env == "production"
+        return self
 
     @model_validator(mode="after")
     def check_secret(self):
