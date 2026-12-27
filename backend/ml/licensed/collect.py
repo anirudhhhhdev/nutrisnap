@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PARTIAL = HERE / "manifest.partial.json"  # list in progress, not in git
 MANIFEST, REJECTED, IMAGES = HERE / "manifest.json", HERE / "rejected.json", HERE / "images"
-UA = "NutriSnapEval/1.0 (student project; food photo evaluation) python-urllib"
+UA = "food-photo-research/1.0 python-urllib"
 OK_LICENCE = re.compile(r"^(CC0|Public domain|PDM|CC BY(-SA)? \d)", re.I)
 PER_AUTHOR = 4
 
@@ -91,7 +91,7 @@ def choose() -> None:
                 if len(picked) >= limit or here >= c.get("per_category", limit):
                     break
                 ii = f["imageinfo"][0]
-                meta = ii.get("extmetadata", {})
+                meta = ii.get("extmetadata") or {}  # an empty one comes back as []
                 lic = meta.get("LicenseShortName", {}).get("value", "")
                 artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", ""))
                 author = html.unescape(artist).strip()[:80] or "unknown"
@@ -118,7 +118,7 @@ def choose() -> None:
 
 def fetch() -> int:
     missing = 0
-    items = json.loads(MANIFEST.read_text())["items"]
+    items = json.loads((PARTIAL if PARTIAL.exists() else MANIFEST).read_text())["items"]
     for n, it in enumerate(items):
         dest = IMAGES / it["file"]
         if dest.exists():

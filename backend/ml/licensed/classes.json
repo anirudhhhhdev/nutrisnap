@@ -13,7 +13,7 @@
   "poha": {"accept": ["poha"], "categories": ["Poha"]},
   "upma": {"accept": ["upma"], "categories": ["Upma"]},
   "idli": {"accept": ["idli"], "categories": ["Idli"]},
-  "medu-vada": {"accept": ["medu-vada"], "categories": ["Medu vada", "Vada", "Uddina vada"]},
+  "medu-vada": {"accept": ["medu-vada"], "categories": ["Medu Vada", "Vada", "Uddina vada"]},
   "sambar": {"accept": ["sambar"], "categories": ["Sambar (dish)"]},
   "rasam": {"accept": ["rasam"], "categories": ["Rasam"]},
   "rajma": {"accept": ["rajma"], "categories": ["Rajma"]},
@@ -47,9 +47,9 @@
   "burger": {"accept": ["burger", "cheeseburger"], "categories": ["Hamburgers", "Cheeseburgers"]},
   "burrito": {"accept": ["burrito"], "categories": ["Burritos"]},
   "caesar-salad": {"accept": ["caesar-salad"], "categories": ["Caesar salads", "Caesar salad"]},
-  "chicken-curry": {"accept": ["chicken-curry"], "categories": ["Chicken curry"]},
+  "chicken-curry": {"accept": ["chicken-curry"], "categories": ["Chicken curries"]},
   "cake": {"accept": ["cake"], "categories": ["Chocolate cakes"]},
-  "club-sandwich": {"accept": ["club-sandwich"], "categories": ["Club sandwiches"]},
+  "club-sandwich": {"accept": ["club-sandwich"], "categories": ["Club sandwich"]},
   "donut": {"accept": ["donut"], "categories": ["Doughnuts", "Donuts"]},
   "falafel": {"accept": ["falafel"], "categories": ["Falafel"]},
   "french-fries": {"accept": ["french-fries"], "categories": ["French fries"]},
@@ -72,6 +72,6 @@
   "tacos": {"accept": ["tacos"], "categories": ["Tacos"]},
   "waffles": {"accept": ["waffles"], "categories": ["Waffles", "Belgian waffles"]},
   "thali": {"accept": [], "limit": 60, "categories": ["Thali", "Gujarati thali", "Rajasthani thali"]},
-  "not-food": {"accept": [], "limit": 330, "per_category": 14, "categories": ["Dogs", "Cats", "Automobiles", "Bicycles", "Buildings", "Landscapes", "Flowers", "Trees", "Chairs", "Laptops", "Mobile phones", "Books", "Shoes", "Portrait photographs", "Documents", "Empty plates", "Cutlery", "Cookware", "Tables (furniture)", "Toys", "Handbags", "Computer keyboards", "Rocks", "Textiles", "Soap", "Candles", "Pills", "Beaches", "Streets", "Birds", "Clocks", "Bottles", "Kitchens", "Bowls", "Ceramics", "Musical instruments"]}
+  "not-food": {"accept": [], "limit": 330, "per_category": 14, "categories": ["Dogs", "Cats", "Red automobiles", "Bicycles", "Buildings", "Landscapes", "Flowers", "Trees", "Chairs", "Laptops", "Mobile phones", "Books", "Shoes", "Portrait photographs", "Documents", "Empty plates", "Cutlery", "Cookware", "Tables", "Toys", "Handbags", "Computer keyboards", "Rocks", "Textiles", "Soap", "Candles", "Pills", "Beaches", "Streets at night", "Pigeons", "Clocks", "Bottles", "Kitchens", "Ceramic bowls", "Ceramics", "Musical instruments"]}
  }
 }
