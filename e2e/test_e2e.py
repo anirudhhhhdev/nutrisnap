@@ -108,14 +108,13 @@ def test_full_journey():
         # the result explains itself: provenance + a decision/confidence line
         expect(page.get_by_test_id("nutrition-source")).to_contain_text("USDA verified")
 
-        # 4. choose portion: 2 slices (100 g each, 266 kcal/100 g from USDA FDC 2708616)
+        # 4. choose portion: 2 slices (86 g each, 266 kcal/100 g from USDA FDC 2708616)
         page.get_by_label("Serving").select_option("1 slice")
         page.get_by_role("button", name="More").click()  # steps are half servings
         page.get_by_role("button", name="More").click()
         expect(page.get_by_test_id("qty")).to_have_value("2")
-        expect(page.get_by_test_id("portion-kcal")).to_have_text("532")
+        expect(page.get_by_test_id("portion-kcal")).to_have_text("458")
         page.get_by_role("group", name="Meal").get_by_role("button", name="Dinner").click()
-        shot(page, "snap-desktop")
         page.get_by_test_id("save-meal").click()
         expect(page.get_by_test_id("saved")).to_contain_text("Logged Margherita Pizza")
 
@@ -123,14 +122,14 @@ def test_full_journey():
         page.get_by_role("link", name="View diary").click()
         row = page.get_by_test_id("meal-row").filter(has_text="Margherita Pizza")
         expect(row).to_be_visible()
-        expect(row.get_by_test_id("meal-kcal")).to_have_text("532")
-        expect(page.get_by_test_id("day-kcal")).to_have_text("532")
+        expect(row.get_by_test_id("meal-kcal")).to_have_text("458")
+        expect(page.get_by_test_id("day-kcal")).to_have_text("458")
         row.click()
         page.get_by_role("button", name="More").click()
-        expect(page.get_by_test_id("update-meal")).to_contain_text("665")
+        expect(page.get_by_test_id("update-meal")).to_contain_text("572")
         page.get_by_test_id("update-meal").click()
-        expect(row.get_by_test_id("meal-kcal")).to_have_text("665")
-        expect(row).to_contain_text("2.5 × 1 slice · 250 g")
+        expect(row.get_by_test_id("meal-kcal")).to_have_text("572")
+        expect(row).to_contain_text("2.5 × 1 slice · 215 g")
 
         # 5b. a second dish from the same photo, by drawing a box
         page.get_by_role("link", name="Snap").first.click()
@@ -160,7 +159,7 @@ def test_full_journey():
 
         # 6. trends renders with that day
         page.get_by_role("link", name="Trends").first.click()
-        expect(page.get_by_test_id("avg-kcal")).to_contain_text("665")
+        expect(page.get_by_test_id("avg-kcal")).to_contain_text("572")
         expect(page.get_by_role("img", name=re.compile("Calories per day"))).to_be_visible()
         expect(page.get_by_text("Margherita Pizza", exact=True)).to_be_visible()
 
@@ -189,7 +188,13 @@ def test_full_journey():
         page.get_by_role("button", name="Try the demo").click()
         expect(page.get_by_role("heading", name="What’s on your plate?")).to_be_visible()
         expect(page.get_by_role("note")).to_contain_text("resets automatically")
-        # a Commons butter-chicken photo the model is unsure about (confidence ~0.23, below the threshold)
+        if (TESTSET / "palak-paneer/palak-paneer_2.jpg").exists():
+            page.get_by_test_id("file-input").set_input_files(str(photo("palak-paneer/palak-paneer_2.jpg", "pizza.jpg")))
+            expect(page.get_by_test_id("picked-food")).to_have_text("Palak Paneer", timeout=30000)
+            shot(page, "snap-desktop")
+            page.get_by_role("link", name="Diary").first.click()
+            page.get_by_role("link", name="Snap").first.click()
+        # a Commons butter-chicken photo the model is unsure about (confidence ~0.2, below the threshold)
         if (TESTSET / "butter-chicken/butter-chicken_2.jpg").exists():  # fetched by `python -m ml.fetch_testset`
             page.get_by_test_id("file-input").set_input_files(str(photo("butter-chicken/butter-chicken_2.jpg", "pizza.jpg")))
             expect(page.get_by_role("group", name="Top matches")).to_be_visible(timeout=30000)

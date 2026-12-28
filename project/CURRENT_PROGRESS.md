@@ -1,4 +1,3 @@
 # Progress
 
-Licensed photos are being collected from Wikimedia Commons (`backend/ml/licensed/collect.py`; about 70 classes, limited by Wikimedia's request limits).
-It saves after every class and continues where it stopped: `cd backend && .venv/bin/python -m ml.licensed.collect list`, then `… fetch`.
+28 December 2026: every item of the brief that needs no decision, password or live server is built on `cleanup-2026-12`. What is left is in NEXT_ACTIONS.md.

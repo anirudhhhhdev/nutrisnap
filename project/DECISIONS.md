@@ -5,3 +5,6 @@
 - Personalisation steps in only when the model is unsure or the photo is nearly the same (B10). It costs people with many corrections about 1.5 points of accuracy, and changes far fewer right answers into wrong ones.
 - `package-lock.json` and pinned Python requirements are committed; model files have a fixed revision and checksums.
 - Photos are stored for 24 hours only.
+- The model is trained only on openly licensed photos. The research sets are used only for testing (B8, waiting for the owner's confirmation).
+- A dish without its own USDA record is calculated from a written recipe with USDA ingredient values and shown as approximate, never as verified.
+- Hints for other dishes on a plate stay strict: a lower limit found a few more dishes but showed wrong hints on many single-dish photos.

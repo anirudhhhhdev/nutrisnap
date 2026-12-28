@@ -1,11 +1,11 @@
-# Handoff (27 December 2026)
+# Handoff (28 December 2026)
 
 - PROJECT NAME: NutriSnap
-- CURRENT DEVELOPMENT PHASE: 3, recognition quality with licensed photos
-- LAST SUCCESSFULLY COMPLETED TASK: README restructure and interview guide
-- CURRENT TASK: collecting licensed photos (CURRENT_PROGRESS.md)
+- CURRENT DEVELOPMENT PHASE: waiting for the owner, then deployment
+- LAST SUCCESSFULLY COMPLETED TASK: licensed model, sourced nutrition, screenshots
+- CURRENT TASK: none that can go on without the owner
 - FILES MODIFIED / CREATED: `git diff --stat main...cleanup-2026-12`
-- FILES REMAINING: README.md, backend/data/foods.json, backend/artifacts
+- FILES REMAINING: none; after the deployment only live measurements in docs/RESULTS.md
 - LAST SUCCESSFUL BUILD: GitHub checks on pull request #3
 - LAST TEST RESULTS: TESTING_STATUS.md
 - CURRENT ERRORS: the live API is down (BLOCKERS.md, item 0)
@@ -14,4 +14,4 @@
 - AUTHENTICATION STATUS: email and password with JWT; demo account
 - PENDING CONFIGURATIONS / BLOCKING ISSUES: BLOCKERS.md
 - NEXT EXACT ACTION: step 1 in NEXT_ACTIONS.md
-- NEXT EXPECTED RESULT: `backend/ml/licensed/manifest.json` with about 70 classes
+- NEXT EXPECTED RESULT: /api/health answers 200
