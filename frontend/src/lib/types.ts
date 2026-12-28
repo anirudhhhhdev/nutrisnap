@@ -18,6 +18,7 @@ export type Food = {
   aliases: string[];
   source: string;
   verified?: boolean;
+  source_type?: "usda" | "recipe";
   source_id?: string | null;
   source_url?: string | null;
   source_note?: string;
@@ -66,7 +67,8 @@ export type ModelCard = {
 
 export type FoodsMeta = {
   total: number; verified: number; indian_total: number; indian_verified: number;
-  verified_source: string; servings_verified: boolean;
+  verified_source: string; from_recipe: number;
+  servings_total: number; servings_verified: number;
 };
 
 export type Meal = {

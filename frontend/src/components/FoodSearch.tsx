@@ -64,7 +64,7 @@ export default function FoodSearch({ onPick, placeholder = "Search foods — dal
               className={i === active ? "active" : ""} onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => { e.preventDefault(); pick(f); }}>
               <span>{f.name}</span>
-              <span className="faint xs num">{f.custom ? `${kcal(f.per_serving!.kcal)} kcal / ${f.servings[0].label} · yours` : `${f.verified ? "" : "≈ "}${kcal(f.per100g!.kcal)} kcal / 100 g · ${f.verified ? "USDA" : "estimate"}`}</span>
+              <span className="faint xs num">{f.custom ? `${kcal(f.per_serving!.kcal)} kcal / ${f.servings[0].label} · yours` : `${f.verified ? "" : "≈ "}${kcal(f.per100g!.kcal)} kcal / 100 g · ${f.verified ? "USDA" : f.source_type === "recipe" ? "recipe" : "estimate"}`}</span>
             </li>
           ))}
           {!loading && items.length === 0 && <li className="search-empty" role="presentation">No match for “{q}”. Try a simpler name.</li>}

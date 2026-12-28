@@ -1,15 +1,31 @@
 {
- "about": "Hand-made mapping from NutriSnap food ids to USDA FoodData Central records. Only records that describe the same dish were mapped; everything else stays an unverified estimate. Checked by reading the USDA description, not by taste.",
+ "about": "Hand-made mapping from NutriSnap food ids to USDA FoodData Central records. Only records that describe the same food were mapped; every other dish is calculated from data/recipes.json. Checked by reading the USDA description, not by taste.",
  "foods": {
   "roti": {
    "fdc_id": 2707713,
    "usda_description": "Bread, chappatti or roti",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 roti": [
+     "1 medium chappatti or roti (7\")",
+     1
+    ],
+    "2 rotis": [
+     "1 medium chappatti or roti (7\")",
+     2
+    ]
+   }
   },
   "paratha": {
    "fdc_id": 2707715,
    "usda_description": "Bread, paratha",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 paratha": [
+     "1 paratha",
+     1
+    ]
+   }
   },
   "naan": {
    "fdc_id": 2707613,
@@ -19,7 +35,17 @@
   "puri": {
    "fdc_id": 2707714,
    "usda_description": "Bread, puri",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 puri": [
+     "1 puri (approx 4-4/5\" dia)",
+     1
+    ],
+    "4 puris": [
+     "1 puri (approx 4-4/5\" dia)",
+     4
+    ]
+   }
   },
   "plain-rice": {
    "fdc_id": 2708408,
@@ -91,7 +117,13 @@
   "curd": {
    "fdc_id": 2705418,
    "usda_description": "Yogurt, whole milk, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "masala-dosa": {
    "fdc_id": 2709129,
@@ -106,12 +138,36 @@
   "idli": {
    "fdc_id": 2708346,
    "usda_description": "Idli",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 idli": [
+     "1 item",
+     1
+    ],
+    "2 idli": [
+     "1 item",
+     2
+    ],
+    "4 idli": [
+     "1 item",
+     4
+    ]
+   }
   },
   "medu-vada": {
    "fdc_id": 2709130,
    "usda_description": "Vada",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 vada": [
+     "1 item, any size",
+     1
+    ],
+    "2 vada": [
+     "1 item, any size",
+     2
+    ]
+   }
   },
   "upma": {
    "fdc_id": 2709128,
@@ -121,23 +177,51 @@
   "samosa": {
    "fdc_id": 2708730,
    "usda_description": "Samosa",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 samosa": [
+     "1 regular/large",
+     1
+    ],
+    "2 samosas": [
+     "1 regular/large",
+     2
+    ]
+   }
   },
   "pakora": {
    "fdc_id": 2710066,
    "usda_description": "Pakora",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 pakora",
+     1
+    ]
+   }
   },
   "besan-ladoo": {
    "fdc_id": 2710351,
    "usda_description": "Ladoo, round ball",
    "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
-   "note": "USDA record does not specify besan vs other ladoo"
+   "note": "USDA record does not specify besan vs other ladoo",
+   "portions": {
+    "1 ladoo": [
+     "1 piece",
+     1
+    ]
+   }
   },
   "barfi": {
    "fdc_id": 2705700,
    "usda_description": "Barfi or Burfi, Indian dessert",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 piece",
+     1
+    ]
+   }
   },
   "kheer": {
    "fdc_id": 2705685,
@@ -148,12 +232,28 @@
   "chicken-momos": {
    "fdc_id": 2708708,
    "usda_description": "Wonton, dumpling or pot sticker, steamed",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 item, any size",
+     1
+    ],
+    "1 plate (6)": [
+     "1 item, any size",
+     6
+    ]
+   }
   },
   "coconut-water": {
    "fdc_id": 2707572,
    "usda_description": "Coconut water, unsweetened",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 coconut": [
+     "1 coconut yields",
+     1
+    ]
+   }
   },
   "cola": {
    "fdc_id": 2710541,
@@ -174,27 +274,65 @@
    "fdc_id": 2708616,
    "usda_description": "Pizza, cheese, from restaurant or fast food, medium crust",
    "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
-   "note": "cheese pizza used for margherita"
+   "note": "cheese pizza used for margherita",
+   "portions": {
+    "1 slice": [
+     "1 piece, medium pizza",
+     1
+    ],
+    "1 medium pizza": [
+     "1 medium pizza (11-12\" diameter)",
+     1
+    ]
+   }
   },
   "pepperoni-pizza": {
    "fdc_id": 2708640,
    "usda_description": "Pizza with pepperoni, from restaurant or fast food,  medium crust",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 slice": [
+     "1 piece, medium pizza",
+     1
+    ],
+    "1 medium pizza": [
+     "1 medium pizza (11-12\" diameter)",
+     1
+    ]
+   }
   },
   "burger": {
    "fdc_id": 2706920,
    "usda_description": "Hamburger, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 burger": [
+     "1 hamburger",
+     1
+    ]
+   }
   },
   "cheeseburger": {
    "fdc_id": 2706888,
    "usda_description": "Cheeseburger, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 burger": [
+     "1 cheeseburger",
+     1
+    ]
+   }
   },
   "veg-burger": {
    "fdc_id": 2707481,
    "usda_description": "Veggie burger, on bun",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 burger": [
+     "1 sandwich",
+     1
+    ]
+   }
   },
   "french-fries": {
    "fdc_id": 2709456,
@@ -204,32 +342,72 @@
   "hot-dog": {
    "fdc_id": 2707056,
    "usda_description": "Hot dog sandwich, NFS, on white bun",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 hot dog": [
+     "1 sandwich",
+     1
+    ]
+   }
   },
   "fried-chicken": {
    "fdc_id": 2705949,
    "usda_description": "Chicken, NS as to part, fried, coated, skin / coating eaten",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 piece",
+     1
+    ]
+   }
   },
   "tacos": {
    "fdc_id": 2708514,
    "usda_description": "Taco, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 taco": [
+     "1 small/regular",
+     1
+    ]
+   }
   },
   "burrito": {
    "fdc_id": 2708534,
    "usda_description": "Burrito, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 burrito": [
+     "1 small/regular",
+     1
+    ]
+   }
   },
   "falafel": {
    "fdc_id": 2707408,
    "usda_description": "Falafel",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 patty",
+     1
+    ],
+    "5 pieces": [
+     "1 patty",
+     5
+    ]
+   }
   },
   "hummus": {
    "fdc_id": 2707402,
    "usda_description": "Hummus, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 tbsp": [
+     "1 tablespoon",
+     1
+    ]
+   }
   },
   "nachos": {
    "fdc_id": 2708577,
@@ -239,7 +417,17 @@
   "potato-chips": {
    "fdc_id": 2709422,
    "usda_description": "Potato chips, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 small pack": [
+     "1 small single serving bag",
+     1
+    ],
+    "1 large pack": [
+     "1 large single serving bag",
+     1
+    ]
+   }
   },
   "popcorn": {
    "fdc_id": 2708216,
@@ -279,7 +467,17 @@
   "sushi": {
    "fdc_id": 2708959,
    "usda_description": "Sushi, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 piece",
+     1
+    ],
+    "1 roll (8 pcs)": [
+     "1 piece",
+     8
+    ]
+   }
   },
   "green-salad": {
    "fdc_id": 2709822,
@@ -289,17 +487,35 @@
   "sandwich": {
    "fdc_id": 2709132,
    "usda_description": "Vegetable sandwich on white",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 sandwich": [
+     "1 regular",
+     1
+    ]
+   }
   },
   "club-sandwich": {
    "fdc_id": 2706993,
    "usda_description": "Club sandwich on white",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 sandwich": [
+     "1 sandwich, any size",
+     1
+    ]
+   }
   },
   "omelette": {
    "fdc_id": 2707200,
    "usda_description": "Egg omelet or scrambled egg, made with oil",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 omelette (2 eggs)": [
+     "1 egg",
+     2
+    ]
+   }
   },
   "scrambled-eggs": {
    "fdc_id": 2707198,
@@ -309,22 +525,58 @@
   "boiled-egg": {
    "fdc_id": 173424,
    "usda_description": "Egg, whole, cooked, hard-boiled",
-   "dataset": "SR Legacy"
+   "dataset": "SR Legacy",
+   "portions": {
+    "1 egg": [
+     "1 large",
+     1
+    ],
+    "2 eggs": [
+     "1 large",
+     2
+    ]
+   }
   },
   "fried-egg": {
    "fdc_id": 2707158,
    "usda_description": "Egg, whole, fried with oil",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 egg": [
+     "1 egg",
+     1
+    ],
+    "2 eggs": [
+     "1 egg",
+     2
+    ]
+   }
   },
   "pancakes": {
    "fdc_id": 2708304,
    "usda_description": "Pancakes, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 pancake": [
+     "1 medium pancake",
+     1
+    ],
+    "stack of 3": [
+     "1 medium pancake",
+     3
+    ]
+   }
   },
   "waffles": {
    "fdc_id": 2708325,
    "usda_description": "Waffle, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 waffle": [
+     "1 medium waffle",
+     1
+    ]
+   }
   },
   "oatmeal": {
    "fdc_id": 2708383,
@@ -334,27 +586,65 @@
   "white-bread": {
    "fdc_id": 2707598,
    "usda_description": "Bread, white",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 slice": [
+     "1 medium or regular slice",
+     1
+    ],
+    "2 slices": [
+     "1 medium or regular slice",
+     2
+    ]
+   }
   },
   "brown-bread": {
    "fdc_id": 2707709,
    "usda_description": "Bread, whole wheat",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 slice": [
+     "1 medium or regular slice",
+     1
+    ],
+    "2 slices": [
+     "1 medium or regular slice",
+     2
+    ]
+   }
   },
   "croissant": {
    "fdc_id": 2707678,
    "usda_description": "Croissant",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 croissant": [
+     "1 medium croissant",
+     1
+    ]
+   }
   },
   "bagel": {
    "fdc_id": 2707684,
    "usda_description": "Bagel",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 bagel": [
+     "1 regular",
+     1
+    ]
+   }
   },
   "donut": {
    "fdc_id": 2708062,
    "usda_description": "Doughnut, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 donut": [
+     "1 doughnut",
+     1
+    ]
+   }
   },
   "cake": {
    "fdc_id": 2707866,
@@ -364,22 +654,54 @@
   "brownie": {
    "fdc_id": 2707903,
    "usda_description": "Cookie, brownie, NS as to icing",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 piece": [
+     "1 medium",
+     1
+    ]
+   }
   },
   "cookies": {
    "fdc_id": 2707909,
    "usda_description": "Cookie, chocolate chip",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cookie": [
+     "1 medium cookie",
+     1
+    ],
+    "3 cookies": [
+     "1 medium cookie",
+     3
+    ]
+   }
   },
   "ice-cream": {
    "fdc_id": 2705630,
    "usda_description": "Ice cream, vanilla",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 scoop": [
+     "1 scoop",
+     1
+    ],
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "chocolate": {
    "fdc_id": 167587,
    "usda_description": "Candies, milk chocolate",
-   "dataset": "SR Legacy"
+   "dataset": "SR Legacy",
+   "portions": {
+    "1 bar": [
+     "1 bar (1.55 oz)",
+     1
+    ]
+   }
   },
   "tomato-soup": {
    "fdc_id": 2709758,
@@ -399,12 +721,24 @@
   "steak": {
    "fdc_id": 2705824,
    "usda_description": "Beef, steak, NFS",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 steak": [
+     "1 regular",
+     1
+    ]
+   }
   },
   "salmon": {
    "fdc_id": 2706287,
    "usda_description": "Fish, salmon, grilled",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 fillet": [
+     "1 small/regular fillet",
+     1
+    ]
+   }
   },
   "tofu": {
    "fdc_id": 2707435,
@@ -414,72 +748,176 @@
   "greek-yogurt": {
    "fdc_id": 2705422,
    "usda_description": "Yogurt, Greek, whole milk, plain",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "peanut-butter": {
    "fdc_id": 2707537,
    "usda_description": "Peanut butter",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 tbsp": [
+     "1 tablespoon",
+     1
+    ]
+   }
   },
   "almonds": {
    "fdc_id": 170567,
    "usda_description": "Nuts, almonds",
-   "dataset": "SR Legacy"
+   "dataset": "SR Legacy",
+   "portions": {
+    "10 almonds": [
+     "1 almond",
+     10
+    ],
+    "1 handful": [
+     "1 oz (23 whole kernels)",
+     1
+    ]
+   }
   },
   "banana": {
    "fdc_id": 2709224,
    "usda_description": "Banana, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 medium": [
+     "1 banana",
+     1
+    ]
+   }
   },
   "apple": {
    "fdc_id": 2709215,
    "usda_description": "Apple, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 medium": [
+     "1 medium",
+     1
+    ]
+   }
   },
   "mango": {
    "fdc_id": 2709242,
    "usda_description": "Mango, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 mango": [
+     "1 mango",
+     1
+    ],
+    "1 cup sliced": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "orange": {
    "fdc_id": 2709171,
    "usda_description": "Orange, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 orange": [
+     "1 fruit",
+     1
+    ]
+   }
   },
   "grapes": {
    "fdc_id": 2709237,
    "usda_description": "Grapes, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "watermelon": {
    "fdc_id": 2709270,
    "usda_description": "Watermelon, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "papaya": {
    "fdc_id": 2709246,
    "usda_description": "Papaya, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "pineapple": {
    "fdc_id": 2709260,
    "usda_description": "Pineapple, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "strawberries": {
    "fdc_id": 2709283,
    "usda_description": "Strawberries, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup": [
+     "1 cup",
+     1
+    ]
+   }
   },
   "guava": {
    "fdc_id": 2709238,
    "usda_description": "Guava, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 guava": [
+     "1 fruit",
+     1
+    ]
+   }
   },
   "pomegranate": {
    "fdc_id": 2709267,
    "usda_description": "Pomegranate, raw",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
+   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)",
+   "portions": {
+    "1 cup arils": [
+     "1 cup",
+     1
+    ]
+   }
+  },
+  "milk": {
+   "fdc_id": 171265,
+   "usda_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+   "dataset": "SR Legacy",
+   "note": "Indian toned milk has about 3% fat; this record has 3.25%"
+  },
+  "pav": {
+   "fdc_id": 172796,
+   "usda_description": "Rolls, hamburger or hotdog, plain",
+   "dataset": "SR Legacy",
+   "note": "pav is the same kind of soft white roll"
   }
  }
 }

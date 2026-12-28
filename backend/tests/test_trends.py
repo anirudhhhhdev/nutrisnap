@@ -24,7 +24,9 @@ def test_trends_endpoint(client, new_user):
                                     "serving_label": "1 plate", "quantity": 1}, headers=h)
     t = client.get("/api/trends", params={"days": 7, "end": end.isoformat()}, headers=h).json()
     assert len(t["days"]) == 7 and t["days"][-1]["date"] == "2026-04-20"
-    expected = by_id()["idli"]["per100g"]["kcal"] * 1.6 + by_id()["chicken-biryani"]["per100g"]["kcal"] * 3.5
+    grams = {(f, s["label"]): s["grams"] for f in ("idli", "chicken-biryani") for s in by_id()[f]["servings"]}
+    expected = (by_id()["idli"]["per100g"]["kcal"] * 4 * grams["idli", "1 idli"]
+                + by_id()["chicken-biryani"]["per100g"]["kcal"] * grams["chicken-biryani", "1 plate"]) / 100
     assert abs(t["days"][-1]["kcal"] - expected) < 0.2 and t["days"][0]["meals"] == 0
     assert t["logged_days"] == 3 and t["streak"] == 3
     assert t["top_foods"][0]["food_id"] == "idli" and t["top_foods"][0]["count"] == 3

@@ -63,7 +63,7 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
           P {fmt(meal.nutrients.protein, 0)} · C {fmt(meal.nutrients.carbs, 0)} · F {fmt(meal.nutrients.fat, 0)}
         </span>
         <span className={`entry-kcal num ${estimate ? "is-estimate" : ""}`}
-          title={meal.custom_food ? "Your own numbers" : meal.nutrition_verified === false ? "Estimate — unverified nutrition values" : "USDA-verified nutrition values"}>
+          title={meal.custom_food ? "Your own numbers" : meal.nutrition_verified === false ? "Approximate — calculated from a typical recipe" : "USDA-verified nutrition values"}>
           {estimate && <span className="approx" aria-label="estimated">≈</span>}
           <span data-testid="meal-kcal">{kcal(meal.nutrients.kcal)}</span>
         </span>
@@ -170,7 +170,7 @@ export default function Diary() {
             </div>
           ))}
           {day && !empty && (
-            <p className="xs faint legend"><span className="approx">≈</span> estimate — nutrition values not verified against a database</p>
+            <p className="xs faint legend"><span className="approx">≈</span> approximate — calculated from a typical recipe, not copied from a database record</p>
           )}
           {day && !empty && (
             <div className="day-total num">
