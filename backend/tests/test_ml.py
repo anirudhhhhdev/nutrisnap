@@ -155,3 +155,15 @@ def test_encoder_reports_missing_text_tower(tmp_path):
     (tmp_path / "tokenizer.json").write_bytes(b"x")
     with pytest.raises(FileNotFoundError, match="text_model.onnx or text_model_quantized.onnx"):
         ClipEncoder(tmp_path, [], tmp_path / "cache")
+
+
+def test_temperature_for_the_shown_confidence():
+    from app.ml.calibration import apply_temperature, brier_top1, fit_temperature_top1, top1
+    rng = np.random.default_rng(0)
+    p = np.full((400, 5), 0.0125)
+    p[:, 0] = 0.95                                             # always 95% sure ...
+    accept = [{0} if ok else {1} for ok in rng.random(400) < 0.6]   # ... but right 60% of the time
+    t = fit_temperature_top1(p, accept)
+    conf, ok = top1(apply_temperature(p, t), accept)
+    assert t > 1.5 and abs(conf.mean() - ok.mean()) < 0.2
+    assert brier_top1(conf, ok) < brier_top1(*top1(p, accept))

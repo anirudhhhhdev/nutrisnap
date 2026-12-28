@@ -36,6 +36,7 @@ from app.ml.calibration import (  # noqa: E402
     brier_top1,
     coverage_curve,
     fit_temperature,
+    fit_temperature_top1,
     nll,
     pick_threshold,
     reliability,
@@ -44,10 +45,12 @@ from app.ml.calibration import (  # noqa: E402
 )
 from app.ml.clip_model import LOGIT_SCALE, ClipEncoder, labels_from_foods  # noqa: E402
 from app.ml.personalize import blend, knn_probs  # noqa: E402
-from app.ml.pipeline import hybrid  # noqa: E402
+from app.ml.pipeline import MIXES  # noqa: E402
 from app.ml.probe import train_probe  # noqa: E402
 from ml.datasets import PROCESSED  # noqa: E402
-from ml.embeddings import embed_rows, load_set  # noqa: E402
+from ml.embeddings import NEAR_DUPLICATE, embed_rows, licensed_splits, load_set  # noqa: E402
+
+NOT_FOOD_BEFORE = 0.55   # the threshold in the app before the licensed non-food photos (18 photos)
 
 
 def git_info() -> dict:
@@ -71,6 +74,11 @@ def scores(P: np.ndarray, accept: list[set[int]]) -> dict:
     t1 = np.array([order[i, 0] in a for i, a in enumerate(accept)])
     t5 = np.array([bool(set(order[i]) & a) for i, a in enumerate(accept)])
     return {"top1": round(float(t1.mean()), 4), "top5": round(float(t5.mean()), 4), "n": len(accept), "_t1": t1}
+
+
+def covered(conf: np.ndarray, corr: np.ndarray, thr: float) -> dict:
+    m = conf >= thr
+    return {"coverage": round(float(m.mean()), 4), "accuracy_when_answering": round(float(corr[m].mean()), 4)}
 
 
 def macro(t1: np.ndarray, groups: list[str]) -> float:
@@ -100,11 +108,25 @@ def main() -> None:
     M_single = enc.build_label_matrix(ensemble=False)
     M_ens = enc.label_matrix
 
+    mix = cfg["hybrid"].get("mix", "average")
+    hybrid = MIXES[mix]
+
     # ---------------- data ----------------
     rows, embs, latency = [], [], {}
-    for name in cfg["datasets"]:
+    also_test = cfg.get("also_test", [])   # sets the model never trains on; only their test split is scored
+    nonfood = {}
+    for name in cfg["datasets"] + also_test:
         r = load_set(name)
         e, ms = embed_rows(enc, r, name)
+        if name in also_test:
+            r = [{**x, "split": "old_test" if x["split"] == "test" else "unused"} for x in r]
+        nf = np.array([x["source_class"] == "not-food" for x in r])
+        nonfood[name] = (np.array([x["split"] for x in r])[nf], e[nf])
+        ok = np.array([bool(x["accept"]) and set(x["accept"]) <= set(ids) for x in r])   # one known dish
+        r, e = [x for x, k in zip(r, ok) if k], e[ok]
+        if name == "licensed":
+            kept = np.concatenate(licensed_splits(r, e, embed_rows(enc, load_set(cfg["ood_set"]), cfg["ood_set"])[0]))
+            r, e = [r[i] for i in kept], e[kept]
         rows += r
         embs.append(e)
         latency[name] = ms
@@ -125,6 +147,7 @@ def main() -> None:
         return np.where(split == s)[0]
 
     tr, va, te = sel("train"), sel("val"), sel("test")
+    scored = [("val", va), ("test", te)] + ([("old_test", sel("old_test"))] if also_test else [])
     A = lambda ix: [accept[i] for i in ix]  # noqa: E731
     print(f"train {len(tr)}  val {len(va)}  test {len(te)}  ood food {ood_food.sum()}  ood non-food {(~ood_food).sum()}")
 
@@ -132,7 +155,7 @@ def main() -> None:
     zs_single = softmax(LOGIT_SCALE * E @ M_single.T)
     zs_ens = softmax(LOGIT_SCALE * E @ M_ens.T)
 
-    probe_classes = sorted(set(primary))
+    probe_classes = sorted({primary[i] for i in tr})
     pmask = np.isin(ids, probe_classes)
     closed_cols = np.where(pmask)[0]
 
@@ -154,7 +177,7 @@ def main() -> None:
     probe_search = []
     best = None
     for C in cfg["probe"]["C_grid"]:
-        pr = train_probe(Xtr, ytr, C, seed)
+        pr = train_probe(Xtr, ytr, C, seed, cfg["probe"].get("balanced", False))
         s = scores(pr.expand(pr.predict_proba(E[va]), ids), A(va))
         probe_search.append({"C": C, "val_top1": s["top1"], "val_top5": s["top5"]})
         if best is None or s["top1"] > best[1]:
@@ -182,10 +205,10 @@ def main() -> None:
     table = {}
     for name, P in models.items():
         table[name] = {}
-        for sname, ix in (("val", va), ("test", te)):
+        for sname, ix in scored:
             s = scores(P[ix], A(ix))
             entry = {"top1": s["top1"], "top5": s["top5"], "macro_top1": macro(s["_t1"], [cls[i] for i in ix]), "n": s["n"]}
-            for d in cfg["datasets"]:
+            for d in sorted(set(ds[ix])):
                 m = ds[ix] == d
                 sd = scores(P[ix][m], [A(ix)[k] for k in np.where(m)[0]])
                 entry[d] = {"top1": sd["top1"], "top5": sd["top5"], "n": sd["n"]}
@@ -213,10 +236,22 @@ def main() -> None:
     print("chosen:", chosen, "hybrid weight", w_best)
 
     # ---------------- calibration ----------------
-    T = fit_temperature(P[va], A(va))
-    cal = {"temperature": round(T, 4)}
+    P_cal, A_cal = P[va], A(va)
+    if cfg.get("tune_on") == "out_of_fold":
+        # val alone is small: add train photos, each scored by a probe that never saw it or a near-duplicate
+        fold = rng.permutation(len(tr)) % 5
+        for f in range(5):
+            m = fold == f
+            m &= (E[tr] @ E[tr][fold != f].T).max(1) < NEAR_DUPLICATE
+            pr = train_probe(Xtr[fold != f], [y for y, g in zip(ytr, fold) if g != f], C_best, seed,
+                             cfg["probe"].get("balanced", False))
+            full = pr.expand(pr.predict_proba(E[tr[m]]), ids)
+            P_cal = np.concatenate([P_cal, hybrid(zs_ens[tr[m]], full, np.isin(ids, pr.classes), w_best)])
+            A_cal = A_cal + A(tr[m])
+    T = (fit_temperature_top1 if cfg.get("calibrate") == "top1" else fit_temperature)(P_cal, A_cal)
+    cal = {"temperature": round(T, 4), "tuned_on_photos": len(A_cal)}
     rel_tables = {}
-    for sname, ix in (("val", va), ("test", te)):
+    for sname, ix in scored:
         for tag, Q in (("before", P[ix]), ("after", apply_temperature(P[ix], T))):
             conf, corr = top1(Q, A(ix))
             ece, tab = reliability(conf, corr)
@@ -227,7 +262,7 @@ def main() -> None:
 
     # ---------------- abstention ----------------
     Pc = apply_temperature(P, T)
-    conf_va, corr_va = top1(Pc[va], A(va))
+    conf_va, corr_va = top1(apply_temperature(P_cal, T), A_cal)
     conf_te, corr_te = top1(Pc[te], A(te))
     target = cfg["abstention"]["target_accuracy"]
     thr = pick_threshold(conf_va, corr_va, target)
@@ -246,32 +281,40 @@ def main() -> None:
                                                               for i in np.where(~m_te)[0]])), 4) if (~m_te).any() else None},
         "ood_commons": {"coverage": round(float(m_o.mean()), 4),
                         "accuracy_when_answering": round(float(corr_o[m_o].mean()), 4) if m_o.any() else None},
+        **({"old_test": covered(*top1(Pc[sel("old_test")], A(sel("old_test"))), thr)} if also_test else {}),
         "curve_val": coverage_curve(conf_va, corr_va),
         "curve_test": coverage_curve(conf_te, corr_te),
     }
 
     # ---------------- not-food guard ----------------
-    nf = np.where(~ood_food)[0]
-    perm = rng.permutation(nf)
-    k = int(len(perm) * cfg["not_food"]["val_fraction"])
-    nf_val, nf_test = perm[:k], perm[k:]
     fs_food_va, fs_food_te = enc.food_score(E[va]), enc.food_score(E[te])
-    fs_nf = enc.food_score(E_ood)
+    fs_commons = enc.food_score(E_ood[~ood_food])
+    own_split = {k: v for k, v in nonfood.items() if len(v[0])}
+    if own_split:   # licensed non-food photos: threshold from train + val, reported on test
+        s_nf, e_nf = own_split["licensed"]
+        fs = enc.food_score(e_nf)
+        fs_nf_val, fs_nf_test = fs[s_nf != "test"], fs[s_nf == "test"]
+    else:
+        perm = rng.permutation(len(fs_commons))
+        k = int(len(perm) * cfg["not_food"]["val_fraction"])
+        fs_nf_val, fs_nf_test = fs_commons[perm[:k]], fs_commons[perm[k:]]
 
     def guard_at(t, food_scores, nonfood_scores):
         return {"non_food_flagged": round(float((nonfood_scores < t).mean()), 4),
                 "food_wrongly_flagged": round(float((food_scores < t).mean()), 4)}
     grid = np.round(np.arange(0.05, 1.0, 0.05), 2)
-    bal = [((fs_nf[nf_val] < t).mean() + (fs_food_va >= t).mean()) / 2 for t in grid]
+    bal = [((fs_nf_val < t).mean() + (fs_food_va >= t).mean()) / 2 for t in grid]
     t_nf = float(grid[int(np.argmax(bal))])
-    guard = {"n_non_food_val": len(nf_val), "n_non_food_test": len(nf_test), "n_food_test": len(te),
+    guard = {"n_non_food_val": len(fs_nf_val), "n_non_food_test": len(fs_nf_test), "n_food_test": len(te),
              "threshold_chosen_on_val": t_nf,
-             "test_at_chosen": guard_at(t_nf, fs_food_te, fs_nf[nf_test]),
-             "test_at_0.5_old_default": guard_at(0.5, fs_food_te, fs_nf[nf_test])}
+             "test_at_chosen": guard_at(t_nf, fs_food_te, fs_nf_test),
+             "test_at_app_before": {"threshold": NOT_FOOD_BEFORE, **guard_at(NOT_FOOD_BEFORE, fs_food_te, fs_nf_test)},
+             "commons_at_chosen": {"n": len(fs_commons), "non_food_flagged": round(float((fs_commons < t_nf).mean()), 4)},
+             "test_at_0.5_old_default": guard_at(0.5, fs_food_te, fs_nf_test)}
     try:
         from sklearn.metrics import roc_auc_score
-        y = np.r_[np.ones(len(te)), np.zeros(len(nf_test))]
-        guard["test_roc_auc"] = round(float(roc_auc_score(y, np.r_[fs_food_te, fs_nf[nf_test]])), 4)
+        y = np.r_[np.ones(len(te)), np.zeros(len(fs_nf_test))]
+        guard["test_roc_auc"] = round(float(roc_auc_score(y, np.r_[fs_food_te, fs_nf_test])), 4)
     except Exception:
         pass
 
@@ -361,13 +404,13 @@ def main() -> None:
     metrics = {
         "run_id": run_id, "started_at": started.isoformat(timespec="seconds"),
         "finished_at": datetime.now(UTC).isoformat(timespec="seconds"), "seed": seed,
-        "data": {"splits": {"train": len(tr), "val": len(va), "test": len(te)},
+        "data": {"splits": {k: len(ix) for k, ix in [("train", tr)] + scored},
                  "classes": len(set(cls)), "probe_classes": len(probe_classes), "food_list_size": len(ids),
                  "ood_commons": {"food": int(ood_food.sum()), "non_food": int((~ood_food).sum())},
                  "manifest": manifest, "synthetic": False},
         "clip_text_tower": enc.text_precision,
         "models": table, "ood_commons": ood,
-        "probe": {"C_search": probe_search, "C": C_best, "hybrid_search": hybrid_search, "hybrid_weight": w_best},
+        "probe": {"C_search": probe_search, "C": C_best, "balanced": cfg["probe"].get("balanced", False), "mix": mix, "hybrid_search": hybrid_search, "hybrid_weight": w_best},
         "chosen_model": chosen, "calibration": cal, "reliability": rel_tables, "abstention": abst,
         "not_food_guard": guard, "personalisation_simulated": pers,
         "latency_ms_vision_median": latency,
@@ -389,8 +432,8 @@ def main() -> None:
             "ood_commons_top1": ood[chosen]["top1"] if chosen in ood else None,
             "not_food_test": guard["test_at_chosen"],
         }
-        datasets = {"train/val/test": "Food-101 (30 mapped classes) + Indian Food Images (15 classes), real photos",
-                    "sizes": metrics["data"]["splits"], "ood": "Wikimedia Commons hand-picked set", "manifest": manifest}
+        datasets = {"train/val/test": cfg.get("datasets_text", "Food-101 (30 mapped classes) + Indian Food Images (15 classes), real photos"),
+                    "sizes": metrics["data"]["splits"], "ood": "Wikimedia Commons hand-picked set", "manifest": manifest if "food101" in cfg["datasets"] else {}}
         probe_file = None
         if chosen.startswith("hybrid"):
             probe_file = "probe_v1.npz"
@@ -404,7 +447,7 @@ def main() -> None:
         rec = {"run_id": run_id, "created_at": started.isoformat(timespec="seconds"),
                "settings": {"version": f"{run_id}", "mode": "hybrid" if probe_file else "zero_shot",
                             "temperature": round(T, 4), "abstain_below": thr, "not_food_below": t_nf,
-                            "hybrid_weight": w_best if probe_file else 0.0, "probe_file": probe_file,
+                            "hybrid_weight": w_best if probe_file else 0.0, "hybrid_mix": mix, "probe_file": probe_file,
                             "calibrated": True, "text_tower": enc.text_precision,
                             "vision_model": enc.vision_file, "vision_sha256": enc.vision_sha256},
                "metrics": summary, "datasets": datasets, "env": env_info()}

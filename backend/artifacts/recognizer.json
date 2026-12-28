@@ -1,13 +1,14 @@
 {
-  "run_id": "2026-11-26_main-int8rr",
-  "created_at": "2026-11-26T20:26:40+00:00",
+  "run_id": "2026-12-28_licensed",
+  "created_at": "2026-12-28T09:25:43+00:00",
   "settings": {
-    "version": "2026-11-26_main-int8rr",
+    "version": "2026-12-28_licensed",
     "mode": "hybrid",
-    "temperature": 0.7737,
-    "abstain_below": 0.52,
-    "not_food_below": 0.55,
-    "hybrid_weight": 0.5,
+    "temperature": 1.04,
+    "abstain_below": 0.64,
+    "not_food_below": 0.95,
+    "hybrid_weight": 1,
+    "hybrid_mix": "log",
     "probe_file": "probe_v1.npz",
     "calibrated": true,
     "text_tower": "fp32",
@@ -15,60 +16,38 @@
     "vision_sha256": "167c5642b6126bb8"
   },
   "metrics": {
-    "test_top1": 0.7802,
-    "test_top5": 0.9573,
-    "test_top1_zero_shot_single_prompt": 0.757,
-    "test_ece_before": 0.1581,
-    "test_ece_after": 0.0515,
-    "abstain_threshold": 0.52,
-    "test_coverage": 0.7668,
-    "test_accuracy_when_answering": 0.8733,
+    "test_top1": 0.6124,
+    "test_top5": 0.874,
+    "test_top1_zero_shot_single_prompt": 0.5659,
+    "test_ece_before": 0.0266,
+    "test_ece_after": 0.0294,
+    "abstain_threshold": 0.64,
+    "test_coverage": 0.4341,
+    "test_accuracy_when_answering": 0.8616,
     "ood_commons_top1": 0.8608,
     "not_food_test": {
-      "non_food_flagged": 0.8889,
-      "food_wrongly_flagged": 0.0
+      "non_food_flagged": 0.9318,
+      "food_wrongly_flagged": 0.0078
     }
   },
   "datasets": {
-    "train/val/test": "Food-101 (30 mapped classes) + Indian Food Images (15 classes), real photos",
+    "train/val/test": "Wikimedia Commons photos with an open licence, checked by eye (backend/ml/licensed/manifest.json)",
     "sizes": {
-      "train": 1800,
-      "val": 900,
-      "test": 2461
+      "train": 734,
+      "val": 248,
+      "test": 516,
+      "old_test": 2461
     },
     "ood": "Wikimedia Commons hand-picked set",
-    "manifest": {
-      "food101": {
-        "rows": 3300,
-        "splits": {
-          "train": 1200,
-          "val": 600,
-          "test": 1500
-        },
-        "classes": 30,
-        "row_ids_sha256": "7d1fdca089516c59",
-        "file_sha256": "f48f9298b76583a1"
-      },
-      "indianfoods": {
-        "rows": 1861,
-        "splits": {
-          "train": 600,
-          "val": 300,
-          "test": 961
-        },
-        "classes": 15,
-        "row_ids_sha256": "56d709d246578e58",
-        "file_sha256": "694c283288f322d1"
-      }
-    }
+    "manifest": {}
   },
   "env": {
-    "python": "3.13.18",
-    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
-    "numpy": "2.5.5",
+    "python": "3.11.18",
+    "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
     "onnxruntime": "1.32.0",
     "scikit_learn": "1.9.1",
-    "commit": "ce6baed",
+    "commit": "137b48f",
     "dirty": true
   }
 }

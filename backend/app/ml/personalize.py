@@ -21,10 +21,10 @@ from __future__ import annotations
 import numpy as np
 
 K = 5
-MIN_SIM = 0.76      # CLIP image-image cosine below this is "a different kind of photo"
-FULL_SIM = 0.92     # at or above this the neighbour is treated as the same dish
-MAX_ALPHA = 0.6
-SURE_AT = 0.8       # model confidence (calibrated) from which only a near-duplicate counts
+MIN_SIM = 0.72      # CLIP image-image cosine below this is "a different kind of photo"
+FULL_SIM = 0.90     # at or above this the neighbour is treated as the same dish
+MAX_ALPHA = 0.5
+SURE_AT = 0.7       # model confidence (calibrated) from which only a near-duplicate counts
 TAU = 0.03          # softmax temperature over neighbour similarities
 
 

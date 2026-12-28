@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "97 foods have per-100 g values copied from USDA FoodData Central (verified: true); 91 are calculated from data/recipes.json with USDA ingredient values. Serving weights are estimates unless marked source: usda.",
+ "note": "97 foods have per-100 g values copied from USDA FoodData Central (verified: true); 92 are calculated from data/recipes.json with USDA ingredient values. Serving weights are estimates unless marked source: usda.",
  "foods": [
   {
    "id": "roti",
@@ -125,14 +125,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "atta 100 g, potato 120 g, oil 15 g (raw) → 255 g cooked",
    "estimate_per100g": {
     "kcal": 250.0,
     "protein": 5.5,
     "carbs": 35.0,
     "fat": 10.0,
     "fibre": 3.5
-   }
+   },
+   "source_note": "atta 100 g, potato 120 g, oil 15 g (raw) → 255 g cooked"
   },
   {
    "id": "naan",
@@ -207,14 +207,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, curd 30 g, butter 12 g, oil 5 g (raw) → 155 g cooked",
    "estimate_per100g": {
     "kcal": 320.0,
     "protein": 8.5,
     "carbs": 48.0,
     "fat": 10.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 100 g, curd 30 g, butter 12 g, oil 5 g (raw) → 155 g cooked"
   },
   {
    "id": "puri",
@@ -294,14 +294,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, curd 30 g, oil 25 g (raw) → 155 g cooked",
    "estimate_per100g": {
     "kcal": 330.0,
     "protein": 7.0,
     "carbs": 45.0,
     "fat": 14.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 100 g, curd 30 g, oil 25 g (raw) → 155 g cooked"
   },
   {
    "id": "thepla",
@@ -335,14 +335,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "atta 80 g, besan 20 g, fenugreek leaves 40 g, curd 30 g, oil 18 g (raw) → 165 g cooked",
    "estimate_per100g": {
     "kcal": 300.0,
     "protein": 8.0,
     "carbs": 42.0,
     "fat": 11.0,
     "fibre": 5.0
-   }
+   },
+   "source_note": "atta 80 g, besan 20 g, fenugreek leaves 40 g, curd 30 g, oil 18 g (raw) → 165 g cooked"
   },
   {
    "id": "kulcha",
@@ -376,14 +376,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, curd 25 g, butter 8 g (raw) → 140 g cooked",
    "estimate_per100g": {
     "kcal": 280.0,
     "protein": 8.0,
     "carbs": 48.0,
     "fat": 6.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 100 g, curd 25 g, butter 8 g (raw) → 140 g cooked"
   },
   {
    "id": "makki-roti",
@@ -417,14 +417,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "cornmeal 100 g, ghee 6 g (raw) → 150 g cooked",
    "estimate_per100g": {
     "kcal": 280.0,
     "protein": 6.0,
     "carbs": 45.0,
     "fat": 9.0,
     "fibre": 6.0
-   }
+   },
+   "source_note": "cornmeal 100 g, ghee 6 g (raw) → 150 g cooked"
   },
   {
    "id": "pav",
@@ -463,14 +463,14 @@
    "source_url": "https://fdc.nal.usda.gov/food-details/172796/nutrients",
    "servings_source": "estimate",
    "source_type": "usda",
-   "source_note": "pav is the same kind of soft white roll",
    "estimate_per100g": {
     "kcal": 280.0,
     "protein": 8.5,
     "carbs": 52.0,
     "fat": 4.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "pav is the same kind of soft white roll"
   },
   {
    "id": "plain-rice",
@@ -554,14 +554,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 100 g, ghee 8 g, cumin 2 g (raw) → 295 g cooked",
    "estimate_per100g": {
     "kcal": 160.0,
     "protein": 3.0,
     "carbs": 29.0,
     "fat": 3.5,
     "fibre": 0.8
-   }
+   },
+   "source_note": "rice 100 g, ghee 8 g, cumin 2 g (raw) → 295 g cooked"
   },
   {
    "id": "chicken-biryani",
@@ -779,14 +779,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 60 g, moong dal 60 g, ghee 10 g, onion 30 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 120.0,
     "protein": 4.5,
     "carbs": 20.0,
     "fat": 2.5,
     "fibre": 2.2
-   }
+   },
+   "source_note": "rice 60 g, moong dal 60 g, ghee 10 g, onion 30 g (raw) → 480 g cooked"
   },
   {
    "id": "curd-rice",
@@ -825,14 +825,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 70 g, curd 200 g, milk 50 g, oil 5 g (raw) → 455 g cooked",
    "estimate_per100g": {
     "kcal": 125.0,
     "protein": 3.5,
     "carbs": 20.0,
     "fat": 3.5,
     "fibre": 0.5
-   }
+   },
+   "source_note": "rice 70 g, curd 200 g, milk 50 g, oil 5 g (raw) → 455 g cooked"
   },
   {
    "id": "lemon-rice",
@@ -870,14 +870,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 100 g, oil 15 g, peanuts 20 g, lemon juice 20 g (raw) → 335 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 3.0,
     "carbs": 28.0,
     "fat": 5.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "rice 100 g, oil 15 g, peanuts 20 g, lemon juice 20 g (raw) → 335 g cooked"
   },
   {
    "id": "bisi-bele-bath",
@@ -911,14 +911,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 60 g, toor dal 50 g, carrot 40 g, green beans 40 g, ghee 15 g, tamarind 8 g (raw) → 520 g cooked",
    "estimate_per100g": {
     "kcal": 140.0,
     "protein": 4.0,
     "carbs": 22.0,
     "fat": 4.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "rice 60 g, toor dal 50 g, carrot 40 g, green beans 40 g, ghee 15 g, tamarind 8 g (raw) → 520 g cooked"
   },
   {
    "id": "pongal",
@@ -952,14 +952,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 75 g, moong dal 40 g, ghee 15 g, cashews 8 g (raw) → 450 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 4.5,
     "carbs": 22.0,
     "fat": 5.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "rice 75 g, moong dal 40 g, ghee 15 g, cashews 8 g (raw) → 450 g cooked"
   },
   {
    "id": "fried-rice",
@@ -1091,14 +1091,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "urad dal 80 g, kidney beans 20 g, butter 20 g, cream 30 g, tomato 100 g, onion 50 g (raw) → 500 g cooked",
    "estimate_per100g": {
     "kcal": 140.0,
     "protein": 5.5,
     "carbs": 14.0,
     "fat": 7.0,
     "fibre": 4.0
-   }
+   },
+   "source_note": "urad dal 80 g, kidney beans 20 g, butter 20 g, cream 30 g, tomato 100 g, onion 50 g (raw) → 500 g cooked"
   },
   {
    "id": "rajma",
@@ -1137,14 +1137,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "kidney beans 100 g, onion 80 g, tomato 120 g, oil 15 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 125.0,
     "protein": 5.5,
     "carbs": 17.0,
     "fat": 4.0,
     "fibre": 5.0
-   }
+   },
+   "source_note": "kidney beans 100 g, onion 80 g, tomato 120 g, oil 15 g (raw) → 480 g cooked"
   },
   {
    "id": "chole",
@@ -1184,14 +1184,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chickpeas 100 g, onion 80 g, tomato 120 g, oil 18 g (raw) → 470 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 6.5,
     "carbs": 20.0,
     "fat": 5.5,
     "fibre": 5.5
-   }
+   },
+   "source_note": "chickpeas 100 g, onion 80 g, tomato 120 g, oil 18 g (raw) → 470 g cooked"
   },
   {
    "id": "sambar",
@@ -1269,14 +1269,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "tomato 100 g, toor dal 10 g, tamarind 5 g, ghee 4 g (raw) → 500 g cooked",
    "estimate_per100g": {
     "kcal": 30.0,
     "protein": 1.0,
     "carbs": 5.0,
     "fat": 0.8,
     "fibre": 0.8
-   }
+   },
+   "source_note": "tomato 100 g, toor dal 10 g, tamarind 5 g, ghee 4 g (raw) → 500 g cooked"
   },
   {
    "id": "kadhi",
@@ -1310,14 +1310,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "curd 250 g, besan 30 g, oil 10 g (raw) → 650 g cooked",
    "estimate_per100g": {
     "kcal": 90.0,
     "protein": 3.0,
     "carbs": 8.0,
     "fat": 5.0,
     "fibre": 0.8
-   }
+   },
+   "source_note": "curd 250 g, besan 30 g, oil 10 g (raw) → 650 g cooked"
   },
   {
    "id": "paneer-butter-masala",
@@ -1352,14 +1352,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 200 g, tomato 250 g, butter 30 g, cream 40 g, cashews 20 g, onion 50 g (raw) → 500 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 8.0,
     "carbs": 9.0,
     "fat": 18.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "paneer 200 g, tomato 250 g, butter 30 g, cream 40 g, cashews 20 g, onion 50 g (raw) → 500 g cooked"
   },
   {
    "id": "palak-paneer",
@@ -1433,14 +1433,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 200 g, cashews 30 g, cream 50 g, onion 80 g, curd 50 g, ghee 20 g (raw) → 460 g cooked",
    "estimate_per100g": {
     "kcal": 240.0,
     "protein": 8.0,
     "carbs": 9.0,
     "fat": 19.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "paneer 200 g, cashews 30 g, cream 50 g, onion 80 g, curd 50 g, ghee 20 g (raw) → 460 g cooked"
   },
   {
    "id": "matar-paneer",
@@ -1474,14 +1474,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 150 g, peas 150 g, tomato 150 g, onion 80 g, oil 20 g (raw) → 520 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 7.0,
     "carbs": 10.0,
     "fat": 11.0,
     "fibre": 3.0
-   }
+   },
+   "source_note": "paneer 150 g, peas 150 g, tomato 150 g, onion 80 g, oil 20 g (raw) → 520 g cooked"
   },
   {
    "id": "kadai-paneer",
@@ -1515,14 +1515,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 200 g, capsicum 120 g, onion 80 g, tomato 150 g, oil 25 g (raw) → 500 g cooked",
    "estimate_per100g": {
     "kcal": 190.0,
     "protein": 8.0,
     "carbs": 8.0,
     "fat": 14.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "paneer 200 g, capsicum 120 g, onion 80 g, tomato 150 g, oil 25 g (raw) → 500 g cooked"
   },
   {
    "id": "paneer-tikka",
@@ -1560,14 +1560,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 200 g, curd 50 g, capsicum 50 g, onion 50 g, oil 10 g (raw) → 290 g cooked",
    "estimate_per100g": {
     "kcal": 260.0,
     "protein": 16.0,
     "carbs": 6.0,
     "fat": 19.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "paneer 200 g, curd 50 g, capsicum 50 g, onion 50 g, oil 10 g (raw) → 290 g cooked"
   },
   {
    "id": "butter-chicken",
@@ -1606,14 +1606,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken thigh 400 g, butter 35 g, cream 60 g, tomato 300 g, cashews 20 g, curd 50 g (raw) → 750 g cooked",
    "estimate_per100g": {
     "kcal": 200.0,
     "protein": 14.0,
     "carbs": 6.0,
     "fat": 13.5,
     "fibre": 1.0
-   }
+   },
+   "source_note": "chicken thigh 400 g, butter 35 g, cream 60 g, tomato 300 g, cashews 20 g, curd 50 g (raw) → 750 g cooked"
   },
   {
    "id": "chicken-curry",
@@ -1696,14 +1696,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken breast 400 g, curd 60 g, oil 12 g (raw) → 330 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 25.0,
     "carbs": 4.0,
     "fat": 6.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "chicken breast 400 g, curd 60 g, oil 12 g (raw) → 330 g cooked"
   },
   {
    "id": "tandoori-chicken",
@@ -1741,14 +1741,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken thigh 400 g, curd 60 g, oil 10 g (raw) → 320 g cooked",
    "estimate_per100g": {
     "kcal": 165.0,
     "protein": 24.0,
     "carbs": 3.0,
     "fat": 6.5,
     "fibre": 0.5
-   }
+   },
+   "source_note": "chicken thigh 400 g, curd 60 g, oil 10 g (raw) → 320 g cooked"
   },
   {
    "id": "chicken-65",
@@ -1782,14 +1782,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken breast 400 g, corn starch 25 g, rice flour 15 g, curd 30 g, egg 25 g, oil 40 g (raw) → 400 g cooked",
    "estimate_per100g": {
     "kcal": 250.0,
     "protein": 18.0,
     "carbs": 9.0,
     "fat": 16.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "chicken breast 400 g, corn starch 25 g, rice flour 15 g, curd 30 g, egg 25 g, oil 40 g (raw) → 400 g cooked"
   },
   {
    "id": "mutton-curry",
@@ -1828,14 +1828,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "goat 400 g, onion 120 g, tomato 120 g, oil 35 g (raw) → 720 g cooked",
    "estimate_per100g": {
     "kcal": 190.0,
     "protein": 14.0,
     "carbs": 5.0,
     "fat": 13.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "goat 400 g, onion 120 g, tomato 120 g, oil 35 g (raw) → 720 g cooked"
   },
   {
    "id": "keema",
@@ -1870,14 +1870,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "goat 400 g, onion 100 g, tomato 100 g, peas 80 g, oil 25 g (raw) → 560 g cooked",
    "estimate_per100g": {
     "kcal": 200.0,
     "protein": 15.0,
     "carbs": 5.0,
     "fat": 13.5,
     "fibre": 1.5
-   }
+   },
+   "source_note": "goat 400 g, onion 100 g, tomato 100 g, peas 80 g, oil 25 g (raw) → 560 g cooked"
   },
   {
    "id": "fish-curry",
@@ -1957,14 +1957,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "carp 400 g, rice flour 20 g, oil 30 g (raw) → 370 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 20.0,
     "carbs": 8.0,
     "fat": 13.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "carp 400 g, rice flour 20 g, oil 30 g (raw) → 370 g cooked"
   },
   {
    "id": "prawn-curry",
@@ -1999,14 +1999,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "shrimp 400 g, coconut milk 200 g, onion 80 g, tomato 80 g, oil 20 g (raw) → 700 g cooked",
    "estimate_per100g": {
     "kcal": 130.0,
     "protein": 13.0,
     "carbs": 5.0,
     "fat": 6.5,
     "fibre": 1.0
-   }
+   },
+   "source_note": "shrimp 400 g, coconut milk 200 g, onion 80 g, tomato 80 g, oil 20 g (raw) → 700 g cooked"
   },
   {
    "id": "egg-curry",
@@ -2040,14 +2040,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "egg 200 g, onion 100 g, tomato 120 g, oil 22 g (raw) → 500 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 8.5,
     "carbs": 5.0,
     "fat": 10.5,
     "fibre": 1.0
-   }
+   },
+   "source_note": "egg 200 g, onion 100 g, tomato 120 g, oil 22 g (raw) → 500 g cooked"
   },
   {
    "id": "egg-bhurji",
@@ -2081,14 +2081,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "egg 200 g, onion 60 g, tomato 50 g, oil 14 g (raw) → 270 g cooked",
    "estimate_per100g": {
     "kcal": 180.0,
     "protein": 11.0,
     "carbs": 3.0,
     "fat": 14.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "egg 200 g, onion 60 g, tomato 50 g, oil 14 g (raw) → 270 g cooked"
   },
   {
    "id": "aloo-gobi",
@@ -2122,14 +2122,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 200 g, cauliflower 250 g, tomato 60 g, onion 50 g, oil 20 g (raw) → 470 g cooked",
    "estimate_per100g": {
     "kcal": 100.0,
     "protein": 2.5,
     "carbs": 11.0,
     "fat": 5.5,
     "fibre": 2.8
-   }
+   },
+   "source_note": "potato 200 g, cauliflower 250 g, tomato 60 g, onion 50 g, oil 20 g (raw) → 470 g cooked"
   },
   {
    "id": "bhindi-masala",
@@ -2164,14 +2164,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "okra 400 g, onion 100 g, tomato 60 g, oil 25 g (raw) → 400 g cooked",
    "estimate_per100g": {
     "kcal": 110.0,
     "protein": 2.5,
     "carbs": 9.0,
     "fat": 7.5,
     "fibre": 3.5
-   }
+   },
+   "source_note": "okra 400 g, onion 100 g, tomato 60 g, oil 25 g (raw) → 400 g cooked"
   },
   {
    "id": "baingan-bharta",
@@ -2206,14 +2206,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "eggplant 500 g, onion 80 g, tomato 120 g, oil 22 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 90.0,
     "protein": 2.0,
     "carbs": 8.0,
     "fat": 6.0,
     "fibre": 3.0
-   }
+   },
+   "source_note": "eggplant 500 g, onion 80 g, tomato 120 g, oil 22 g (raw) → 480 g cooked"
   },
   {
    "id": "jeera-aloo",
@@ -2248,14 +2248,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 400 g, oil 20 g, cumin 4 g (raw) → 390 g cooked",
    "estimate_per100g": {
     "kcal": 130.0,
     "protein": 2.0,
     "carbs": 17.0,
     "fat": 6.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "potato 400 g, oil 20 g, cumin 4 g (raw) → 390 g cooked"
   },
   {
    "id": "mixed-veg",
@@ -2330,14 +2330,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 120 g, potato 150 g, corn starch 15 g, cream 50 g, cashews 30 g, tomato 200 g, onion 60 g, oil 35 g (raw) → 580 g cooked",
    "estimate_per100g": {
     "kcal": 220.0,
     "protein": 5.0,
     "carbs": 14.0,
     "fat": 16.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "paneer 120 g, potato 150 g, corn starch 15 g, cream 50 g, cashews 30 g, tomato 200 g, onion 60 g, oil 35 g (raw) → 580 g cooked"
   },
   {
    "id": "dum-aloo",
@@ -2371,14 +2371,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 400 g, curd 80 g, tomato 120 g, onion 60 g, oil 30 g (raw) → 600 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 2.5,
     "carbs": 15.0,
     "fat": 9.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "potato 400 g, curd 80 g, tomato 120 g, onion 60 g, oil 30 g (raw) → 600 g cooked"
   },
   {
    "id": "sarson-saag",
@@ -2412,14 +2412,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "mustard greens 400 g, spinach 150 g, cornmeal 15 g, ghee 20 g, onion 40 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 100.0,
     "protein": 3.5,
     "carbs": 7.0,
     "fat": 7.0,
     "fibre": 3.5
-   }
+   },
+   "source_note": "mustard greens 400 g, spinach 150 g, cornmeal 15 g, ghee 20 g, onion 40 g (raw) → 480 g cooked"
   },
   {
    "id": "raita",
@@ -2454,14 +2454,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "curd 200 g, cucumber 80 g, onion 10 g (raw) → 290 g cooked",
    "estimate_per100g": {
     "kcal": 60.0,
     "protein": 3.0,
     "carbs": 5.0,
     "fat": 3.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "curd 200 g, cucumber 80 g, onion 10 g (raw) → 290 g cooked"
   },
   {
    "id": "curd",
@@ -2767,14 +2767,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 75 g, urad dal 25 g, onion 40 g, tomato 30 g, oil 8 g (raw) → 270 g cooked",
    "estimate_per100g": {
     "kcal": 160.0,
     "protein": 4.5,
     "carbs": 26.0,
     "fat": 4.5,
     "fibre": 2.0
-   }
+   },
+   "source_note": "rice 75 g, urad dal 25 g, onion 40 g, tomato 30 g, oil 8 g (raw) → 270 g cooked"
   },
   {
    "id": "upma",
@@ -2853,14 +2853,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 100 g, coconut 40 g, sugar 5 g (raw) → 240 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 2.5,
     "carbs": 28.0,
     "fat": 3.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "rice 100 g, coconut 40 g, sugar 5 g (raw) → 240 g cooked"
   },
   {
    "id": "pesarattu",
@@ -2894,14 +2894,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "moong dal 100 g, rice 10 g, onion 20 g, oil 10 g (raw) → 240 g cooked",
    "estimate_per100g": {
     "kcal": 160.0,
     "protein": 7.0,
     "carbs": 22.0,
     "fat": 5.0,
     "fibre": 4.0
-   }
+   },
+   "source_note": "moong dal 100 g, rice 10 g, onion 20 g, oil 10 g (raw) → 240 g cooked"
   },
   {
    "id": "idiyappam",
@@ -2939,14 +2939,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice flour 100 g (raw) → 245 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 2.5,
     "carbs": 33.0,
     "fat": 0.5,
     "fibre": 1.0
-   }
+   },
+   "source_note": "rice flour 100 g (raw) → 245 g cooked"
   },
   {
    "id": "puttu",
@@ -2980,14 +2980,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice flour 100 g, coconut 30 g (raw) → 215 g cooked",
    "estimate_per100g": {
     "kcal": 180.0,
     "protein": 3.5,
     "carbs": 36.0,
     "fat": 2.5,
     "fibre": 2.5
-   }
+   },
+   "source_note": "rice flour 100 g, coconut 30 g (raw) → 215 g cooked"
   },
   {
    "id": "coconut-chutney",
@@ -3025,14 +3025,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "coconut 100 g, chickpeas 15 g, oil 5 g (raw) → 200 g cooked",
    "estimate_per100g": {
     "kcal": 200.0,
     "protein": 3.0,
     "carbs": 8.0,
     "fat": 18.0,
     "fibre": 5.0
-   }
+   },
+   "source_note": "coconut 100 g, chickpeas 15 g, oil 5 g (raw) → 200 g cooked"
   },
   {
    "id": "poha",
@@ -3071,14 +3071,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "rice 100 g, potato 50 g, onion 50 g, peanuts 20 g, oil 15 g (raw) → 330 g cooked",
    "estimate_per100g": {
     "kcal": 130.0,
     "protein": 2.8,
     "carbs": 23.0,
     "fat": 3.5,
     "fibre": 1.5
-   }
+   },
+   "source_note": "rice 100 g, potato 50 g, onion 50 g, peanuts 20 g, oil 15 g (raw) → 330 g cooked"
   },
   {
    "id": "sabudana-khichdi",
@@ -3112,14 +3112,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "tapioca 100 g, potato 100 g, peanuts 40 g, ghee 18 g (raw) → 360 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 3.0,
     "carbs": 38.0,
     "fat": 8.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "tapioca 100 g, potato 100 g, peanuts 40 g, ghee 18 g (raw) → 360 g cooked"
   },
   {
    "id": "pav-bhaji",
@@ -3153,14 +3153,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 200 g, cauliflower 100 g, peas 60 g, capsicum 60 g, tomato 200 g, onion 80 g, butter 40 g, bread roll 240 g (raw) → 860 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 4.5,
     "carbs": 24.0,
     "fat": 6.5,
     "fibre": 3.0
-   }
+   },
+   "source_note": "potato 200 g, cauliflower 100 g, peas 60 g, capsicum 60 g, tomato 200 g, onion 80 g, butter 40 g, bread roll 240 g (raw) → 860 g cooked"
   },
   {
    "id": "vada-pav",
@@ -3195,14 +3195,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 80 g, besan 25 g, oil 14 g, bread roll 45 g (raw) → 165 g cooked",
    "estimate_per100g": {
     "kcal": 290.0,
     "protein": 6.5,
     "carbs": 40.0,
     "fat": 12.0,
     "fibre": 3.0
-   }
+   },
+   "source_note": "potato 80 g, besan 25 g, oil 14 g, bread roll 45 g (raw) → 165 g cooked"
   },
   {
    "id": "samosa",
@@ -3288,14 +3288,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "besan 100 g, semolina 10 g, curd 50 g, oil 12 g, sugar 10 g (raw) → 280 g cooked",
    "estimate_per100g": {
     "kcal": 160.0,
     "protein": 6.0,
     "carbs": 25.0,
     "fat": 4.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "besan 100 g, semolina 10 g, curd 50 g, oil 12 g, sugar 10 g (raw) → 280 g cooked"
   },
   {
    "id": "kachori",
@@ -3330,14 +3330,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, moong dal 30 g, oil 35 g (raw) → 195 g cooked",
    "estimate_per100g": {
     "kcal": 400.0,
     "protein": 8.0,
     "carbs": 42.0,
     "fat": 23.0,
     "fibre": 4.0
-   }
+   },
+   "source_note": "maida 100 g, moong dal 30 g, oil 35 g (raw) → 195 g cooked"
   },
   {
    "id": "pani-puri",
@@ -3377,14 +3377,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "semolina 30 g, maida 10 g, oil 10 g, potato 60 g, chickpeas 12 g (raw) → 240 g cooked",
    "estimate_per100g": {
     "kcal": 180.0,
     "protein": 3.5,
     "carbs": 28.0,
     "fat": 6.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "semolina 30 g, maida 10 g, oil 10 g, potato 60 g, chickpeas 12 g (raw) → 240 g cooked"
   },
   {
    "id": "bhel-puri",
@@ -3418,14 +3418,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "puffed rice 40 g, besan 20 g, oil 8 g, onion 30 g, tomato 30 g, potato 40 g, tamarind 10 g, sugar 8 g (raw) → 205 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 4.5,
     "carbs": 28.0,
     "fat": 5.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "puffed rice 40 g, besan 20 g, oil 8 g, onion 30 g, tomato 30 g, potato 40 g, tamarind 10 g, sugar 8 g (raw) → 205 g cooked"
   },
   {
    "id": "sev-puri",
@@ -3459,14 +3459,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 25 g, besan 15 g, oil 14 g, potato 60 g, onion 20 g, tamarind 8 g, sugar 6 g (raw) → 155 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 5.0,
     "carbs": 30.0,
     "fat": 10.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "maida 25 g, besan 15 g, oil 14 g, potato 60 g, onion 20 g, tamarind 8 g, sugar 6 g (raw) → 155 g cooked"
   },
   {
    "id": "pakora",
@@ -3552,14 +3552,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "potato 200 g, corn starch 10 g, peas 20 g, oil 16 g (raw) → 215 g cooked",
    "estimate_per100g": {
     "kcal": 190.0,
     "protein": 3.0,
     "carbs": 25.0,
     "fat": 9.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "potato 200 g, corn starch 10 g, peas 20 g, oil 16 g (raw) → 215 g cooked"
   },
   {
    "id": "dabeli",
@@ -3593,14 +3593,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "bread roll 45 g, potato 50 g, peanuts 8 g, butter 5 g, sugar 3 g, besan 4 g, pomegranate 5 g (raw) → 120 g cooked",
    "estimate_per100g": {
     "kcal": 240.0,
     "protein": 5.0,
     "carbs": 36.0,
     "fat": 8.0,
     "fibre": 3.0
-   }
+   },
+   "source_note": "bread roll 45 g, potato 50 g, peanuts 8 g, butter 5 g, sugar 3 g, besan 4 g, pomegranate 5 g (raw) → 120 g cooked"
   },
   {
    "id": "misal-pav",
@@ -3634,14 +3634,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "moth beans 50 g, onion 40 g, tomato 40 g, besan 20 g, oil 18 g, bread roll 80 g (raw) → 400 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 6.0,
     "carbs": 18.0,
     "fat": 6.5,
     "fibre": 4.0
-   }
+   },
+   "source_note": "moth beans 50 g, onion 40 g, tomato 40 g, besan 20 g, oil 18 g, bread roll 80 g (raw) → 400 g cooked"
   },
   {
    "id": "momos",
@@ -3681,14 +3681,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, cabbage 120 g, carrot 40 g, onion 30 g, oil 6 g (raw) → 330 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 5.5,
     "carbs": 27.0,
     "fat": 4.5,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 100 g, cabbage 120 g, carrot 40 g, onion 30 g, oil 6 g (raw) → 330 g cooked"
   },
   {
    "id": "chicken-momos",
@@ -3770,14 +3770,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 60 g, chicken breast 80 g, egg 25 g, onion 25 g, oil 14 g (raw) → 190 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 10.0,
     "carbs": 26.0,
     "fat": 9.5,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 60 g, chicken breast 80 g, egg 25 g, onion 25 g, oil 14 g (raw) → 190 g cooked"
   },
   {
    "id": "litti-chokha",
@@ -3815,14 +3815,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "atta 100 g, besan 50 g, ghee 20 g, eggplant 150 g, potato 100 g, oil 8 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 250.0,
     "protein": 7.0,
     "carbs": 38.0,
     "fat": 8.0,
     "fibre": 5.0
-   }
+   },
+   "source_note": "atta 100 g, besan 50 g, ghee 20 g, eggplant 150 g, potato 100 g, oil 8 g (raw) → 480 g cooked"
   },
   {
    "id": "dal-baati",
@@ -3856,14 +3856,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "atta 100 g, ghee 30 g, toor dal 25 g, moong dal 25 g (raw) → 370 g cooked",
    "estimate_per100g": {
     "kcal": 380.0,
     "protein": 8.0,
     "carbs": 50.0,
     "fat": 17.0,
     "fibre": 5.0
-   }
+   },
+   "source_note": "atta 100 g, ghee 30 g, toor dal 25 g, moong dal 25 g (raw) → 370 g cooked"
   },
   {
    "id": "khakhra",
@@ -3897,14 +3897,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "atta 100 g, oil 10 g (raw) → 112 g cooked",
    "estimate_per100g": {
     "kcal": 400.0,
     "protein": 11.0,
     "carbs": 60.0,
     "fat": 12.0,
     "fibre": 8.0
-   }
+   },
+   "source_note": "atta 100 g, oil 10 g (raw) → 112 g cooked"
   },
   {
    "id": "bhujia",
@@ -3945,14 +3945,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "besan 100 g, oil 45 g (raw) → 142 g cooked",
    "estimate_per100g": {
     "kcal": 540.0,
     "protein": 14.0,
     "carbs": 40.0,
     "fat": 36.0,
     "fibre": 6.0
-   }
+   },
+   "source_note": "besan 100 g, oil 45 g (raw) → 142 g cooked"
   },
   {
    "id": "chana-chaat",
@@ -3986,14 +3986,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chickpeas 50 g, onion 30 g, tomato 40 g, potato 40 g, lemon juice 8 g (raw) → 228 g cooked",
    "estimate_per100g": {
     "kcal": 140.0,
     "protein": 7.0,
     "carbs": 20.0,
     "fat": 3.5,
     "fibre": 6.0
-   }
+   },
+   "source_note": "chickpeas 50 g, onion 30 g, tomato 40 g, potato 40 g, lemon juice 8 g (raw) → 228 g cooked"
   },
   {
    "id": "sprouts-salad",
@@ -4027,14 +4027,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "mung sprouts 150 g, onion 30 g, tomato 40 g, cucumber 40 g, lemon juice 8 g (raw) → 268 g cooked",
    "estimate_per100g": {
     "kcal": 70.0,
     "protein": 5.0,
     "carbs": 11.0,
     "fat": 1.0,
     "fibre": 3.0
-   }
+   },
+   "source_note": "mung sprouts 150 g, onion 30 g, tomato 40 g, cucumber 40 g, lemon juice 8 g (raw) → 268 g cooked"
   },
   {
    "id": "maggi",
@@ -4069,14 +4069,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "instant noodles 70 g (raw) → 290 g cooked",
    "estimate_per100g": {
     "kcal": 140.0,
     "protein": 3.0,
     "carbs": 20.0,
     "fat": 5.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "instant noodles 70 g (raw) → 290 g cooked"
   },
   {
    "id": "hakka-noodles",
@@ -4111,14 +4111,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "noodles 100 g, cabbage 60 g, carrot 40 g, capsicum 40 g, oil 18 g, soy sauce 10 g (raw) → 375 g cooked",
    "estimate_per100g": {
     "kcal": 170.0,
     "protein": 4.0,
     "carbs": 25.0,
     "fat": 6.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "noodles 100 g, cabbage 60 g, carrot 40 g, capsicum 40 g, oil 18 g, soy sauce 10 g (raw) → 375 g cooked"
   },
   {
    "id": "manchurian",
@@ -4152,14 +4152,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "cabbage 150 g, carrot 50 g, onion 30 g, maida 40 g, corn starch 25 g, oil 35 g, soy sauce 15 g (raw) → 420 g cooked",
    "estimate_per100g": {
     "kcal": 180.0,
     "protein": 3.5,
     "carbs": 18.0,
     "fat": 10.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "cabbage 150 g, carrot 50 g, onion 30 g, maida 40 g, corn starch 25 g, oil 35 g, soy sauce 15 g (raw) → 420 g cooked"
   },
   {
    "id": "chilli-chicken",
@@ -4193,14 +4193,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken breast 300 g, corn starch 30 g, egg 25 g, capsicum 80 g, onion 60 g, soy sauce 20 g, oil 35 g (raw) → 470 g cooked",
    "estimate_per100g": {
     "kcal": 230.0,
     "protein": 16.0,
     "carbs": 10.0,
     "fat": 14.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "chicken breast 300 g, corn starch 30 g, egg 25 g, capsicum 80 g, onion 60 g, soy sauce 20 g, oil 35 g (raw) → 470 g cooked"
   },
   {
    "id": "gulab-jamun",
@@ -4238,14 +4238,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "milk powder 100 g, maida 25 g, milk 40 g, ghee 15 g, oil 15 g, sugar 140 g (raw) → 420 g cooked",
    "estimate_per100g": {
     "kcal": 320.0,
     "protein": 5.0,
     "carbs": 50.0,
     "fat": 12.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "milk powder 100 g, maida 25 g, milk 40 g, ghee 15 g, oil 15 g, sugar 140 g (raw) → 420 g cooked"
   },
   {
    "id": "jalebi",
@@ -4284,14 +4284,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 100 g, curd 30 g, oil 30 g, sugar 130 g (raw) → 315 g cooked",
    "estimate_per100g": {
     "kcal": 380.0,
     "protein": 3.0,
     "carbs": 60.0,
     "fat": 14.0,
     "fibre": 0.5
-   }
+   },
+   "source_note": "maida 100 g, curd 30 g, oil 30 g, sugar 130 g (raw) → 315 g cooked"
   },
   {
    "id": "rasgulla",
@@ -4326,14 +4326,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 200 g, sugar 110 g (raw) → 420 g cooked",
    "estimate_per100g": {
     "kcal": 185.0,
     "protein": 4.0,
     "carbs": 38.0,
     "fat": 2.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "paneer 200 g, sugar 110 g (raw) → 420 g cooked"
   },
   {
    "id": "rasmalai",
@@ -4367,14 +4367,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "paneer 150 g, milk 600 g, sugar 90 g, almonds 10 g (raw) → 560 g cooked",
    "estimate_per100g": {
     "kcal": 220.0,
     "protein": 7.0,
     "carbs": 25.0,
     "fat": 10.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "paneer 150 g, milk 600 g, sugar 90 g, almonds 10 g (raw) → 560 g cooked"
   },
   {
    "id": "kheer",
@@ -4450,14 +4450,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "carrot 500 g, milk 500 g, sugar 90 g, ghee 35 g, almonds 20 g (raw) → 560 g cooked",
    "estimate_per100g": {
     "kcal": 250.0,
     "protein": 4.5,
     "carbs": 30.0,
     "fat": 13.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "carrot 500 g, milk 500 g, sugar 90 g, ghee 35 g, almonds 20 g (raw) → 560 g cooked"
   },
   {
    "id": "sooji-halwa",
@@ -4492,14 +4492,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "semolina 100 g, sugar 100 g, ghee 60 g, cashews 10 g (raw) → 480 g cooked",
    "estimate_per100g": {
     "kcal": 330.0,
     "protein": 4.0,
     "carbs": 45.0,
     "fat": 15.0,
     "fibre": 1.0
-   }
+   },
+   "source_note": "semolina 100 g, sugar 100 g, ghee 60 g, cashews 10 g (raw) → 480 g cooked"
   },
   {
    "id": "besan-ladoo",
@@ -4576,14 +4576,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "cashews 100 g, sugar 60 g (raw) → 168 g cooked",
    "estimate_per100g": {
     "kcal": 440.0,
     "protein": 9.0,
     "carbs": 55.0,
     "fat": 21.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "cashews 100 g, sugar 60 g (raw) → 168 g cooked"
   },
   {
    "id": "barfi",
@@ -4659,14 +4659,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "milk 1000 g, sugar 70 g, almonds 20 g (raw) → 450 g cooked",
    "estimate_per100g": {
     "kcal": 220.0,
     "protein": 5.0,
     "carbs": 25.0,
     "fat": 11.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "milk 1000 g, sugar 70 g, almonds 20 g (raw) → 450 g cooked"
   },
   {
    "id": "masala-chai",
@@ -4705,14 +4705,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "milk 100 g, sugar 8 g (raw) → 200 g cooked",
    "estimate_per100g": {
     "kcal": 60.0,
     "protein": 2.0,
     "carbs": 8.0,
     "fat": 2.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "milk 100 g, sugar 8 g (raw) → 200 g cooked"
   },
   {
    "id": "filter-coffee",
@@ -4747,14 +4747,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "milk 110 g, sugar 8 g (raw) → 170 g cooked",
    "estimate_per100g": {
     "kcal": 60.0,
     "protein": 2.0,
     "carbs": 8.0,
     "fat": 2.2,
     "fibre": 0.0
-   }
+   },
+   "source_note": "milk 110 g, sugar 8 g (raw) → 170 g cooked"
   },
   {
    "id": "lassi",
@@ -4789,14 +4789,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "curd 200 g, sugar 20 g (raw) → 280 g cooked",
    "estimate_per100g": {
     "kcal": 90.0,
     "protein": 3.0,
     "carbs": 14.0,
     "fat": 2.5,
     "fibre": 0.0
-   }
+   },
+   "source_note": "curd 200 g, sugar 20 g (raw) → 280 g cooked"
   },
   {
    "id": "chaas",
@@ -4832,14 +4832,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "curd 80 g (raw) → 250 g cooked",
    "estimate_per100g": {
     "kcal": 20.0,
     "protein": 1.2,
     "carbs": 2.0,
     "fat": 0.8,
     "fibre": 0.0
-   }
+   },
+   "source_note": "curd 80 g (raw) → 250 g cooked"
   },
   {
    "id": "coconut-water",
@@ -4920,14 +4920,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "lemon juice 20 g, sugar 18 g (raw) → 250 g cooked",
    "estimate_per100g": {
     "kcal": 25.0,
     "protein": 0.1,
     "carbs": 6.5,
     "fat": 0.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "lemon juice 20 g, sugar 18 g (raw) → 250 g cooked"
   },
   {
    "id": "milk",
@@ -4966,14 +4966,14 @@
    "source_url": "https://fdc.nal.usda.gov/food-details/171265/nutrients",
    "servings_source": "estimate",
    "source_type": "usda",
-   "source_note": "Indian toned milk has about 3% fat; this record has 3.25%",
    "estimate_per100g": {
     "kcal": 62.0,
     "protein": 3.2,
     "carbs": 4.8,
     "fat": 3.2,
     "fibre": 0.0
-   }
+   },
+   "source_note": "Indian toned milk has about 3% fat; this record has 3.25%"
   },
   {
    "id": "cold-coffee",
@@ -5008,14 +5008,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "milk 200 g, sugar 15 g, ice cream 30 g (raw) → 250 g cooked",
    "estimate_per100g": {
     "kcal": 85.0,
     "protein": 3.0,
     "carbs": 12.0,
     "fat": 3.0,
     "fibre": 0.0
-   }
+   },
+   "source_note": "milk 200 g, sugar 15 g, ice cream 30 g (raw) → 250 g cooked"
   },
   {
    "id": "cola",
@@ -5609,14 +5609,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "chicken breast 100 g, pita 60 g, mayonnaise 12 g, cabbage 20 g, tomato 20 g, oil 8 g (raw) → 195 g cooked",
    "estimate_per100g": {
     "kcal": 220.0,
     "protein": 12.0,
     "carbs": 20.0,
     "fat": 10.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "chicken breast 100 g, pita 60 g, mayonnaise 12 g, cabbage 20 g, tomato 20 g, oil 8 g (raw) → 195 g cooked"
   },
   {
    "id": "falafel",
@@ -5741,14 +5741,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "maida 60 g, cabbage 80 g, carrot 30 g, oil 20 g (raw) → 185 g cooked",
    "estimate_per100g": {
     "kcal": 250.0,
     "protein": 5.0,
     "carbs": 28.0,
     "fat": 13.0,
     "fibre": 2.0
-   }
+   },
+   "source_note": "maida 60 g, cabbage 80 g, carrot 30 g, oil 20 g (raw) → 185 g cooked"
   },
   {
    "id": "nachos",
@@ -6246,14 +6246,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "romaine 150 g, parmesan 15 g, croutons 20 g, caesar dressing 40 g (raw) → 225 g cooked",
    "estimate_per100g": {
     "kcal": 150.0,
     "protein": 5.0,
     "carbs": 7.0,
     "fat": 12.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "romaine 150 g, parmesan 15 g, croutons 20 g, caesar dressing 40 g (raw) → 225 g cooked"
   },
   {
    "id": "greek-salad",
@@ -6287,14 +6287,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "tomato 120 g, cucumber 100 g, feta 50 g, olives 30 g, onion 20 g, olive oil 12 g (raw) → 332 g cooked",
    "estimate_per100g": {
     "kcal": 110.0,
     "protein": 3.0,
     "carbs": 5.0,
     "fat": 9.0,
     "fibre": 1.5
-   }
+   },
+   "source_note": "tomato 120 g, cucumber 100 g, feta 50 g, olives 30 g, onion 20 g, olive oil 12 g (raw) → 332 g cooked"
   },
   {
    "id": "fruit-salad",
@@ -6329,14 +6329,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "apple 60 g, banana 60 g, orange 60 g, grapes 40 g, papaya 60 g (raw) → 280 g cooked",
    "estimate_per100g": {
     "kcal": 55.0,
     "protein": 0.7,
     "carbs": 14.0,
     "fat": 0.2,
     "fibre": 1.8
-   }
+   },
+   "source_note": "apple 60 g, banana 60 g, orange 60 g, grapes 40 g, papaya 60 g (raw) → 280 g cooked"
   },
   {
    "id": "sandwich",
@@ -6762,14 +6762,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "corn flakes 40 g, milk 200 g (raw) → 240 g cooked",
    "estimate_per100g": {
     "kcal": 95.0,
     "protein": 3.0,
     "carbs": 16.0,
     "fat": 2.2,
     "fibre": 0.5
-   }
+   },
+   "source_note": "corn flakes 40 g, milk 200 g (raw) → 240 g cooked"
   },
   {
    "id": "white-bread",
@@ -6902,14 +6902,14 @@
    "source_url": null,
    "servings_source": "estimate",
    "source_type": "recipe",
-   "source_note": "white bread 50 g, butter 10 g (raw) → 60 g cooked",
    "estimate_per100g": {
     "kcal": 330.0,
     "protein": 8.0,
     "carbs": 43.0,
     "fat": 14.0,
     "fibre": 2.5
-   }
+   },
+   "source_note": "white bread 50 g, butter 10 g (raw) → 60 g cooked"
   },
   {
    "id": "croissant",
@@ -8095,6 +8095,40 @@
    "source_url": "https://fdc.nal.usda.gov/food-details/2709267/nutrients",
    "servings_source": "usda",
    "source_type": "usda"
+  },
+  {
+   "id": "paneer-bhurji",
+   "name": "Paneer Bhurji",
+   "cuisine": "indian",
+   "category": "curry",
+   "per100g": {
+    "kcal": 230.3,
+    "protein": 9.9,
+    "carbs": 16.7,
+    "fat": 13.6,
+    "fibre": 0.8
+   },
+   "servings": [
+    {
+     "label": "1 katori",
+     "grams": 150.0
+    },
+    {
+     "label": "gram",
+     "grams": 1.0
+    }
+   ],
+   "clip_name": "paneer bhurji, Indian scrambled crumbled paneer with onion and tomato",
+   "aliases": [
+    "scrambled paneer"
+   ],
+   "source_type": "recipe",
+   "verified": false,
+   "source": "Calculated from a typical recipe using USDA values for each ingredient",
+   "source_id": "recipe:paneer-bhurji",
+   "source_url": null,
+   "source_note": "paneer 200 g, onion 80 g, tomato 80 g, capsicum 30 g, oil 15 g (raw) → 340 g cooked",
+   "servings_source": "estimate"
   }
  ]
 }

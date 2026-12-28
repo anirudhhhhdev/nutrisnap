@@ -28,6 +28,13 @@ def nll(probs: np.ndarray, accept: list[set[int]]) -> float:
     return float(-np.mean(np.log(np.clip(accept_mass(probs, accept), 1e-12, None))))
 
 
+def fit_temperature_top1(probs: np.ndarray, accept: list[set[int]]) -> float:
+    """Temperature that makes the confidence shown to the user (the top answer's) most honest: lowest Brier
+    score of that one number. `fit_temperature` fits all probabilities, which can pull this one off."""
+    grid = np.round(np.arange(0.5, 2.001, 0.01), 2)
+    return float(min(grid, key=lambda t: (brier_top1(*top1(apply_temperature(probs, t), accept)), abs(t - 1))))
+
+
 def fit_temperature(probs: np.ndarray, accept: list[set[int]], lo: float = 0.05, hi: float = 20.0) -> float:
     """1-D search for the T that minimises validation NLL (log-spaced grid, then refine)."""
     grid = np.exp(np.linspace(np.log(lo), np.log(hi), 60))

@@ -36,9 +36,8 @@ from app.ml.calibration import apply_temperature, fit_temperature, reliability, 
 from app.ml.clip_model import LOGIT_SCALE  # noqa: E402
 from app.ml.pipeline import FoodRecognizer, hybrid_log  # noqa: E402
 from app.ml.probe import train_probe  # noqa: E402
-from ml.embeddings import embed_rows, load_set  # noqa: E402
+from ml.embeddings import embed_rows, licensed_splits, load_set  # noqa: E402
 
-NEAR_DUPLICATE = 0.96   # cosine; same scene photographed twice
 FOLDS = 5
 C_GRID = (10, 30, 100, 300)
 W_GRID = (0.25, 0.5, 1, 1.5, 2, 3)
@@ -62,13 +61,7 @@ def main() -> None:
     ids, index = np.array(rec.ids), {f: i for i, f in enumerate(rec.ids)}
     data = load(rec)
     rows, E = data["licensed"]
-    split = np.array([r["split"] for r in rows])
-    te = np.where(split == "test")[0]
-    # train/val photos nearly identical to a test photo are dropped, and val photos nearly identical to train
-    dup = (E @ np.concatenate([E[te], data["commons"][1]]).T).max(1) >= NEAR_DUPLICATE
-    tr = np.where((split == "train") & ~dup)[0]
-    va = np.where((split == "val") & ~dup)[0]
-    va = va[(E[va] @ E[tr].T).max(1) < NEAR_DUPLICATE]
+    tr, va, te = licensed_splits(rows, E, data["commons"][1])
     old_rows = data["food101"][0] + data["indianfoods"][0]
     old_E = np.concatenate([data["food101"][1], data["indianfoods"][1]])
     old_split = np.array([r["split"] for r in old_rows])

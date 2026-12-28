@@ -1,0 +1,832 @@
+{
+  "model": "hybrid_ensemble_plus_probe",
+  "split": "test",
+  "top_confusions_chosen": [
+    {
+      "true_class": "licensed/shawarma",
+      "predicted": "burrito",
+      "count": 4,
+      "share_of_class": 0.364
+    },
+    {
+      "true_class": "licensed/paneer-curry",
+      "predicted": "sarson-saag",
+      "count": 4,
+      "share_of_class": 0.444
+    },
+    {
+      "true_class": "licensed/butter-chicken",
+      "predicted": "chicken-curry",
+      "count": 4,
+      "share_of_class": 0.308
+    },
+    {
+      "true_class": "licensed/dal",
+      "predicted": "rasam",
+      "count": 4,
+      "share_of_class": 0.364
+    },
+    {
+      "true_class": "licensed/nachos",
+      "predicted": "potato-chips",
+      "count": 4,
+      "share_of_class": 0.364
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "pulao",
+      "count": 3,
+      "share_of_class": 0.188
+    },
+    {
+      "true_class": "licensed/pani-puri",
+      "predicted": "besan-ladoo",
+      "count": 3,
+      "share_of_class": 0.25
+    },
+    {
+      "true_class": "licensed/masala-dosa",
+      "predicted": "pesarattu",
+      "count": 2,
+      "share_of_class": 0.167
+    },
+    {
+      "true_class": "licensed/aloo-paratha",
+      "predicted": "naan",
+      "count": 2,
+      "share_of_class": 0.2
+    },
+    {
+      "true_class": "licensed/paratha",
+      "predicted": "roti",
+      "count": 2,
+      "share_of_class": 0.333
+    },
+    {
+      "true_class": "licensed/shawarma",
+      "predicted": "club-sandwich",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/shawarma",
+      "predicted": "white-bread",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "bhel-puri",
+      "count": 2,
+      "share_of_class": 0.125
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "upma",
+      "count": 2,
+      "share_of_class": 0.125
+    },
+    {
+      "true_class": "licensed/idli",
+      "predicted": "puttu",
+      "count": 2,
+      "share_of_class": 0.222
+    },
+    {
+      "true_class": "licensed/rasam",
+      "predicted": "sambar",
+      "count": 2,
+      "share_of_class": 0.286
+    },
+    {
+      "true_class": "licensed/chole",
+      "predicted": "chana-chaat",
+      "count": 2,
+      "share_of_class": 0.222
+    },
+    {
+      "true_class": "licensed/aloo-gobi",
+      "predicted": "chicken-curry",
+      "count": 2,
+      "share_of_class": 0.333
+    },
+    {
+      "true_class": "licensed/dal",
+      "predicted": "sambar",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/pav-bhaji",
+      "predicted": "misal-pav",
+      "count": 2,
+      "share_of_class": 0.2
+    },
+    {
+      "true_class": "licensed/chicken-curry",
+      "predicted": "tomato-soup",
+      "count": 2,
+      "share_of_class": 0.286
+    },
+    {
+      "true_class": "licensed/club-sandwich",
+      "predicted": "sandwich",
+      "count": 2,
+      "share_of_class": 0.222
+    },
+    {
+      "true_class": "licensed/nachos",
+      "predicted": "tacos",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/ramen",
+      "predicted": "maggi",
+      "count": 2,
+      "share_of_class": 0.154
+    },
+    {
+      "true_class": "licensed/masala-dosa",
+      "predicted": "roti",
+      "count": 1,
+      "share_of_class": 0.083
+    }
+  ],
+  "top_confusions_zero_shot_ensemble": [
+    {
+      "true_class": "licensed/paneer-curry",
+      "predicted": "sarson-saag",
+      "count": 4,
+      "share_of_class": 0.444
+    },
+    {
+      "true_class": "licensed/pani-puri",
+      "predicted": "besan-ladoo",
+      "count": 4,
+      "share_of_class": 0.333
+    },
+    {
+      "true_class": "licensed/nachos",
+      "predicted": "potato-chips",
+      "count": 4,
+      "share_of_class": 0.364
+    },
+    {
+      "true_class": "licensed/aloo-paratha",
+      "predicted": "paratha",
+      "count": 3,
+      "share_of_class": 0.3
+    },
+    {
+      "true_class": "licensed/aloo-paratha",
+      "predicted": "kulcha",
+      "count": 3,
+      "share_of_class": 0.3
+    },
+    {
+      "true_class": "licensed/paratha",
+      "predicted": "roti",
+      "count": 3,
+      "share_of_class": 0.5
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "pulao",
+      "count": 3,
+      "share_of_class": 0.188
+    },
+    {
+      "true_class": "licensed/butter-chicken",
+      "predicted": "chicken-curry",
+      "count": 3,
+      "share_of_class": 0.231
+    },
+    {
+      "true_class": "licensed/dal",
+      "predicted": "rasam",
+      "count": 3,
+      "share_of_class": 0.273
+    },
+    {
+      "true_class": "licensed/pav-bhaji",
+      "predicted": "misal-pav",
+      "count": 3,
+      "share_of_class": 0.3
+    },
+    {
+      "true_class": "licensed/masala-dosa",
+      "predicted": "pesarattu",
+      "count": 2,
+      "share_of_class": 0.167
+    },
+    {
+      "true_class": "licensed/paratha",
+      "predicted": "naan",
+      "count": 2,
+      "share_of_class": 0.333
+    },
+    {
+      "true_class": "licensed/kulcha",
+      "predicted": "butter-naan",
+      "count": 2,
+      "share_of_class": 0.5
+    },
+    {
+      "true_class": "licensed/shawarma",
+      "predicted": "white-bread",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/shawarma",
+      "predicted": "kulfi",
+      "count": 2,
+      "share_of_class": 0.182
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "bhel-puri",
+      "count": 2,
+      "share_of_class": 0.125
+    },
+    {
+      "true_class": "licensed/poha",
+      "predicted": "upma",
+      "count": 2,
+      "share_of_class": 0.125
+    },
+    {
+      "true_class": "licensed/idli",
+      "predicted": "puttu",
+      "count": 2,
+      "share_of_class": 0.222
+    },
+    {
+      "true_class": "licensed/rasam",
+      "predicted": "sambar",
+      "count": 2,
+      "share_of_class": 0.286
+    },
+    {
+      "true_class": "licensed/chole",
+      "predicted": "chana-chaat",
+      "count": 2,
+      "share_of_class": 0.222
+    },
+    {
+      "true_class": "licensed/curd-rice",
+      "predicted": "upma",
+      "count": 2,
+      "share_of_class": 0.25
+    },
+    {
+      "true_class": "licensed/butter-chicken",
+      "predicted": "plain-rice",
+      "count": 2,
+      "share_of_class": 0.154
+    },
+    {
+      "true_class": "licensed/pani-puri",
+      "predicted": "dal-baati",
+      "count": 2,
+      "share_of_class": 0.167
+    },
+    {
+      "true_class": "licensed/chicken-curry",
+      "predicted": "tomato-soup",
+      "count": 2,
+      "share_of_class": 0.286
+    },
+    {
+      "true_class": "licensed/club-sandwich",
+      "predicted": "sandwich",
+      "count": 2,
+      "share_of_class": 0.222
+    }
+  ],
+  "most_confident_mistakes": [
+    {
+      "row_id": "waffles/71483080.jpg",
+      "true_class": "licensed/waffles",
+      "predicted": "pancakes",
+      "confidence": 0.975
+    },
+    {
+      "row_id": "pani-puri/107313899.jpg",
+      "true_class": "licensed/pani-puri",
+      "predicted": "besan-ladoo",
+      "confidence": 0.917
+    },
+    {
+      "row_id": "ramen/189930744.jpg",
+      "true_class": "licensed/ramen",
+      "predicted": "sushi",
+      "confidence": 0.895
+    },
+    {
+      "row_id": "pav-bhaji/115571880.jpg",
+      "true_class": "licensed/pav-bhaji",
+      "predicted": "misal-pav",
+      "confidence": 0.889
+    },
+    {
+      "row_id": "shawarma/145275166.jpg",
+      "true_class": "licensed/shawarma",
+      "predicted": "kathi-roll",
+      "confidence": 0.887
+    },
+    {
+      "row_id": "medu-vada/14873216.jpg",
+      "true_class": "licensed/medu-vada",
+      "predicted": "pakora",
+      "confidence": 0.882
+    },
+    {
+      "row_id": "pancakes/63244032.jpg",
+      "true_class": "licensed/pancakes",
+      "predicted": "brownie",
+      "confidence": 0.881
+    },
+    {
+      "row_id": "french-fries/202180683.jpg",
+      "true_class": "licensed/french-fries",
+      "predicted": "potato-chips",
+      "confidence": 0.877
+    },
+    {
+      "row_id": "shawarma/17033158.jpg",
+      "true_class": "licensed/shawarma",
+      "predicted": "burrito",
+      "confidence": 0.808
+    },
+    {
+      "row_id": "chole/102547255.jpg",
+      "true_class": "licensed/chole",
+      "predicted": "chana-chaat",
+      "confidence": 0.799
+    },
+    {
+      "row_id": "chicken-curry/83172275.jpg",
+      "true_class": "licensed/chicken-curry",
+      "predicted": "tomato-soup",
+      "confidence": 0.797
+    },
+    {
+      "row_id": "chicken-curry/55114133.jpg",
+      "true_class": "licensed/chicken-curry",
+      "predicted": "mutton-curry",
+      "confidence": 0.792
+    },
+    {
+      "row_id": "gulab-jamun/40961150.jpg",
+      "true_class": "licensed/gulab-jamun",
+      "predicted": "besan-ladoo",
+      "confidence": 0.772
+    },
+    {
+      "row_id": "pani-puri/98891772.jpg",
+      "true_class": "licensed/pani-puri",
+      "predicted": "besan-ladoo",
+      "confidence": 0.74
+    },
+    {
+      "row_id": "poha/40760796.jpg",
+      "true_class": "licensed/poha",
+      "predicted": "upma",
+      "confidence": 0.735
+    },
+    {
+      "row_id": "kathi-roll/40800683.jpg",
+      "true_class": "licensed/kathi-roll",
+      "predicted": "burrito",
+      "confidence": 0.728
+    },
+    {
+      "row_id": "rajma/40912790.jpg",
+      "true_class": "licensed/rajma",
+      "predicted": "sambar",
+      "confidence": 0.727
+    },
+    {
+      "row_id": "dal/12390647.jpg",
+      "true_class": "licensed/dal",
+      "predicted": "dal-makhani",
+      "confidence": 0.725
+    },
+    {
+      "row_id": "nachos/1139271.jpg",
+      "true_class": "licensed/nachos",
+      "predicted": "potato-chips",
+      "confidence": 0.708
+    },
+    {
+      "row_id": "club-sandwich/176006737.jpg",
+      "true_class": "licensed/club-sandwich",
+      "predicted": "fried-egg",
+      "confidence": 0.707
+    },
+    {
+      "row_id": "nachos/109917299.jpg",
+      "true_class": "licensed/nachos",
+      "predicted": "tacos",
+      "confidence": 0.703
+    },
+    {
+      "row_id": "biryani/40958402.jpg",
+      "true_class": "licensed/biryani",
+      "predicted": "dabeli",
+      "confidence": 0.675
+    },
+    {
+      "row_id": "falafel/87282185.jpg",
+      "true_class": "licensed/falafel",
+      "predicted": "besan-ladoo",
+      "confidence": 0.669
+    },
+    {
+      "row_id": "club-sandwich/51691727.jpg",
+      "true_class": "licensed/club-sandwich",
+      "predicted": "sandwich",
+      "confidence": 0.655
+    },
+    {
+      "row_id": "dal/87474978.jpg",
+      "true_class": "licensed/dal",
+      "predicted": "rajma",
+      "confidence": 0.654
+    },
+    {
+      "row_id": "rajma/40884625.jpg",
+      "true_class": "licensed/rajma",
+      "predicted": "chole",
+      "confidence": 0.652
+    },
+    {
+      "row_id": "falafel/23234674.jpg",
+      "true_class": "licensed/falafel",
+      "predicted": "hot-dog",
+      "confidence": 0.65
+    },
+    {
+      "row_id": "paneer-curry/93299781.jpg",
+      "true_class": "licensed/paneer-curry",
+      "predicted": "sarson-saag",
+      "confidence": 0.647
+    },
+    {
+      "row_id": "shawarma/118431021.jpg",
+      "true_class": "licensed/shawarma",
+      "predicted": "burrito",
+      "confidence": 0.642
+    },
+    {
+      "row_id": "kathi-roll/40877093.jpg",
+      "true_class": "licensed/kathi-roll",
+      "predicted": "samosa",
+      "confidence": 0.64
+    }
+  ],
+  "per_class_top1": {
+    "licensed/aloo-gobi": {
+      "n": 6,
+      "zero_shot_top1": 0.167,
+      "chosen_top1": 0.5
+    },
+    "licensed/aloo-paratha": {
+      "n": 10,
+      "zero_shot_top1": 0.1,
+      "chosen_top1": 0.3
+    },
+    "licensed/bhindi-masala": {
+      "n": 5,
+      "zero_shot_top1": 0.8,
+      "chosen_top1": 0.8
+    },
+    "licensed/biryani": {
+      "n": 4,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.75
+    },
+    "licensed/burger": {
+      "n": 10,
+      "zero_shot_top1": 0.9,
+      "chosen_top1": 0.9
+    },
+    "licensed/burrito": {
+      "n": 3,
+      "zero_shot_top1": 0.333,
+      "chosen_top1": 1.0
+    },
+    "licensed/butter-chicken": {
+      "n": 13,
+      "zero_shot_top1": 0.231,
+      "chosen_top1": 0.385
+    },
+    "licensed/caesar-salad": {
+      "n": 11,
+      "zero_shot_top1": 0.818,
+      "chosen_top1": 0.818
+    },
+    "licensed/cake": {
+      "n": 13,
+      "zero_shot_top1": 0.769,
+      "chosen_top1": 0.769
+    },
+    "licensed/chicken-curry": {
+      "n": 7,
+      "zero_shot_top1": 0.429,
+      "chosen_top1": 0.571
+    },
+    "licensed/chole": {
+      "n": 9,
+      "zero_shot_top1": 0.333,
+      "chosen_top1": 0.556
+    },
+    "licensed/chole-bhature": {
+      "n": 10,
+      "zero_shot_top1": 0.9,
+      "chosen_top1": 1.0
+    },
+    "licensed/club-sandwich": {
+      "n": 9,
+      "zero_shot_top1": 0.444,
+      "chosen_top1": 0.556
+    },
+    "licensed/curd-rice": {
+      "n": 8,
+      "zero_shot_top1": 0.25,
+      "chosen_top1": 0.25
+    },
+    "licensed/dabeli": {
+      "n": 7,
+      "zero_shot_top1": 0.714,
+      "chosen_top1": 0.714
+    },
+    "licensed/dal": {
+      "n": 11,
+      "zero_shot_top1": 0.273,
+      "chosen_top1": 0.182
+    },
+    "licensed/dhokla": {
+      "n": 9,
+      "zero_shot_top1": 0.889,
+      "chosen_top1": 0.778
+    },
+    "licensed/donut": {
+      "n": 5,
+      "zero_shot_top1": 0.8,
+      "chosen_top1": 0.8
+    },
+    "licensed/egg-bhurji": {
+      "n": 4,
+      "zero_shot_top1": 0.25,
+      "chosen_top1": 0.25
+    },
+    "licensed/falafel": {
+      "n": 11,
+      "zero_shot_top1": 0.545,
+      "chosen_top1": 0.636
+    },
+    "licensed/french-fries": {
+      "n": 8,
+      "zero_shot_top1": 0.875,
+      "chosen_top1": 0.875
+    },
+    "licensed/fried-rice": {
+      "n": 9,
+      "zero_shot_top1": 0.444,
+      "chosen_top1": 0.556
+    },
+    "licensed/greek-salad": {
+      "n": 10,
+      "zero_shot_top1": 0.8,
+      "chosen_top1": 0.9
+    },
+    "licensed/gulab-jamun": {
+      "n": 7,
+      "zero_shot_top1": 0.857,
+      "chosen_top1": 0.857
+    },
+    "licensed/hot-dog": {
+      "n": 12,
+      "zero_shot_top1": 0.917,
+      "chosen_top1": 0.917
+    },
+    "licensed/hummus": {
+      "n": 6,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.5
+    },
+    "licensed/ice-cream": {
+      "n": 10,
+      "zero_shot_top1": 0.9,
+      "chosen_top1": 0.9
+    },
+    "licensed/idli": {
+      "n": 9,
+      "zero_shot_top1": 0.667,
+      "chosen_top1": 0.667
+    },
+    "licensed/jalebi": {
+      "n": 5,
+      "zero_shot_top1": 1.0,
+      "chosen_top1": 1.0
+    },
+    "licensed/kathi-roll": {
+      "n": 4,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.5
+    },
+    "licensed/khichdi": {
+      "n": 4,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.0
+    },
+    "licensed/kulcha": {
+      "n": 4,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.0
+    },
+    "licensed/lasagna": {
+      "n": 4,
+      "zero_shot_top1": 0.75,
+      "chosen_top1": 0.75
+    },
+    "licensed/lemon-rice": {
+      "n": 2,
+      "zero_shot_top1": 1.0,
+      "chosen_top1": 1.0
+    },
+    "licensed/mac-cheese": {
+      "n": 9,
+      "zero_shot_top1": 0.667,
+      "chosen_top1": 0.889
+    },
+    "licensed/malai-kofta": {
+      "n": 4,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.5
+    },
+    "licensed/masala-dosa": {
+      "n": 12,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.5
+    },
+    "licensed/medu-vada": {
+      "n": 6,
+      "zero_shot_top1": 0.833,
+      "chosen_top1": 0.833
+    },
+    "licensed/momos": {
+      "n": 5,
+      "zero_shot_top1": 1.0,
+      "chosen_top1": 1.0
+    },
+    "licensed/naan": {
+      "n": 6,
+      "zero_shot_top1": 0.167,
+      "chosen_top1": 0.167
+    },
+    "licensed/nachos": {
+      "n": 11,
+      "zero_shot_top1": 0.455,
+      "chosen_top1": 0.455
+    },
+    "licensed/omelette": {
+      "n": 4,
+      "zero_shot_top1": 1.0,
+      "chosen_top1": 1.0
+    },
+    "licensed/pakora": {
+      "n": 5,
+      "zero_shot_top1": 0.6,
+      "chosen_top1": 0.6
+    },
+    "licensed/pancakes": {
+      "n": 7,
+      "zero_shot_top1": 0.714,
+      "chosen_top1": 0.714
+    },
+    "licensed/paneer-bhurji": {
+      "n": 2,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.5
+    },
+    "licensed/paneer-curry": {
+      "n": 9,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.111
+    },
+    "licensed/pani-puri": {
+      "n": 12,
+      "zero_shot_top1": 0.25,
+      "chosen_top1": 0.333
+    },
+    "licensed/paratha": {
+      "n": 6,
+      "zero_shot_top1": 0.167,
+      "chosen_top1": 0.5
+    },
+    "licensed/pav-bhaji": {
+      "n": 10,
+      "zero_shot_top1": 0.6,
+      "chosen_top1": 0.7
+    },
+    "licensed/pizza": {
+      "n": 8,
+      "zero_shot_top1": 0.875,
+      "chosen_top1": 0.875
+    },
+    "licensed/poha": {
+      "n": 16,
+      "zero_shot_top1": 0.375,
+      "chosen_top1": 0.375
+    },
+    "licensed/pongal": {
+      "n": 4,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.0
+    },
+    "licensed/rajma": {
+      "n": 4,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.25
+    },
+    "licensed/ramen": {
+      "n": 13,
+      "zero_shot_top1": 0.538,
+      "chosen_top1": 0.615
+    },
+    "licensed/rasam": {
+      "n": 7,
+      "zero_shot_top1": 0.429,
+      "chosen_top1": 0.571
+    },
+    "licensed/roti": {
+      "n": 9,
+      "zero_shot_top1": 0.667,
+      "chosen_top1": 0.778
+    },
+    "licensed/salmon": {
+      "n": 7,
+      "zero_shot_top1": 0.857,
+      "chosen_top1": 0.857
+    },
+    "licensed/sambar": {
+      "n": 2,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.5
+    },
+    "licensed/samosa": {
+      "n": 4,
+      "zero_shot_top1": 0.75,
+      "chosen_top1": 0.75
+    },
+    "licensed/shawarma": {
+      "n": 11,
+      "zero_shot_top1": 0.636,
+      "chosen_top1": 0.091
+    },
+    "licensed/spring-rolls": {
+      "n": 6,
+      "zero_shot_top1": 0.5,
+      "chosen_top1": 0.667
+    },
+    "licensed/steak": {
+      "n": 9,
+      "zero_shot_top1": 0.778,
+      "chosen_top1": 0.778
+    },
+    "licensed/sushi": {
+      "n": 7,
+      "zero_shot_top1": 0.857,
+      "chosen_top1": 0.857
+    },
+    "licensed/tacos": {
+      "n": 8,
+      "zero_shot_top1": 0.875,
+      "chosen_top1": 0.75
+    },
+    "licensed/thepla": {
+      "n": 4,
+      "zero_shot_top1": 0.0,
+      "chosen_top1": 0.5
+    },
+    "licensed/upma": {
+      "n": 8,
+      "zero_shot_top1": 0.125,
+      "chosen_top1": 0.125
+    },
+    "licensed/vada-pav": {
+      "n": 11,
+      "zero_shot_top1": 0.727,
+      "chosen_top1": 0.727
+    },
+    "licensed/waffles": {
+      "n": 11,
+      "zero_shot_top1": 0.818,
+      "chosen_top1": 0.818
+    }
+  }
+}
