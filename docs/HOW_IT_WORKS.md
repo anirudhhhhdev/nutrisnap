@@ -1,11 +1,11 @@
 # How NutriSnap works
 
 A guide to the code in simple words, for explaining it in an interview. Numbers link to the file they come from.
-"Main run" means [`2026-11-26_main-int8rr`](../experiments/results/2026-11-26_main-int8rr/metrics.json), the model in the app.
+"Main run" means [`2026-12-28_licensed`](../experiments/results/2026-12-28_licensed/metrics.json), the model in the app.
 
 ## 1. In one minute
 
-You photograph a meal. The server compares the photo with text descriptions of 188 foods and returns the five most
+You photograph a meal. The server compares the photo with text descriptions of 189 foods and returns the five most
 likely ones. You confirm the dish and choose the portion. The server multiplies the food's values per 100 g by the
 weight of the portion and saves the meal.
 
@@ -28,11 +28,11 @@ The photo gives only the **name of the dish**. The amount always comes from you.
 |---|---|---|---|
 | Preprocessing | Shorter side to 224 px, cut out the centre, normalise colours | CLIP was trained on images prepared this way | `ml/preprocess.py` |
 | CLIP ViT-B/32 | Turns a photo or a sentence into 512 numbers; a matching pair gets similar numbers | It already knows many foods, so few labelled photos are needed. **OpenAI trained it, not this project** | `ml/clip_model.py` |
-| Zero-shot with 7 sentences | Compares the photo with the average of 7 sentences per food | Works for all 188 foods without training. 7 sentences beat 1: 77.4% against 75.7% (main run) | `ml/clip_model.py` |
-| Linear probe | Logistic regression on CLIP's embeddings, for 45 of the 188 foods | **The part trained here**, on 1,800 photos | `ml/probe.py` |
-| Hybrid mix | Inside those 45 foods: half zero-shot, half probe. The other 143 keep their zero-shot score | A probe alone could never answer with a food it wasn't trained on | `ml/pipeline.py` |
-| Temperature scaling | One number (T = 0.774) corrects all confidences | The raw confidence was too low. It never changes which food wins | `ml/calibration.py` |
-| "Not sure" | Under 0.52 confidence the app asks instead of choosing | A wrong entry in a diary is worse than a question | `ml/pipeline.py` |
+| Zero-shot with 7 sentences | Compares the photo with the average of 7 sentences per food | Works for all 189 foods without training. 7 sentences beat 1: 77.4% against 75.7% on the research photos (main run) | `ml/clip_model.py` |
+| Linear probe | Logistic regression on CLIP's embeddings, for 68 of the 189 foods | **The part trained here**, on 734 openly licensed photos | `ml/probe.py` |
+| Hybrid mix | Zero-shot decides how likely the 68 foods are together; the probe only reorders them. The others keep their zero-shot score | A probe alone could never answer with a food it wasn't trained on | `ml/pipeline.py` |
+| Temperature scaling | One number (T = 1.04) corrects all confidences | Here almost no correction was needed. It never changes which food wins | `ml/calibration.py` |
+| "Not sure" | Under 0.64 confidence the app asks instead of choosing | A wrong entry in a diary is worse than a question | `ml/pipeline.py` |
 | "Not food" | Compares the best food sentence with 11 sentences such as "a photo of a car" | Otherwise a photo of a laptop would get a food name | `ml/clip_model.py` |
 | Personalisation | Looks for similar photos that you corrected before (nearest neighbours) | It learns your dishes without training again | `ml/personalize.py` |
 | Several dishes | Looks at 5 cut-outs of the photo and suggests other dishes | A thali holds more than one dish. This is a hint, not object detection | `ml/pipeline.py` |
@@ -53,7 +53,7 @@ have newer instructions (VNNI) without this problem; Render's don't. It was repr
 
 The fix was `reduce_range=True`: weights use 7 bits, so the sums fit. The app also checks itself at startup now: it embeds
 a known photo and compares the result with the stored one. If they differ, recognition is switched off, because no answer
-is better than a confident wrong one. The price: the hybrid's test accuracy is 78.0%, against 79.1% for the broken model
+is better than a confident wrong one. The price at the time: 78.0% test accuracy, against 79.1% for the broken model
 measured on a new processor.
 
 ## 4. Nutrition maths
@@ -62,8 +62,9 @@ measured on a new processor.
 
 *Two rotis:* 80 g × 299 kcal ÷ 100 = 239 kcal. "Small" and "large" mean 25% less and more; that is a rule of thumb.
 
-**Where the values come from:** 95 of the 188 foods are matched to a USDA record. The other 93 are the author's estimates
-and are marked as estimates in the app. **All serving weights are estimates**, for example 40 g for a roti.
+**Where the values come from:** 97 of the 189 foods copy a USDA record. For the other 92 there is no USDA record of the same dish, so
+they are calculated from a typical recipe in [recipes.json](../backend/data/recipes.json): add up the USDA values of the raw ingredients and divide by the
+cooked weight. The app marks them as approximate and shows the recipe. 78 of 260 serving weights come from USDA tables; the rest, such as 150 g for a katori, are estimates.
 
 **Daily target:** the Mifflin-St Jeor formula gives the energy used at rest: `10 × kg + 6.25 × cm − 5 × age + 5` for men,
 `− 161` for women, `− 78` (the middle) if you prefer not to say. It is multiplied by activity (1.2 to 1.9), then −500 kcal to lose
@@ -75,17 +76,24 @@ or +300 to gain weight.
 
 ## 5. How good is it?
 
-All from the main run: 2,461 test photos of 45 foods, while the model could choose among all 188.
+All from the main run. The model chooses among all 189 foods. "Everyday" means 516 openly licensed photos from Wikimedia
+Commons; "research" means 2,461 cleaner photos from two public collections that the model never trained on.
 
-| Measure | Meaning | Result |
-|---|---|---|
-| Top-1 | The first suggestion is right | 78.0% |
-| Top-5 | The right food is among the five suggestions | 95.7% |
-| Indian dishes, top-1 / top-5 | 961 of the photos | 76.4% / 95.8% |
-| Calibration error (ECE) | Average gap between confidence and reality; 0 is perfect | 0.158 before, 0.052 after |
-| Coverage | How often the app answers without asking | 76.7%, and then it is right 87.3% of the time |
-| Not food | Non-food photos recognised as such | 16 of 18, a very small test |
-| Other photographers | 79 photos from Wikimedia Commons | 86.1% top-1 |
+| Measure | Meaning | Everyday | Research |
+|---|---|---|---|
+| Top-1 | The first suggestion is right | 61.2% | 78.1% |
+| Top-5 | The right food is among the five suggestions | 87.4% | 93.6% |
+| Calibration error (ECE) | Average gap between confidence and reality; 0 is perfect | 0.029 | 0.070 |
+| Coverage | How often the app answers without asking | 43.4% | 62.4% |
+| Right when answering | How often such an answer is right | 86.2% | 93.0% |
+
+Of 88 non-food photos, 93% were recognised as such.
+
+**Why the training photos changed:** the first model learned from two research sets whose licence is unclear. The current one
+learned only from photos with an open licence. Three options were compared ([results](../experiments/results/2026-12-28_licensing-options/metrics.json)).
+
+**A trap I nearly fell into:** one option looked much better, because it simply preferred dishes it had photos of. When I hid
+a fifth of the dishes from training, it could hardly find them any more. So the comparison now always includes hidden dishes.
 
 The photos are split three ways: *training* photos teach the probe, *validation* photos choose the settings, *test* photos
 are only for the final score.
@@ -93,13 +101,13 @@ are only for the final score.
 ## 6. Known weaknesses
 
 - The portion is your choice, so calories are only as good as that choice.
-- 93 foods and all serving weights are estimates.
-- Only 45 foods have a proper accuracy test. For most others there is little or no measurement.
-- A dish outside the 188 is pushed onto the nearest one, or the app says "not sure".
-- Similar dishes are confused, for example dosa with aloo paratha.
+- 92 foods use a typical recipe and most serving weights are estimates.
+- About half of the foods have no accuracy test, and many others only a few photos.
+- A dish outside the 189 is pushed onto the nearest one, or the app says "not sure".
+- Similar dishes are confused, for example shawarma with burrito and dal with rasam.
 - The test photos come from the web. Phone photos in a dark room may do worse.
 - After corrections, the confidence is no longer calibrated.
-- The licence situation of the training photos is still being worked on (see [DATASET.md](DATASET.md)).
+- On a thali the app finds only a few dishes by itself; marking one dish works much better.
 
 ## Login protection
 
@@ -120,29 +128,29 @@ one guess every 30 seconds per account. The counters live in memory, so they are
 
 **About the model**
 
-1. **What did you train yourself?** One logistic regression on top of CLIP's embeddings, for 45 foods with 1,800 photos (about 23,000 numbers). CLIP was trained by OpenAI. For a comparison I also trained a small CNN and fine-tuned a ResNet-50, but the app doesn't use them.
-2. **Why CLIP and not your own CNN?** With 1,800 photos my CNN reached 34.9% and CLIP with the probe 92.3% on the same 45 foods ([comparison](COMPARISON.md)).
-3. **Then why does the app say 78%?** 92% is the score when only 45 foods are possible. In the app the model chooses among 188, which is harder. I quote the harder number.
+1. **What did you train yourself?** One logistic regression on top of CLIP's embeddings, for 68 foods with 734 photos (about 35,000 numbers). CLIP was trained by OpenAI. For a comparison I also trained a small CNN and fine-tuned a ResNet-50, but the app doesn't use them.
+2. **Why CLIP and not your own CNN?** In a comparison with 1,800 research photos my CNN reached 34.9% and CLIP with the probe 92.3% on the same 45 foods ([comparison](COMPARISON.md)).
+3. **Then why does the app say 61% or 78%?** 92% is the score when only 45 foods are possible. In the app the model chooses among 189. It is right first time on 78% of the clean research photos and on 61% of everyday photos from Wikimedia Commons. I quote both.
 4. **What is an embedding?** A list of 512 numbers that describes a photo. Photos with similar content get similar lists.
 5. **What does zero-shot mean?** Recognising a food from its text description, without training photos.
 6. **Why seven sentences per food?** The wording affects the result. An average is steadier than one sentence.
 7. **Why cosine similarity?** It compares directions and ignores length, and CLIP was trained that way.
-8. **Why mix the probe in only for its 45 foods?** It knows nothing else, so it would push every photo into one of them.
+8. **Why mix the probe in only for its 68 foods?** It knows nothing else, so it would push every photo into one of them.
 9. **Why logistic regression?** The embeddings already separate the foods well, it trains in seconds and at runtime it is one matrix multiplication.
 10. **How did you choose the settings?** On the validation photos. The test photos were kept for the final score.
 
 **About honesty and evaluation**
 
-11. **How accurate are the calories, not just the dish name?** I haven't measured that. It would need weighed meals. The calories depend on the dish, on the portion you choose and on the table value, and about half of the values are estimates.
+11. **How accurate are the calories, not just the dish name?** I haven't measured that. It would need weighed meals. The calories depend on the dish, on the portion you choose and on the table value, and about half of the values come from a typical recipe, not from a record of that dish.
 12. **Why not estimate the portion from the photo?** One photo has no scale or depth. A guess would look exact and could be far off.
 13. **What is calibration?** Among answers with 80% confidence, about 80% should be right. I measure the gap with ECE.
 14. **What does temperature scaling do?** It makes all confidences higher or lower with one number. The order of the foods stays the same, so accuracy doesn't change.
-15. **Why was the raw confidence too low?** With 188 foods, similar ones share the probability. T is below 1, which sharpens it.
-16. **Why does the app say "not sure"?** Under the threshold it is right only 47% of the time, but the right food is in the top five 86% of the time. So showing a list makes sense.
+15. **Is the confidence honest?** Quite: on the licensed test photos the average gap is 2.9 points. The earlier model needed a big correction (0.158 to 0.052); this one almost none.
+16. **Why does the app say "not sure"?** Under the threshold it is right only 42% of the time, but the right food is in the top five 79% of the time. So showing a list makes sense.
 17. **Why top-5?** The app shows five suggestions, so it measures how often one tap is enough.
-18. **What is weak about your test?** It covers 45 of 188 foods, and the photos come from two public collections. The not-food test has only 18 photos.
+18. **What is weak about your test?** About half of the foods aren't tested, many have fewer than ten photos, and none of the photos come from real users.
 19. **Did the test photos leak into training?** Yes, a little: 49 test photos are exact copies of training or validation photos in the public collections. Without them the probe scores 92.1% instead of 92.3%.
-20. **Did a change ever make things worse?** Yes. The safer personalisation costs people with many corrections about 1.5 points (84.8% to 83.3%), but turns far fewer right answers wrong: 0.33% instead of 1.87% ([results](../experiments/results/2026-12-26_personalize-gate/metrics.json)).
+20. **Did a change ever make things worse?** Yes. The model trained on licensed photos has the right dish in the top five less often on the old test set (95.7% to 93.6%), finds fewer dishes on a thali, and says "not sure" more often. I accepted that because the photo licences are clear, everyday photos improved (57.8% to 61.2%), and it is right more often when it answers.
 
 **About running it**
 
@@ -162,4 +170,4 @@ one guess every 30 seconds per account. The counters live in memory, so they are
 31. **How do you stop dangerous uploads?** The real file signature is checked, not the name. The number of pixels is checked before unpacking. The stored copy is written again, which also removes the location.
 32. **Can one user see another's meals?** Every query contains the user's id from the token, and tests check it.
 33. **Why MongoDB?** A meal is one document that carries its own nutrition values, so old meals stay the same when the food table changes. PostgreSQL would have worked as well.
-34. **What would you do next?** Test more foods with properly licensed photos, replace the estimated nutrition values with sourced ones and weigh some real meals.
+34. **What would you do next?** Test more foods with properly licensed photos, weigh some real meals to check the recipes, and collect phone photos from users who agree.

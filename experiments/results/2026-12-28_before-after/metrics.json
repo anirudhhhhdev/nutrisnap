@@ -1,0 +1,43 @@
+{
+  "measured_at": "2026-12-28T09:40:36+00:00",
+  "before": {
+    "run": "2026-11-26_main-int8rr",
+    "abstain_below": 0.52,
+    "licensed_test": {
+      "photos": 516,
+      "top1": 0.5775,
+      "top5": 0.8566,
+      "answers_without_asking": 0.6163,
+      "right_when_answering": 0.7421,
+      "top5_when_unsure": 0.7323
+    },
+    "research_test": {
+      "photos": 2461,
+      "top1": 0.7802,
+      "top5": 0.9573,
+      "answers_without_asking": 0.7664,
+      "right_when_answering": 0.8733,
+      "top5_when_unsure": 0.8643
+    }
+  },
+  "after": {
+    "run": "2026-12-28_licensed",
+    "abstain_below": 0.64,
+    "licensed_test": {
+      "photos": 516,
+      "top1": 0.6124,
+      "top5": 0.874,
+      "answers_without_asking": 0.4341,
+      "right_when_answering": 0.8616,
+      "top5_when_unsure": 0.7877
+    },
+    "research_test": {
+      "photos": 2461,
+      "top1": 0.781,
+      "top5": 0.9362,
+      "answers_without_asking": 0.6241,
+      "right_when_answering": 0.9297,
+      "top5_when_unsure": 0.8519
+    }
+  }
+}

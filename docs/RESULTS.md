@@ -3,9 +3,56 @@
 All numbers come from files in [`experiments/results/`](../experiments/results/). The short version is in the [README](../README.md);
 an explanation in simple words is in [HOW_IT_WORKS.md](HOW_IT_WORKS.md).
 
-## Results
+## Current model: `2026-12-28_licensed`
 
-The app model comes from run **`2026-11-26_main-int8rr`**. It uses the same data, splits and config as the original `2026-09-16_main`, with two model-file changes found in the [ONNX study](COMPARISON.md): label embeddings from the **full-precision text tower** ([report](../experiments/reports/2026-11-26_main.md)), and a **vision model quantised here** (int8, per-channel, reduce_range) that runs about 2× faster ([report](../experiments/reports/2026-11-26_vision-hotfix.md)). Everything was re-fitted on val. All numbers are stored in `experiments/results/`. No synthetic data was used.
+Trained only on 734 openly licensed Wikimedia Commons photos (68 dishes), checked by eye before any model saw them. Everything is chosen
+on val or cross-validated train photos; test photos are only scored.
+
+| Same photos, before → after | Licensed test (516) | Research test (2,461) | Hand-picked Commons (79) |
+|---|---|---|---|
+| Top-1 | 57.8% → **61.2%** (difference +0.8 to +6.2, 95%) | 78.0% → **78.1%** | 86.1% → 86.1% |
+| Top-5 | 85.7% → **87.4%** | 95.7% → **93.6%** (worse) | 98.7% → 98.7% |
+| Answers without asking | 61.6% → **43.4%** (less often) | 76.6% → **62.4%** (less often) | |
+| Right when it answers | 74.2% → **86.2%** | 87.3% → **93.0%** | |
+| ECE | 0.048 → **0.029** | 0.052 → **0.070** (worse) | |
+
+"Before" is `2026-11-26_main-int8rr`, trained on the research photos.
+
+**Which training photos? (B8)** Licensed test top-1, and in brackets the same for dishes hidden from training:
+
+| Option | Licensed test | Research test | Licence |
+|---|---|---|---|
+| Before: research photos | 57.8% | 78.0% | unclear |
+| No training (zero-shot) | 57.2% (56.4%) | 77.4% | clear |
+| **Probe on licensed photos** | **61.2%** (56.0%) | 78.1% | clear |
+| Tip-Adapter on licensed photos | 59.3% (55.8%) | 78.1% | clear |
+| Probe on both sets | 63.2% (55.6%) | 86.4% | unclear |
+
+**Confused pairs (B11), research test:** kathi roll → shawarma 29% → 1.5% (top-1 50% → 63%). Naan → aloo paratha got worse, 1.4% → 5.6%
+(top-1 73% → 73%). Dosa → aloo paratha was already 0% since November; dosa top-1 fell from 79% to 71%.
+
+**Paneer bhurji (B4)** joined the food list; all other results stayed the same. Only two of its photos are in the test set, so its accuracy is not measured.
+
+**Not food (B9):** 314 licensed non-food photos, 88 of them test. Caught: 72.7% → **93.2%** with the threshold 0.55 → 0.95; food wrongly refused 0% → 0.8%.
+
+**Several dishes (B3):** 51 thali photos with 130 dishes, labelled by eye. The app's list contains 24.6% → **20.8%** of the dishes (worse). With one dish marked:
+top-1 52.8% → 49.1%, top-5 85.2% → **81.5%** of 108 dishes (also worse, by four dishes).
+
+**Personalisation (B10):** re-tuned for this model. Top-1 on the research test 78.1% → 81.3% with up to 3 corrections per dish and 84.4% with all;
+0.5% and 0.6% of photos went from right to wrong.
+
+**Browser resize (B6):** for 79 photos shrunk by the app's own code in Chromium, the top answer changed for 10% of them. Top-1 was 59.5% for the originals and 65.8% after
+shrinking, so shrinking changes some answers but shows no loss. The files went from 265 to 97 KB (median).
+
+**Nutrition (B5, B2)** (`backend/data/usda_verification.json`): 97 foods copy a USDA record and 92 are calculated from a recipe. The old hand-written
+numbers differed by 10% (median) from the USDA records and by 12% from the recipes; the largest gaps were dal baati (380 → 212 kcal per 100 g, now with its dal), mutton curry (190 → 113) and poha (130 → 203).
+78 of 260 serving weights come from USDA portion tables.
+
+Files: `experiments/results/2026-12-28_*`.
+
+## Earlier model and history
+
+Until December 2026 the app model came from run **`2026-11-26_main-int8rr`**. It uses the same data, splits and config as the original `2026-09-16_main`, with two model-file changes found in the [ONNX study](COMPARISON.md): label embeddings from the **full-precision text tower** ([report](../experiments/reports/2026-11-26_main.md)), and a **vision model quantised here** (int8, per-channel, reduce_range) that runs about 2× faster ([report](../experiments/reports/2026-11-26_vision-hotfix.md)). Everything was re-fitted on val. All numbers are stored in `experiments/results/`. No synthetic data was used.
 
 > **Incident, 2026-11-26.** The first version of the faster vision model (`2026-11-26_main-int8vision`) gave wrong answers on Render's CPUs, because int8 arithmetic saturates on CPUs without VNNI. It was replaced the same day, and the app now refuses to start recognition if the model's output on a reference photo doesn't match ([hotfix report](../experiments/reports/2026-11-26_vision-hotfix.md)).
 

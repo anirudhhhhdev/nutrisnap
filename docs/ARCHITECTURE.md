@@ -31,7 +31,7 @@ flowchart LR
   DB --- C4[photos: thumb + embedding, TTL]
   DB --- C5[corrections: per-user embeddings]
   subgraph Offline
-    DS[ml/datasets.py: Food-101 + Indian foods] --> RUN[experiments/run.py]
+    DS[ml/licensed: openly licensed photos] --> RUN[experiments/run.py]
     RUN --> CAL
     RUN --> PR
     USDA[scripts/usda_verify.py: USDA FDC CSVs] --> F[data/foods.json]
@@ -46,10 +46,10 @@ flowchart LR
 | Input | Upload ≤ 8 MB. Magic bytes must say JPEG/PNG/WebP. The header is checked for ≤ 40 MP before decoding; minimum 32 px per side | `app/ml/preprocess.py` |
 | Preprocessing | EXIF rotate → RGB → shortest side 224 (bicubic) → centre crop → CLIP mean/std → NCHW, batch 1 | `preprocess.clip_tensor` |
 | Representation | Pretrained CLIP ViT-B/32 vision tower (ONNX, int8 per-channel with reduce_range, quantised by `download_models`) → 512-d L2-normalised embedding; checked at startup against a reference embedding | `app/ml/clip_model.py` |
-| Model | (a) Zero-shot: cosine to 188 label embeddings, each the average of 7 prompts, ×100, softmax. (b) Linear probe (logistic regression, 45 classes) mixed in *inside* its classes | `clip_model.py`, `probe.py`, `pipeline.hybrid` |
+| Model | (a) Zero-shot: cosine to 189 label embeddings, each the average of 7 prompts, ×100, softmax. (b) Linear probe (logistic regression, 68 classes) that reorders *inside* its classes | `clip_model.py`, `probe.py`, `pipeline.hybrid_log` |
 | Post-processing | Per-user kNN over corrected photos (optional). Crop-based multi-item hint. Rule-based quality warnings | `personalize.py`, `pipeline.py` |
-| Confidence | Temperature scaling (T = 0.774, fitted on val) | `calibration.py` |
-| Decision | `not_food` if food score < 0.55; `uncertain` if confidence < 0.52; otherwise `confident` | `pipeline.FoodRecognizer.analyse` |
+| Confidence | Temperature scaling (T = 1.04, fitted on val and cross-validated train photos) | `calibration.py` |
+| Decision | `not_food` if food score < 0.95; `uncertain` if confidence < 0.64; otherwise `confident` | `pipeline.FoodRecognizer.analyse` |
 | API | `POST /api/recognize` → candidates, `decision`, `confidence`, `calibrated`, `abstain_below`, `quality_warnings`, `photo_id` | `app/recognize.py` |
 | UI | Preselects only when confident. Shows the reason when not. Model page shows the model card | `frontend/src/pages/Snap.tsx`, `ModelInfo.tsx` |
 
@@ -109,17 +109,17 @@ For the frontend, `VITE_BACKEND` (default `http://127.0.0.1:8004`) is the target
 
 **Why this preprocessing?** It is exactly what CLIP was trained with (bicubic resize of the short side, centre crop, CLIP mean/std). Anything else shifts the embedding distribution. EXIF rotation matters because phone photos are often stored sideways. Batch size is 1 because dynamic quantisation computes activation ranges per batch, so a batch would change individual results.
 
-**Baselines.** A majority-class baseline (2%) shows the task isn't trivial. The single-prompt zero-shot model is the phase-1 baseline. Zero-shot restricted to the 45 labelled classes separates "the probe is better" from "the probe has fewer classes to choose from" (86.3% vs 92.1% in the current run, so the probe really is better).
+**Baselines.** A majority-class baseline (2%) shows the task isn't trivial. The single-prompt zero-shot model is the phase-1 baseline. Zero-shot restricted to the 45 labelled classes separates "the probe is better" from "the probe has fewer classes to choose from" (86.3% vs 92.1% in the run of 2026-11-26, so that probe really was better).
 
-**Features.** Frozen 512-d CLIP image embeddings, with no hand-crafted features. The probe is a logistic regression on them. It is linear, fast, and trains in seconds on 1,800 examples. C was chosen from {0.1 … 30} on val.
+**Features.** Frozen 512-d CLIP image embeddings, with no hand-crafted features. The probe is a logistic regression on them. It is linear, fast, and trains in seconds on 734 examples. C was chosen from {10 … 300} on val.
 
-**Why the hybrid mixes only inside the probe's classes.** A plain average would push every class the probe never saw to near zero, so the app could never answer "idli" again. With the within-group mix, zero-shot still decides how likely the photo is to be one of the 45, and the probe decides which of them. On Commons photos from classes the probe never saw, the hybrid keeps the zero-shot answer (82.6%, the same as zero-shot alone).
+**Why the hybrid mixes only inside the probe's classes.** A plain average would push every class the probe never saw to near zero, so the app could never answer "idli" again. With the within-group mix, zero-shot still decides how likely the photo is to be one of the 68, and the probe decides which of them. With a fifth of the dishes hidden from training, top-1 on those dishes stays at the zero-shot level (56.0% against 56.4%).
 
-**Inference.** Decode and validate → embed → zero-shot (a matrix multiply with a cached 188×512 matrix) → probe (a 45×512 matrix multiply) → temperature → optional kNN → decision. Only the vision tower runs per request. The text tower runs once per food-list change, and the result is cached by hash.
+**Inference.** Decode and validate → embed → zero-shot (a matrix multiply with a cached 189×512 matrix) → probe (a 68×512 matrix multiply) → temperature → optional kNN → decision. Only the vision tower runs per request. The text tower runs once per food-list change, and the result is cached by hash.
 
-**Confidence.** Raw CLIP softmax was under-confident here (mean 0.35 while 79% correct; the 2026-11-26 comparison traced most of this to the INT8 text embeddings: with fp32 text, raw zero-shot is already calibrated, ECE 0.015). Temperature scaling is a one-parameter fix: it doesn't change the ranking and is fitted on val. With the current model it cuts the hybrid's ECE from 0.158 to 0.052. The abstention threshold comes from the val coverage curve (the lowest threshold that reaches 85% accuracy) and held on test (87.3%).
+**Confidence.** Raw CLIP softmax was under-confident here (mean 0.35 while 79% correct; the 2026-11-26 comparison traced most of this to the INT8 text embeddings: with fp32 text, raw zero-shot is already calibrated, ECE 0.015). Temperature scaling is a one-parameter fix: it doesn't change the ranking and is fitted on val. The current model needs almost no correction (T = 1.04, ECE 0.029 on licensed test photos). The abstention threshold is the lowest one that reaches 85% accuracy on val and cross-validated train photos, and it held on test (86.2%).
 
-**Failure modes.** Wraps → shawarma, flatbread mix-ups, colour-driven gravy confusions, mixed plates (one label for a thali), unusual lighting (a dark-photo warning exists but doesn't change the prediction), near-synonym labels in the food list (chicken curry vs butter chicken), and out-of-distribution photos. Personalised probabilities aren't calibrated; the API says so with `calibrated: false`.
+**Failure modes.** Shawarma → burrito, flatbread mix-ups, colour-driven gravy confusions, mixed plates (one label for a thali), unusual lighting (a dark-photo warning exists but doesn't change the prediction), near-synonym labels in the food list (chicken curry vs butter chicken), and out-of-distribution photos. Personalised probabilities aren't calibrated; the API says so with `calibrated: false`.
 
 **Metrics that matter for this product.** Top-5 accuracy, because the user can fix a wrong guess with one tap. Accuracy when answering, because a wrong preselected dish gets logged by people who don't look closely. Nutrition error, because a correct dish name with a 40% wrong calorie value is still a bad log; that is why the provenance badge exists.
 

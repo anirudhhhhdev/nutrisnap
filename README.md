@@ -14,36 +14,45 @@ The free server sleeps when nobody uses it, so the first request can take a minu
 
 ## What it does
 
-- **Suggests five dishes** out of 188 (113 Indian) and says how sure it is.
+- **Suggests five dishes** out of 189 (114 Indian) and says how sure it is.
 - **Asks instead of guessing** when it isn't sure, or when the photo shows no food.
-- **Shows where a value comes from:** 95 foods are matched to USDA records, 93 are marked as estimates.
+- **Shows where a value comes from:** 97 foods copy a USDA record; 92 are calculated from a typical recipe with USDA values per ingredient, and the app shows the recipe.
 - **Learns from your corrections,** only for you, and you can delete what it learned.
 - **Diary, daily targets and trends,** with no calorie targets under 18 and no weight-loss goal when underweight.
 
 ## Key results
 
-2,461 test photos of 45 foods; the model chooses among all 188.
+The model always chooses among all 189 foods. It is tested on two sets of photos it never trained on: 516 everyday
+photos from Wikimedia Commons (hard) and 2,461 photos from two public research sets (cleaner).
 
-| | Result | Source |
-|---|---|---|
-| Right dish among the five suggestions | **95.7%** | [main run](experiments/results/2026-11-26_main-int8rr/metrics.json) |
-| First suggestion is right | **78.0%** (Indian dishes 76.4%) | [main run](experiments/results/2026-11-26_main-int8rr/metrics.json) |
-| When it answers without asking (77% of photos) | **87.3%** right | [main run](experiments/results/2026-11-26_main-int8rr/metrics.json) |
-| Gap between confidence and reality (ECE) | 0.158 → **0.052** after calibration | [main run](experiments/results/2026-11-26_main-int8rr/metrics.json) |
-| Portion size | **Chosen by you, not estimated** | |
-| Accuracy of the calories | **Not measured** | |
+| | Commons photos | Research photos | Before (research-photo model, same photos) |
+|---|---|---|---|
+| Right dish among the five suggestions | **87.4%** | **93.6%** | 85.7% · 95.7% |
+| First suggestion is right | **61.2%** | **78.1%** | 57.8% · 78.0% |
+| Right when it answers without asking | **86.2%** | **93.0%** | 74.2% · 87.3% |
+| How often it answers without asking | 43% | 62% | 62% · 77% |
+
+- **Not food:** 93% of 88 non-food photos are caught (73% before); 0.8% of food photos are refused by mistake.
+- **Several dishes on a plate:** mark one dish and it is among the five suggestions for 81% of 108 dishes on thali photos.
+  Without marking, the app finds only 21% of the dishes.
+- **Portion size** is chosen by you, not estimated. **The accuracy of the calories is not measured.**
+
+Sources: [app model](experiments/results/2026-12-28_licensed/metrics.json),
+[comparison with the model before](experiments/results/2026-12-28_licensing-options/metrics.json),
+[old and new cut-off](experiments/results/2026-12-28_before-after/metrics.json),
+[thali photos](experiments/results/2026-12-28_multi-dish/metrics.json).
 
 ## Main limitations
 
 - A photo can't show the amount, so the calories depend on the portion you choose.
-- 93 foods and all serving weights (such as 40 g for a roti) are estimates.
-- Only 45 of the 188 foods have a proper accuracy test, with photos from the web and not from users.
-- Similar dishes get mixed up, for example wraps with shawarma and naan with aloo paratha.
+- 92 foods use a typical recipe, so your kitchen may differ. 182 of 260 serving weights (such as 150 g for a katori) are estimates.
+- About half of the foods have no accuracy test, and the test photos come from the web, not from users.
+- Similar dishes get mixed up, for example shawarma with burrito and dal with rasam.
 
 ## Built with
 
 React 19, TypeScript and Vite on Vercel · FastAPI in Docker on Render · MongoDB Atlas · CLIP ViT-B/32 (by OpenAI, not
-trained here) with ONNX Runtime · a scikit-learn classifier trained here on 1,800 photos
+trained here) with ONNX Runtime · a scikit-learn classifier trained here on 734 openly licensed photos ([credits](backend/ml/licensed/manifest.json))
 
 ## Run it on your computer
 
