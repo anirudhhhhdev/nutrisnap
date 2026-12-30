@@ -2,6 +2,7 @@
 
 One commit per item; `git log main..cleanup-2026-12` is the full list.
 
+- 30 December: **released** (pull request #3) and tested live
 - 30 December: database login repaired by the owner; the image build now fails if the model can't load (the old version broke when `tokenizers` 1.0 came out)
 - 30 December: sugar and saturated fat, unknown values, paneer corrected, F1 per dish, damaged-photo test, tablet check, new documents
 - 28 December: model trained on licensed photos, new not-food limit, a source for every food, paneer bhurji, thali and resize measurements, final screenshots

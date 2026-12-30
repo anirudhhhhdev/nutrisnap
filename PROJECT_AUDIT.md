@@ -1,6 +1,6 @@
 # Project audit (30 December 2026)
 
-What the code really does, checked by reading and running it. It describes the branch `cleanup-2026-12`, not the older live version.
+What the code really does, checked by reading and running it. It describes the version released on 30 December 2026.
 The audit from September, before any clean-up, is in [docs/AUDIT.md](docs/AUDIT.md).
 
 | Component | Existing status | Problems | Required work |
@@ -16,10 +16,10 @@ The audit from September, before any clean-up, is in [docs/AUDIT.md](docs/AUDIT.
 | Nutrition estimation | COMPLETED | 93 foods come from a typical recipe; accuracy against real meals is not measured | Weigh real meals |
 | Portion estimation | COMPLETED (by choice) | A photo can't show the weight, so the user picks the portion | – |
 | Personalisation | COMPLETED | Tested by simulation, not with real users | – |
-| Database | BROKEN on the live site | MongoDB Atlas rejects the login | The owner updates `MONGO_URI` on Render |
+| Database | COMPLETED | Login repaired on 30 December | – |
 | Security and privacy | COMPLETED | Password reset by email is missing | An email provider, if wanted |
-| Testing | COMPLETED | New version not tested on the live site | After the release |
-| Deployment | BROKEN | Live API is down; the website never deployed from GitHub | [project/NEXT_ACTIONS.md](project/NEXT_ACTIONS.md) |
+| Testing | COMPLETED | The camera has no automatic test | Try it once on a phone |
+| Deployment | COMPLETED | The website is deployed by hand; Vercel is not connected to GitHub | Connect it, if wanted |
 
 ## Which models are trained here?
 
@@ -49,5 +49,5 @@ Not added on purpose: a cache for predictions. People rarely send the same photo
 
 ## Roadmap
 
-1. Repair the database login (owner). 2. Approve and release this version. 3. Test the live site and measure its speed.
-4. Later: weigh real meals, collect photos from users who agree, improve the weakest dishes (shawarma, dal, aloo paratha).
+1. Done on 30 December: database login repaired, version released, live site tested and measured.
+2. Later: weigh real meals, collect photos from users who agree, improve the weakest dishes (shawarma, dal, aloo paratha).

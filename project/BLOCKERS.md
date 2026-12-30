@@ -1,10 +1,7 @@
 # Waiting for the owner
 
-0. **The live API is down** (seen 27 December 2026, still so on 30 December 15:54 UTC, also after two new deploys that day; it worked on 19 December). MongoDB Atlas answers `bad auth : authentication failed`, so the API stops at startup. Fix: new password for the database user in Atlas, then update `MONGO_URI` on Render with "Save and deploy" (Render has shown no new deploy since 26 November).
-
-1. (Settled: `PROXY_SECRET` was set on Render and Vercel on 30 December, with the owner's permission. Uploading the website is also allowed, straight after the API works.)
-2. Which GitHub account is the public one (links now use anirudhhhhdev).
-3. (Settled without IFCT 2017: USDA data covers every ingredient.)
-4. (Settled: the owner approved the model trained on openly licensed photos on 30 December.)
-5. Optional: an email provider for password reset.
-6. Photos saved before the update have no expiry date. `backend/scripts/expire_old_photos.py --apply` changes production data and needs a yes.
+1. Change the database password once more (the current one was sent in a chat) and update `MONGO_URI` on Render.
+2. Photos saved before the release have no expiry date. `backend/scripts/expire_old_photos.py --apply` deletes them after 24 hours. It changes production data and needs a yes.
+3. Try the camera once on a real phone.
+4. Which GitHub account is the public one (links now use anirudhhhhdev).
+5. Optional: connect Vercel to GitHub, so the website deploys itself. Optional: an email provider for password reset.
