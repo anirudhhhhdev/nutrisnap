@@ -22,3 +22,5 @@ services:
         sync: false  # e.g. https://<your-frontend>.vercel.app
       - key: ONNX_THREADS
         value: "1"
+      - key: PROXY_SECRET
+        sync: false  # same random value as PROXY_SECRET in the Vercel project (docs/DEPLOYMENT.md)

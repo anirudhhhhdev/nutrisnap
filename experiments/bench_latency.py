@@ -10,7 +10,7 @@ import os
 import sys
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ IMAGES = [ROOT / "backend/tests/fixtures/pizza.jpg", ROOT / "backend/tests/fixtu
 
 
 def main() -> None:
-    out = {"measured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "requests_per_setting": N,
+    out = {"measured_at": datetime.now(UTC).isoformat(timespec="seconds"), "requests_per_setting": N,
            "cpu_threads": get_settings().onnx_threads, "note": "wall-clock per request incl. upload parsing, decode, "
            "inference, Mongo writes; shared 2-CPU build machine", "results": {}}
     with TestClient(app) as c:
@@ -50,7 +50,7 @@ def main() -> None:
                 "median_ms": round(float(np.median(times)), 1), "p90_ms": round(float(np.percentile(times, 90)), 1),
                 "server_inference_median_ms": round(float(np.median(server)), 1)}
     pymongo.MongoClient(get_settings().mongo_uri).drop_database(os.environ["MONGO_DB"])
-    d = ROOT / "experiments" / "results" / f"{datetime.now(timezone.utc):%Y-%m-%d}_latency"
+    d = ROOT / "experiments" / "results" / f"{datetime.now(UTC):%Y-%m-%d}_latency"
     d.mkdir(parents=True, exist_ok=True)
     (d / "latency.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=2))

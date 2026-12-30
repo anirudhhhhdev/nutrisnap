@@ -1,0 +1,21 @@
+# The app model trained only on openly licensed Wikimedia Commons photos (B8).
+# The old Food-101 + Indian Food Images test photos are scored too, but never trained or tuned on.
+run_name: licensed
+seed: 42
+datasets: [licensed]                  # python -m ml.licensed.collect fetch
+also_test: [food101, indianfoods]
+datasets_text: "Wikimedia Commons photos with an open licence, checked by eye (backend/ml/licensed/manifest.json)"
+ood_set: commons                      # hand-picked Wikimedia Commons photos (python -m ml.fetch_testset)
+probe:
+  C_grid: [100]                       # C and weight: chosen on val by experiments/licensing_options.py, which also
+  balanced: true                      # scores dishes hidden from training
+hybrid:
+  mix: log                            # probe only reorders the dishes it was trained on
+  weight_grid: [1]
+select_model_by: val_top1             # between zero-shot ensemble and hybrid
+calibrate: top1                       # fit the confidence that is shown, not all 189 probabilities
+tune_on: out_of_fold                  # temperature and threshold from val + cross-validated train photos
+abstention:
+  target_accuracy: 0.85               # lowest threshold reaching this accuracy on those photos
+not_food: {}                          # threshold from the licensed non-food train + val photos
+export_artifacts: true                # write backend/artifacts/recognizer.json (+ probe)

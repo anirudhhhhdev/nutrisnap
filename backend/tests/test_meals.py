@@ -41,6 +41,17 @@ def test_create_list_update_delete(client, new_user):
     assert len(day["groups"][1]["items"]) == 1
 
 
+def test_small_and_large_sizes(client, new_user):
+    m = add(client, new_user, size="small").json()
+    assert m["size"] == "small" and m["grams"] == 60 and m["nutrients"]["kcal"] == kcal("roti", 60)
+    r = client.patch(f"/api/meals/{m['id']}", json={"size": "large"}, headers=new_user).json()
+    assert r["grams"] == 100 and r["quantity"] == 2 and r["nutrients"]["kcal"] == kcal("roti", 100)
+    # weighed in grams: size is ignored
+    g = add(client, new_user, serving_label="gram", quantity=100, size="large").json()
+    assert g["size"] == "medium" and g["grams"] == 100
+    assert add(client, new_user, size="huge").status_code == 422
+
+
 def test_validation(client, auth_headers):
     h = auth_headers
     assert add(client, h, serving_label="1 bucket").status_code == 422
@@ -69,3 +80,14 @@ def test_history_cursor(client, new_user):
     page2 = client.get("/api/meals/history", params={"limit": 3, "before": page1["next_cursor"]}, headers=new_user).json()
     assert len(page2["items"]) == 2 and page2["next_cursor"] is None
     assert [i["quantity"] for i in page1["items"] + page2["items"]] == [5, 4, 3, 2, 1]
+
+
+def test_day_total_says_how_many_meals_lack_a_value(client, new_user):
+    h = new_user
+    add(client, h)                                                               # roti: USDA has its sugar
+    assert by_id()["dal-makhani"]["per100g"]["sugar"] is None                    # no USDA sugar value for its dal
+    dal = add(client, h, food_id="dal-makhani", serving_label="1 katori", quantity=1).json()
+    assert dal["nutrients"]["sugar"] is None and dal["nutrients"]["satfat"] > 0
+    day = client.get("/api/meals", params={"date": "2026-03-10"}, headers=h).json()
+    assert day["totals"]["sugar"] == round(by_id()["roti"]["per100g"]["sugar"] * 0.8, 1)
+    assert day["not_known"]["sugar"] == 1 and day["not_known"]["satfat"] == 0

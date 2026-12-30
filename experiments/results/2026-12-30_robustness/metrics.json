@@ -1,0 +1,179 @@
+{
+  "measured_at": "2026-12-30T13:46:59+00:00",
+  "model": "2026-12-28_licensed",
+  "food_photos": 516,
+  "not_food_below": 0.95,
+  "unsure_below": 0.64,
+  "damaged_food_photos": {
+    "original": {
+      "top1": 0.6124,
+      "top5": 0.874,
+      "said_not_food": 0.0078,
+      "said_unsure": 0.5601,
+      "gave_a_food": 0.4322,
+      "right_when_it_gave_a_food": 0.861,
+      "photo_warning_shown": 0.0
+    },
+    "light blur (0.5% of the short side)": {
+      "top1": 0.5543,
+      "top5": 0.8217,
+      "said_not_food": 0.0194,
+      "said_unsure": 0.6066,
+      "gave_a_food": 0.374,
+      "right_when_it_gave_a_food": 0.8705,
+      "photo_warning_shown": 0.0097
+    },
+    "blur (1.5%)": {
+      "top1": 0.2926,
+      "top5": 0.4942,
+      "said_not_food": 0.064,
+      "said_unsure": 0.7965,
+      "gave_a_food": 0.1395,
+      "right_when_it_gave_a_food": 0.7917,
+      "photo_warning_shown": 0.9942
+    },
+    "strong blur (4%)": {
+      "top1": 0.0601,
+      "top5": 0.1337,
+      "said_not_food": 0.5407,
+      "said_unsure": 0.436,
+      "gave_a_food": 0.0233,
+      "right_when_it_gave_a_food": 0.5,
+      "photo_warning_shown": 1.0
+    },
+    "dark (25% brightness)": {
+      "top1": 0.5194,
+      "top5": 0.8023,
+      "said_not_food": 0.0465,
+      "said_unsure": 0.6279,
+      "gave_a_food": 0.3256,
+      "right_when_it_gave_a_food": 0.8452,
+      "photo_warning_shown": 0.8256
+    },
+    "overexposed (220%)": {
+      "top1": 0.4109,
+      "top5": 0.6434,
+      "said_not_food": 0.0795,
+      "said_unsure": 0.7016,
+      "gave_a_food": 0.219,
+      "right_when_it_gave_a_food": 0.7965,
+      "photo_warning_shown": 0.0543
+    },
+    "noise": {
+      "top1": 0.4884,
+      "top5": 0.7713,
+      "said_not_food": 0.0097,
+      "said_unsure": 0.6919,
+      "gave_a_food": 0.2984,
+      "right_when_it_gave_a_food": 0.8506,
+      "photo_warning_shown": 0.0
+    },
+    "strong JPEG compression (quality 8)": {
+      "top1": 0.4167,
+      "top5": 0.6822,
+      "said_not_food": 0.0233,
+      "said_unsure": 0.7616,
+      "gave_a_food": 0.2151,
+      "right_when_it_gave_a_food": 0.7477,
+      "photo_warning_shown": 0.0
+    },
+    "64 pixels": {
+      "top1": 0.3857,
+      "top5": 0.6434,
+      "said_not_food": 0.0233,
+      "said_unsure": 0.7713,
+      "gave_a_food": 0.2054,
+      "right_when_it_gave_a_food": 0.8396,
+      "photo_warning_shown": 0.5814
+    },
+    "turned by 90 degrees": {
+      "top1": 0.5523,
+      "top5": 0.8198,
+      "said_not_food": 0.0078,
+      "said_unsure": 0.624,
+      "gave_a_food": 0.3682,
+      "right_when_it_gave_a_food": 0.8316,
+      "photo_warning_shown": 0.0
+    }
+  },
+  "not_food": {
+    "animals": {
+      "images": 7,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "buildings": {
+      "images": 4,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "documents": {
+      "images": 2,
+      "said_not_food": 0.5,
+      "said_unsure": 0.5,
+      "gave_a_food": 0.0
+    },
+    "empty plates and kitchen things": {
+      "images": 8,
+      "said_not_food": 0.625,
+      "said_unsure": 0.375,
+      "gave_a_food": 0.0
+    },
+    "nature": {
+      "images": 15,
+      "said_not_food": 0.9333,
+      "said_unsure": 0.0667,
+      "gave_a_food": 0.0
+    },
+    "other objects": {
+      "images": 39,
+      "said_not_food": 0.9744,
+      "said_unsure": 0.0256,
+      "gave_a_food": 0.0
+    },
+    "people": {
+      "images": 3,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "vehicles": {
+      "images": 10,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "one plain colour": {
+      "images": 10,
+      "said_not_food": 0.9,
+      "said_unsure": 0.1,
+      "gave_a_food": 0.0
+    },
+    "random noise": {
+      "images": 10,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "pages of text": {
+      "images": 12,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "screenshots of this app": {
+      "images": 5,
+      "said_not_food": 1.0,
+      "said_unsure": 0.0,
+      "gave_a_food": 0.0
+    },
+    "all non-food photos": {
+      "images": 88,
+      "said_not_food": 0.9318,
+      "said_unsure": 0.0682,
+      "gave_a_food": 0.0
+    }
+  }
+}

@@ -13,3 +13,6 @@ data/cache/
 Dockerfile
 .dockerignore
 models/
+ml/testset/images/
+ml/licensed/images/
+data/usda_cache/

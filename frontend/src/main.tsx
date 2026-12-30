@@ -11,6 +11,12 @@ import "./app.css";
 import App from "./App.tsx";
 import { ToastProvider } from "./components/Toast";
 import { AuthProvider } from "./lib/auth";
+import { wake } from "./lib/server";
+
+void wake(); // the free server may be asleep: start waking it before the user does anything
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => undefined); });
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

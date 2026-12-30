@@ -1,0 +1,106 @@
+{
+  "measured_at": "2026-12-28T09:26:18+00:00",
+  "app_model": "2026-12-28_licensed",
+  "rule": "best mean val top-1 with at most 0.5% of val photos going from right to wrong; within 0.1 point, the gate that acts least often",
+  "gates_tried": 456,
+  "old": {
+    "min_sim": 0.72,
+    "full_sim": 0.9,
+    "max_alpha": 0.7,
+    "sure_at": 1.01
+  },
+  "chosen": {
+    "min_sim": 0.72,
+    "full_sim": 0.9,
+    "max_alpha": 0.5,
+    "sure_at": 0.7
+  },
+  "top1_without": {
+    "val": 0.7489,
+    "test": 0.781
+  },
+  "val": {
+    "old": {
+      "10_random_corrections": {
+        "top1": 0.7568,
+        "acted_on": 0.5272,
+        "right_to_wrong": 0.0094,
+        "wrong_to_right": 0.0173
+      },
+      "up_to_3_per_class": {
+        "top1": 0.7989,
+        "acted_on": 0.9256,
+        "right_to_wrong": 0.0133,
+        "wrong_to_right": 0.0633
+      },
+      "all_corrections": {
+        "top1": 0.8311,
+        "acted_on": 0.9622,
+        "right_to_wrong": 0.0156,
+        "wrong_to_right": 0.0978
+      }
+    },
+    "chosen": {
+      "10_random_corrections": {
+        "top1": 0.7581,
+        "acted_on": 0.2858,
+        "right_to_wrong": 0.0029,
+        "wrong_to_right": 0.0121
+      },
+      "up_to_3_per_class": {
+        "top1": 0.7911,
+        "acted_on": 0.4467,
+        "right_to_wrong": 0.0044,
+        "wrong_to_right": 0.0467
+      },
+      "all_corrections": {
+        "top1": 0.8289,
+        "acted_on": 0.4667,
+        "right_to_wrong": 0.0044,
+        "wrong_to_right": 0.0844
+      }
+    }
+  },
+  "test": {
+    "old": {
+      "10_random_corrections": {
+        "top1": 0.7834,
+        "acted_on": 0.5512,
+        "right_to_wrong": 0.0122,
+        "wrong_to_right": 0.0147
+      },
+      "up_to_3_per_class": {
+        "top1": 0.8171,
+        "acted_on": 0.9512,
+        "right_to_wrong": 0.0167,
+        "wrong_to_right": 0.0528
+      },
+      "all_corrections": {
+        "top1": 0.8549,
+        "acted_on": 0.9736,
+        "right_to_wrong": 0.0199,
+        "wrong_to_right": 0.0939
+      }
+    },
+    "chosen": {
+      "10_random_corrections": {
+        "top1": 0.7872,
+        "acted_on": 0.2681,
+        "right_to_wrong": 0.004,
+        "wrong_to_right": 0.0102
+      },
+      "up_to_3_per_class": {
+        "top1": 0.8131,
+        "acted_on": 0.4096,
+        "right_to_wrong": 0.0049,
+        "wrong_to_right": 0.037
+      },
+      "all_corrections": {
+        "top1": 0.8444,
+        "acted_on": 0.4218,
+        "right_to_wrong": 0.0061,
+        "wrong_to_right": 0.0695
+      }
+    }
+  }
+}

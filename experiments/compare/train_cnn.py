@@ -25,7 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import numpy as np
 import torch
@@ -59,7 +59,8 @@ class SmallCNN(nn.Module):
 
 
 def resnet50(n_classes: int | None):
-    from torchvision.models import ResNet50_Weights, resnet50 as rn50
+    from torchvision.models import ResNet50_Weights
+    from torchvision.models import resnet50 as rn50
     m = rn50(weights=ResNet50_Weights.IMAGENET1K_V2)
     m.fc = nn.Identity() if n_classes is None else nn.Linear(2048, n_classes)
     return m
@@ -174,7 +175,7 @@ def main() -> None:
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
-    out = ROOT / "experiments" / "results" / (args.run or f"{datetime.now(timezone.utc):%Y-%m-%d}_compare") / "cnn"
+    out = ROOT / "experiments" / "results" / (args.run or f"{datetime.now(UTC):%Y-%m-%d}_compare") / "cnn"
     out.mkdir(parents=True, exist_ok=True)
 
     d = load()
@@ -182,7 +183,7 @@ def main() -> None:
     X = {s: pixels(getattr(d, s), s) for s in ("train", "val", "test", "unseen")}
     print({k: v.shape for k, v in X.items()}, flush=True)
     meta = {"model": args.model, "classes": C, "seed": args.seed, "threads": args.threads, "torch": torch.__version__,
-            "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "train_size": len(d.train.y)}
+            "started_at": datetime.now(UTC).isoformat(timespec="seconds"), "train_size": len(d.train.y)}
     t_start = time.time()
 
     if args.model == "scratch":

@@ -4,7 +4,8 @@ from PIL import Image
 
 from app.ml.calibration import softmax
 from app.ml.personalize import MAX_ALPHA, blend, knn_probs
-from app.ml.preprocess import MEAN, STD, clip_tensor as preprocess, crops
+from app.ml.preprocess import MEAN, STD, crops
+from app.ml.preprocess import clip_tensor as preprocess
 
 
 def test_preprocess_shape_and_normalisation():
@@ -40,6 +41,16 @@ def test_knn_fires_only_for_similar_photos():
     assert a3 == 0
 
 
+def test_corrections_stay_out_when_the_model_is_sure_unless_nearly_the_same_photo():
+    mem, labels = np.stack([unit([1, 0, 0])]), np.array([2])
+    similar = unit([0.85, np.sqrt(1 - 0.85**2), 0])
+    assert knn_probs(similar, mem, labels, 3, confidence=0.5)[1] > 0
+    assert knn_probs(similar, mem, labels, 3, confidence=0.95)[1] == 0
+    # a confident mistake that the user corrected can still be fixed
+    knn, a = knn_probs(unit([1, 0.02, 0]), mem, labels, 3, confidence=0.99)
+    assert blend(np.array([0.99, 0.01, 0.0]), knn, a).argmax() == 2
+
+
 def test_blend_can_flip_the_ranking():
     zs = np.array([0.6, 0.1, 0.3])
     knn = np.array([0.0, 0.0, 1.0])
@@ -50,9 +61,19 @@ def test_blend_can_flip_the_ranking():
 
 # ---------- phase 2: hybrid, calibration, probe ----------
 from app.ml.calibration import apply_temperature, fit_temperature, pick_threshold, reliability, top1  # noqa: E402
-from app.ml.pipeline import hybrid  # noqa: E402
+from app.ml.pipeline import hybrid, hybrid_log  # noqa: E402
 from app.ml.preprocess import ImageRejected, decode_image, quality_warnings, sniff  # noqa: E402
 from app.ml.probe import LinearProbe, train_probe  # noqa: E402
+
+
+def test_hybrid_log_reorders_inside_the_group_only():
+    zs = np.array([[0.4, 0.3, 0.2, 0.1]])
+    mask = np.array([True, True, False, False])
+    probe = np.array([[0.2, 0.8, 0.0, 0.0]])
+    out = hybrid_log(zs, probe, mask, 1.0)
+    # 0.4*0.2 : 0.3*0.8 = 1 : 3, sharing the group's 0.7
+    assert np.allclose(out, [[0.175, 0.525, 0.2, 0.1]])
+    assert np.allclose(hybrid_log(zs, probe, mask, 0.0), zs)
 
 
 def test_hybrid_keeps_unseen_class_mass():
@@ -134,3 +155,15 @@ def test_encoder_reports_missing_text_tower(tmp_path):
     (tmp_path / "tokenizer.json").write_bytes(b"x")
     with pytest.raises(FileNotFoundError, match="text_model.onnx or text_model_quantized.onnx"):
         ClipEncoder(tmp_path, [], tmp_path / "cache")
+
+
+def test_temperature_for_the_shown_confidence():
+    from app.ml.calibration import apply_temperature, brier_top1, fit_temperature_top1, top1
+    rng = np.random.default_rng(0)
+    p = np.full((400, 5), 0.0125)
+    p[:, 0] = 0.95                                             # always 95% sure ...
+    accept = [{0} if ok else {1} for ok in rng.random(400) < 0.6]   # ... but right 60% of the time
+    t = fit_temperature_top1(p, accept)
+    conf, ok = top1(apply_temperature(p, t), accept)
+    assert t > 1.5 and abs(conf.mean() - ok.mean()) < 0.2
+    assert brier_top1(conf, ok) < brier_top1(*top1(p, accept))

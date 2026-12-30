@@ -5,18 +5,18 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import FoodThumb from "../components/FoodThumb";
 import NutritionSource from "../components/NutritionSource";
 import { useToast } from "../components/Toast";
-import { KcalRing, MacroBars } from "../components/Macros";
+import { ExtraNutrients, KcalRing, MacroBars } from "../components/Macros";
 import PortionControl from "../components/PortionControl";
 import { api, ApiError } from "../lib/api";
 import { addDays, dayLabel, longDate, today } from "../lib/dates";
-import { MEAL_TYPES, gramsFor, kcal, nutrientsFor, portionText } from "../lib/nutrition";
+import { MEAL_TYPES, fmt, kcal, nutrientsFor, portionText, type Portion } from "../lib/nutrition";
 import type { DayLog, Food, Meal, MealType, ProfileResp, Targets } from "../lib/types";
 
 function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
   const [open, setOpen] = useState(false);
-  const [food, setFood] = useState<Food | null>(null);
-  const [serving, setServing] = useState(meal.serving_label);
-  const [qty, setQty] = useState(meal.quantity);
+  const [food, setFood] = useState<Food | null>(meal.custom_food ?? null);
+  const saved: Portion = { serving: meal.serving_label, qty: meal.quantity, size: meal.size ?? "medium" };
+  const [portion, setPortion] = useState(saved);
   const [type, setType] = useState<MealType>(meal.meal_type);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -27,12 +27,13 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
     if (open && !food) api<Food>(`/api/foods/${meal.food_id}`).then(setFood).catch(() => setErr("Couldn't load this food."));
   }, [open, food, meal.food_id]);
 
-  const startEdit = () => { setServing(meal.serving_label); setQty(meal.quantity); setType(meal.meal_type); setErr(null); setOpen((o) => !o); };
+  const estimate = meal.nutrition_verified === false && !meal.custom_food;
+  const startEdit = () => { setPortion(saved); setType(meal.meal_type); setErr(null); setOpen((o) => !o); };
 
   const save = async () => {
     setBusy(true); setErr(null);
     try {
-      await api(`/api/meals/${meal.id}`, { method: "PATCH", json: { serving_label: serving, quantity: qty, meal_type: type } });
+      await api(`/api/meals/${meal.id}`, { method: "PATCH", json: { serving_label: portion.serving, quantity: portion.qty, size: portion.size, meal_type: type } });
       setOpen(false); onChanged();
       toast(`Updated ${meal.food_name}`);
     } catch (e) { setErr(e instanceof ApiError ? e.message : "Couldn't save."); }
@@ -48,7 +49,7 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
     } catch (e) { setErr(e instanceof ApiError ? e.message : "Couldn't delete."); setBusy(false); setConfirming(false); }
   };
 
-  const preview = food ? nutrientsFor(food, gramsFor(food, serving, qty)).kcal : meal.nutrients.kcal;
+  const preview = food ? nutrientsFor(food, portion).kcal : meal.nutrients.kcal;
 
   return (
     <li className={`entry ${open ? "open" : ""}`}>
@@ -56,14 +57,14 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
         <FoodThumb photoId={meal.photo_id} name={meal.food_name} />
         <span className="entry-text">
           <span className="entry-name">{meal.food_name}</span>
-          <span className="xs muted">{portionText(meal.serving_label, meal.quantity, meal.grams)}</span>
+          <span className="xs muted">{portionText(meal.serving_label, meal.quantity, meal.grams, meal.size)}</span>
         </span>
         <span className="entry-macros xs faint num">
-          P {Math.round(meal.nutrients.protein)} · C {Math.round(meal.nutrients.carbs)} · F {Math.round(meal.nutrients.fat)}
+          P {fmt(meal.nutrients.protein, 0)} · C {fmt(meal.nutrients.carbs, 0)} · F {fmt(meal.nutrients.fat, 0)}
         </span>
-        <span className={`entry-kcal num ${meal.nutrition_verified === false ? "is-estimate" : ""}`}
-          title={meal.nutrition_verified === false ? "Estimate — unverified nutrition values" : "USDA-verified nutrition values"}>
-          {meal.nutrition_verified === false && <span className="approx" aria-label="estimated">≈</span>}
+        <span className={`entry-kcal num ${estimate ? "is-estimate" : ""}`}
+          title={meal.custom_food ? "Your own numbers" : meal.nutrition_verified === false ? "Approximate — calculated from a typical recipe" : "USDA-verified nutrition values"}>
+          {estimate && <span className="approx" aria-label="estimated">≈</span>}
           <span data-testid="meal-kcal">{kcal(meal.nutrients.kcal)}</span>
         </span>
       </button>
@@ -73,8 +74,7 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
           {food && (
             <>
               <NutritionSource food={food} compact />
-              <PortionControl food={food} servingLabel={serving} quantity={qty} idPrefix={`e-${meal.id}`}
-                onChange={(s, q) => { setServing(s); setQty(q); }} />
+              <PortionControl food={food} portion={portion} idPrefix={`e-${meal.id}`} onChange={setPortion} />
               <div className="seg" role="group" aria-label="Move to meal">
                 {MEAL_TYPES.map((m) => (
                   <button key={m.key} type="button" aria-pressed={type === m.key} onClick={() => setType(m.key)}>{m.label}</button>
@@ -103,15 +103,15 @@ function MealRow({ meal, onChanged }: { meal: Meal; onChanged: () => void }) {
 export default function Diary() {
   const [params, setParams] = useSearchParams();
   const date = params.get("date") ?? today();
-  const [day, setDay] = useState<DayLog | null>(null);
+  const [loadedDay, setDay] = useState<DayLog | null>(null);
+  const day = loadedDay?.date === date ? loadedDay : null; // while another day loads, show placeholders
   const [targets, setTargets] = useState<Targets | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(() => {
-    setError(null);
-    api<DayLog>(`/api/meals?date=${date}`).then(setDay).catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load your diary."));
+    api<DayLog>(`/api/meals?date=${date}`).then((d) => { setDay(d); setError(null); }).catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load your diary."));
   }, [date]);
-  useEffect(() => { setDay(null); load(); }, [load]);
+  useEffect(load, [load]);
   useEffect(() => { api<ProfileResp>("/api/profile").then((p) => setTargets(p.targets)).catch(() => undefined); }, []);
 
   const go = (d: string) => setParams(d === today() ? {} : { date: d });
@@ -140,7 +140,8 @@ export default function Diary() {
         <section className="day-summary" aria-label="Day summary">
           <KcalRing value={day?.totals.kcal ?? 0} target={targets?.kcal ?? null} />
           <MacroBars totals={day?.totals ?? { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 }} targets={targets} />
-          {!targets && <p className="xs muted"><Link to="/profile">Set up your profile</Link> to see targets.</p>}
+          {day && <ExtraNutrients n={day.totals} notKnown={day.not_known} />}
+          {!targets && <p className="xs muted">No calorie target. <Link to="/profile">Profile</Link> lets you set one up or keep logging only.</p>}
         </section>
 
         <section className="notebook" aria-label="Meals">
@@ -170,7 +171,7 @@ export default function Diary() {
             </div>
           ))}
           {day && !empty && (
-            <p className="xs faint legend"><span className="approx">≈</span> estimate — nutrition values not verified against a database</p>
+            <p className="xs faint legend"><span className="approx">≈</span> approximate — calculated from a typical recipe, not copied from a database record</p>
           )}
           {day && !empty && (
             <div className="day-total num">

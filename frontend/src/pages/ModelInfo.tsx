@@ -110,7 +110,7 @@ export default function ModelInfo() {
               <p className="small">
                 <strong className="num">{meta.verified}</strong> of <span className="num">{meta.total}</span> foods have values copied from {meta.verified_source}
                 {" "}(<span className="num">{meta.indian_verified}</span> of <span className="num">{meta.indian_total}</span> Indian dishes).
-                The rest are marked <em>Estimate — unverified</em>: typical-recipe values written by the author. Serving weights (1 katori, 1 roti…) are estimates for every food.
+                The other <span className="num">{meta.from_recipe}</span> are marked <em>Calculated from a recipe</em>: a typical recipe written by the author, with USDA values for each ingredient, so your kitchen may differ. <span className="num">{meta.servings_verified}</span> of <span className="num">{meta.servings_total}</span> serving weights come from USDA portion tables; the rest (1 katori, 1 plate…) are estimates.
               </p>
             ) : <div className="skeleton" style={{ height: 60 }} />}
             <h3 className="sub">Your data</h3>

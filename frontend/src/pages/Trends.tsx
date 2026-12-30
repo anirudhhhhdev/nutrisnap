@@ -82,8 +82,7 @@ export default function Trends() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    setError(null);
-    api<T>(`/api/trends?days=${days}&end=${today()}`).then(setData)
+    api<T>(`/api/trends?days=${days}&end=${today()}`).then((d) => { setData(d); setError(null); })
       .catch((e) => setError(e instanceof ApiError ? e.message : "Couldn't load trends."));
   }, [days]);
 
@@ -121,29 +120,29 @@ export default function Trends() {
               <dt>Average intake</dt>
               <dd className="num" data-testid="avg-kcal">{kcal(data.averages.kcal)} <small>kcal/day</small></dd>
               {avgDiff !== null && (
-                <p className={`xs ${Math.abs(avgDiff) <= (target ?? 0) * 0.1 ? "ok" : "muted"}`}>
+                <dd className={`note xs ${Math.abs(avgDiff) <= (target ?? 0) * 0.1 ? "ok" : "muted"}`}>
                   {avgDiff === 0 ? "right on target" : `${kcal(Math.abs(avgDiff))} ${avgDiff > 0 ? "above" : "below"} target`}
-                </p>
+                </dd>
               )}
             </div>
             <div>
               <dt>Streak</dt>
               <dd className="num">{data.streak} <small>{data.streak === 1 ? "day" : "days"}</small></dd>
-              <p className="xs muted">consecutive days logged</p>
+              <dd className="note xs muted">consecutive days logged</dd>
             </div>
             <div>
               <dt>Days logged</dt>
               <dd className="num">{data.logged_days}<small> / {days}</small></dd>
-              <p className="xs muted">{target ? `${data.days_on_target} within ±10% of target` : "set a target in Profile"}</p>
+              <dd className="note xs muted">{target ? `${data.days_on_target} within ±10% of target` : "set a target in Profile"}</dd>
             </div>
             <div>
               <dt>Macro split</dt>
-              <dd className="split-bar" aria-label={`Protein ${data.macro_split.protein}%, carbs ${data.macro_split.carbs}%, fat ${data.macro_split.fat}%`}>
+              <dd className="split-bar" aria-hidden="true">
                 <span className="fill-protein" style={{ width: `${data.macro_split.protein}%` }} />
                 <span className="fill-carbs" style={{ width: `${data.macro_split.carbs}%` }} />
                 <span className="fill-fat" style={{ width: `${data.macro_split.fat}%` }} />
               </dd>
-              <p className="xs muted num">P {data.macro_split.protein}% · C {data.macro_split.carbs}% · F {data.macro_split.fat}% of kcal</p>
+              <dd className="note xs muted num">P {data.macro_split.protein}% · C {data.macro_split.carbs}% · F {data.macro_split.fat}% of kcal</dd>
             </div>
           </dl>
 

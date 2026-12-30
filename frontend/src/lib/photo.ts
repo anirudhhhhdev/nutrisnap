@@ -5,22 +5,19 @@ const cache = new Map<string, string>();
 
 /** <img> can't send a bearer token, so thumbnails are fetched as blobs. */
 export function usePhoto(photoId: string | null | undefined): string | null {
-  const [url, setUrl] = useState<string | null>(photoId ? cache.get(photoId) ?? null : null);
+  const [loaded, setLoaded] = useState<string | null>(null); // the photo id that just finished loading
   useEffect(() => {
-    if (!photoId) { setUrl(null); return; }
-    const hit = cache.get(photoId);
-    if (hit) { setUrl(hit); return; }
+    if (!photoId || cache.has(photoId)) return;
     let alive = true;
     fetch(`/api/photos/${photoId}`, { headers: { Authorization: `Bearer ${tokenStore.get() ?? ""}` } })
       .then((r) => (r.ok ? r.blob() : null))
       .then((b) => {
         if (!b) return;
-        const u = URL.createObjectURL(b);
-        cache.set(photoId, u);
-        if (alive) setUrl(u);
+        cache.set(photoId, URL.createObjectURL(b));
+        if (alive) setLoaded(photoId);
       })
       .catch(() => undefined);
     return () => { alive = false; };
   }, [photoId]);
-  return url;
+  return photoId && (loaded === photoId || cache.has(photoId)) ? cache.get(photoId) ?? null : null;
 }

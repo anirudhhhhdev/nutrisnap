@@ -1,0 +1,20 @@
+{
+  "measured_at": "2026-12-30T13:50:40+00:00",
+  "model": "2026-12-28_licensed",
+  "threads": 2,
+  "machine": "x86_64",
+  "import_s": 0.11,
+  "load_model_s": 0.46,
+  "one_photo": {
+    "median_ms": 34.2,
+    "p95_ms": 35.7,
+    "runs": 55
+  },
+  "one_photo_and_search_for_other_dishes": {
+    "median_ms": 171.6,
+    "p95_ms": 221.7,
+    "runs": 55
+  },
+  "peak_memory_mb": 240,
+  "vision_model_mb": 89
+}

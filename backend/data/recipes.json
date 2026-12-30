@@ -1,0 +1,1177 @@
+{
+ "about": "Recipes for foods that have no USDA record of their own. Quantities are raw grams for one typical home-style batch, written by the project author; cooked_weight_g is the assumed weight after cooking, oil is what stays in the food. Nutrition per 100 g = sum of the USDA values of the ingredients / cooked weight. The ingredient values are sourced; the recipe is a choice, and a different kitchen will differ.",
+ "ingredients": {
+  "almonds": {
+   "fdc_id": 170567,
+   "usda_description": "Nuts, almonds"
+  },
+  "apple": {
+   "fdc_id": 171688,
+   "usda_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+  },
+  "atta": {
+   "fdc_id": 168893,
+   "usda_description": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+  },
+  "banana": {
+   "fdc_id": 173944,
+   "usda_description": "Bananas, raw"
+  },
+  "besan": {
+   "fdc_id": 174288,
+   "usda_description": "Chickpea flour (besan)"
+  },
+  "bread-roll": {
+   "fdc_id": 172796,
+   "usda_description": "Rolls, hamburger or hotdog, plain"
+  },
+  "butter": {
+   "fdc_id": 173410,
+   "usda_description": "Butter, salted"
+  },
+  "cabbage": {
+   "fdc_id": 169975,
+   "usda_description": "Cabbage, raw"
+  },
+  "caesar-dressing": {
+   "fdc_id": 169055,
+   "usda_description": "Salad dressing, caesar dressing, regular"
+  },
+  "capsicum": {
+   "fdc_id": 170427,
+   "usda_description": "Peppers, sweet, green, raw"
+  },
+  "carp": {
+   "fdc_id": 171952,
+   "usda_description": "Fish, carp, raw"
+  },
+  "carrot": {
+   "fdc_id": 170393,
+   "usda_description": "Carrots, raw"
+  },
+  "cashews": {
+   "fdc_id": 170162,
+   "usda_description": "Nuts, cashew nuts, raw"
+  },
+  "cauliflower": {
+   "fdc_id": 169986,
+   "usda_description": "Cauliflower, raw"
+  },
+  "chicken-breast": {
+   "fdc_id": 171077,
+   "usda_description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw"
+  },
+  "chicken-thigh": {
+   "fdc_id": 173627,
+   "usda_description": "Chicken, broilers or fryers, dark meat, thigh, meat only, raw"
+  },
+  "chickpeas": {
+   "fdc_id": 173756,
+   "usda_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+  },
+  "coconut": {
+   "fdc_id": 170169,
+   "usda_description": "Nuts, coconut meat, raw"
+  },
+  "coconut-milk": {
+   "fdc_id": 170173,
+   "usda_description": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+  },
+  "corn-flakes": {
+   "fdc_id": 174648,
+   "usda_description": "Cereals ready-to-eat, RALSTON Corn Flakes"
+  },
+  "corn-starch": {
+   "fdc_id": 169698,
+   "usda_description": "Cornstarch"
+  },
+  "cornmeal": {
+   "fdc_id": 169697,
+   "usda_description": "Cornmeal, whole-grain, yellow"
+  },
+  "cream": {
+   "fdc_id": 170857,
+   "usda_description": "Cream, fluid, light (coffee cream or table cream)"
+  },
+  "croutons": {
+   "fdc_id": 172751,
+   "usda_description": "Croutons, plain"
+  },
+  "cucumber": {
+   "fdc_id": 168409,
+   "usda_description": "Cucumber, with peel, raw"
+  },
+  "cumin": {
+   "fdc_id": 170923,
+   "usda_description": "Spices, cumin seed"
+  },
+  "curd": {
+   "fdc_id": 171284,
+   "usda_description": "Yogurt, plain, whole milk"
+  },
+  "egg": {
+   "fdc_id": 171287,
+   "usda_description": "Egg, whole, raw, fresh"
+  },
+  "eggplant": {
+   "fdc_id": 169228,
+   "usda_description": "Eggplant, raw"
+  },
+  "fenugreek-leaves": {
+   "fdc_id": 168462,
+   "usda_description": "Spinach, raw",
+   "note": "USDA has no fresh fenugreek leaves; raw spinach is used instead"
+  },
+  "feta": {
+   "fdc_id": 173420,
+   "usda_description": "Cheese, feta"
+  },
+  "ghee": {
+   "fdc_id": 171314,
+   "usda_description": "Butter, Clarified butter (ghee)"
+  },
+  "goat": {
+   "fdc_id": 175303,
+   "usda_description": "Game meat, goat, raw"
+  },
+  "grapes": {
+   "fdc_id": 174683,
+   "usda_description": "Grapes, red or green (European type, such as Thompson seedless), raw"
+  },
+  "green-beans": {
+   "fdc_id": 169961,
+   "usda_description": "Beans, snap, green, raw"
+  },
+  "ice-cream": {
+   "fdc_id": 167575,
+   "usda_description": "Ice creams, vanilla"
+  },
+  "instant-noodles": {
+   "fdc_id": 171177,
+   "usda_description": "Soup, ramen noodle, any flavor, dry"
+  },
+  "kidney-beans": {
+   "fdc_id": 175193,
+   "usda_description": "Beans, kidney, all types, mature seeds, raw",
+   "note": "rajma"
+  },
+  "lemon-juice": {
+   "fdc_id": 167747,
+   "usda_description": "Lemon juice, raw"
+  },
+  "maida": {
+   "fdc_id": 169761,
+   "usda_description": "Wheat flour, white, all-purpose, unenriched"
+  },
+  "mayonnaise": {
+   "fdc_id": 171009,
+   "usda_description": "Salad dressing, mayonnaise, regular"
+  },
+  "milk": {
+   "fdc_id": 171265,
+   "usda_description": "Milk, whole, 3.25% milkfat, with added vitamin D"
+  },
+  "milk-powder": {
+   "fdc_id": 170876,
+   "usda_description": "Milk, dry, whole, with added vitamin D"
+  },
+  "moong-dal": {
+   "fdc_id": 174256,
+   "usda_description": "Mung beans, mature seeds, raw",
+   "note": "mung beans, whole"
+  },
+  "moth-beans": {
+   "fdc_id": 172425,
+   "usda_description": "Mothbeans, mature seeds, raw"
+  },
+  "mung-sprouts": {
+   "fdc_id": 169957,
+   "usda_description": "Mung beans, mature seeds, sprouted, raw"
+  },
+  "mustard-greens": {
+   "fdc_id": 169256,
+   "usda_description": "Mustard greens, raw"
+  },
+  "noodles": {
+   "fdc_id": 169731,
+   "usda_description": "Noodles, egg, dry, enriched"
+  },
+  "oil": {
+   "fdc_id": 171025,
+   "usda_description": "Oil, sunflower, linoleic, (approx. 65%)",
+   "note": "any refined vegetable oil has the same energy"
+  },
+  "okra": {
+   "fdc_id": 169260,
+   "usda_description": "Okra, raw"
+  },
+  "olive-oil": {
+   "fdc_id": 171413,
+   "usda_description": "Oil, olive, salad or cooking"
+  },
+  "olives": {
+   "fdc_id": 169094,
+   "usda_description": "Olives, ripe, canned (small-extra large)"
+  },
+  "onion": {
+   "fdc_id": 170000,
+   "usda_description": "Onions, raw"
+  },
+  "orange": {
+   "fdc_id": 169097,
+   "usda_description": "Oranges, raw, all commercial varieties"
+  },
+  "paneer": {
+   "fdc_id": 172223,
+   "usda_description": "Cheese, fresh, queso fresco"
+  },
+  "papaya": {
+   "fdc_id": 169926,
+   "usda_description": "Papayas, raw"
+  },
+  "parmesan": {
+   "fdc_id": 170848,
+   "usda_description": "Cheese, parmesan, hard"
+  },
+  "peanuts": {
+   "fdc_id": 172430,
+   "usda_description": "Peanuts, all types, raw"
+  },
+  "peas": {
+   "fdc_id": 170419,
+   "usda_description": "Peas, green, raw"
+  },
+  "pita": {
+   "fdc_id": 174915,
+   "usda_description": "Bread, pita, white, enriched"
+  },
+  "pomegranate": {
+   "fdc_id": 169134,
+   "usda_description": "Pomegranates, raw"
+  },
+  "potato": {
+   "fdc_id": 170026,
+   "usda_description": "Potatoes, flesh and skin, raw"
+  },
+  "puffed-rice": {
+   "fdc_id": 171651,
+   "usda_description": "Cereals ready-to-eat, QUAKER, QUAKER Puffed Rice"
+  },
+  "rice": {
+   "fdc_id": 169756,
+   "usda_description": "Rice, white, long-grain, regular, raw, unenriched",
+   "note": "also used for flattened rice (poha)"
+  },
+  "rice-flour": {
+   "fdc_id": 169714,
+   "usda_description": "Rice flour, white, unenriched"
+  },
+  "romaine": {
+   "fdc_id": 169247,
+   "usda_description": "Lettuce, cos or romaine, raw"
+  },
+  "semolina": {
+   "fdc_id": 168933,
+   "usda_description": "Semolina, unenriched"
+  },
+  "shrimp": {
+   "fdc_id": 175179,
+   "usda_description": "Crustaceans, shrimp, raw"
+  },
+  "soy-sauce": {
+   "fdc_id": 174277,
+   "usda_description": "Soy sauce made from soy and wheat (shoyu)"
+  },
+  "spinach": {
+   "fdc_id": 168462,
+   "usda_description": "Spinach, raw"
+  },
+  "sugar": {
+   "fdc_id": 169655,
+   "usda_description": "Sugars, granulated"
+  },
+  "tamarind": {
+   "fdc_id": 167763,
+   "usda_description": "Tamarinds, raw"
+  },
+  "tapioca": {
+   "fdc_id": 169717,
+   "usda_description": "Tapioca, pearl, dry"
+  },
+  "tomato": {
+   "fdc_id": 170457,
+   "usda_description": "Tomatoes, red, ripe, raw, year round average"
+  },
+  "toor-dal": {
+   "fdc_id": 172436,
+   "usda_description": "Pigeon peas (red gram), mature seeds, raw",
+   "note": "pigeon peas"
+  },
+  "urad-dal": {
+   "fdc_id": 174259,
+   "usda_description": "Mungo beans, mature seeds, raw",
+   "note": "mungo beans"
+  },
+  "white-bread": {
+   "fdc_id": 174924,
+   "usda_description": "Bread, white, commercially prepared (includes soft bread crumbs)"
+  }
+ },
+ "recipes": {
+  "aloo-gobi": {
+   "cooked_weight_g": 470,
+   "ingredients_g": {
+    "potato": 200.0,
+    "cauliflower": 250.0,
+    "tomato": 60.0,
+    "onion": 50.0,
+    "oil": 20.0
+   }
+  },
+  "aloo-paratha": {
+   "cooked_weight_g": 255,
+   "ingredients_g": {
+    "atta": 100.0,
+    "potato": 120.0,
+    "oil": 15.0
+   }
+  },
+  "aloo-tikki": {
+   "cooked_weight_g": 215,
+   "ingredients_g": {
+    "potato": 200.0,
+    "corn-starch": 10.0,
+    "peas": 20.0,
+    "oil": 16.0
+   }
+  },
+  "appam": {
+   "cooked_weight_g": 240,
+   "ingredients_g": {
+    "rice": 100.0,
+    "coconut": 40.0,
+    "sugar": 5.0
+   }
+  },
+  "baingan-bharta": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "eggplant": 500.0,
+    "onion": 80.0,
+    "tomato": 120.0,
+    "oil": 22.0
+   }
+  },
+  "bhatura": {
+   "cooked_weight_g": 155,
+   "ingredients_g": {
+    "maida": 100.0,
+    "curd": 30.0,
+    "oil": 25.0
+   }
+  },
+  "bhel-puri": {
+   "cooked_weight_g": 205,
+   "ingredients_g": {
+    "puffed-rice": 40.0,
+    "besan": 20.0,
+    "oil": 8.0,
+    "onion": 30.0,
+    "tomato": 30.0,
+    "potato": 40.0,
+    "tamarind": 10.0,
+    "sugar": 8.0
+   }
+  },
+  "bhindi-masala": {
+   "cooked_weight_g": 400,
+   "ingredients_g": {
+    "okra": 400.0,
+    "onion": 100.0,
+    "tomato": 60.0,
+    "oil": 25.0
+   }
+  },
+  "bhujia": {
+   "cooked_weight_g": 142,
+   "ingredients_g": {
+    "besan": 100.0,
+    "oil": 45.0
+   }
+  },
+  "bisi-bele-bath": {
+   "cooked_weight_g": 520,
+   "ingredients_g": {
+    "rice": 60.0,
+    "toor-dal": 50.0,
+    "carrot": 40.0,
+    "green-beans": 40.0,
+    "ghee": 15.0,
+    "tamarind": 8.0
+   }
+  },
+  "bread-butter": {
+   "cooked_weight_g": 60,
+   "ingredients_g": {
+    "white-bread": 50.0,
+    "butter": 10.0
+   }
+  },
+  "butter-chicken": {
+   "cooked_weight_g": 750,
+   "ingredients_g": {
+    "chicken-thigh": 400.0,
+    "butter": 35.0,
+    "cream": 60.0,
+    "tomato": 300.0,
+    "cashews": 20.0,
+    "curd": 50.0
+   }
+  },
+  "butter-naan": {
+   "cooked_weight_g": 155,
+   "ingredients_g": {
+    "maida": 100.0,
+    "curd": 30.0,
+    "butter": 12.0,
+    "oil": 5.0
+   }
+  },
+  "caesar-salad": {
+   "cooked_weight_g": 225,
+   "ingredients_g": {
+    "romaine": 150.0,
+    "parmesan": 15.0,
+    "croutons": 20.0,
+    "caesar-dressing": 40.0
+   }
+  },
+  "chaas": {
+   "cooked_weight_g": 250,
+   "ingredients_g": {
+    "curd": 80.0
+   }
+  },
+  "chana-chaat": {
+   "cooked_weight_g": 228,
+   "ingredients_g": {
+    "chickpeas": 50.0,
+    "onion": 30.0,
+    "tomato": 40.0,
+    "potato": 40.0,
+    "lemon-juice": 8.0
+   }
+  },
+  "chicken-65": {
+   "cooked_weight_g": 400,
+   "ingredients_g": {
+    "chicken-breast": 400.0,
+    "corn-starch": 25.0,
+    "rice-flour": 15.0,
+    "curd": 30.0,
+    "egg": 25.0,
+    "oil": 40.0
+   }
+  },
+  "chicken-tikka": {
+   "cooked_weight_g": 330,
+   "ingredients_g": {
+    "chicken-breast": 400.0,
+    "curd": 60.0,
+    "oil": 12.0
+   }
+  },
+  "chilli-chicken": {
+   "cooked_weight_g": 470,
+   "ingredients_g": {
+    "chicken-breast": 300.0,
+    "corn-starch": 30.0,
+    "egg": 25.0,
+    "capsicum": 80.0,
+    "onion": 60.0,
+    "soy-sauce": 20.0,
+    "oil": 35.0
+   }
+  },
+  "chole": {
+   "cooked_weight_g": 470,
+   "ingredients_g": {
+    "chickpeas": 100.0,
+    "onion": 80.0,
+    "tomato": 120.0,
+    "oil": 18.0
+   }
+  },
+  "coconut-chutney": {
+   "cooked_weight_g": 200,
+   "ingredients_g": {
+    "coconut": 100.0,
+    "chickpeas": 15.0,
+    "oil": 5.0
+   }
+  },
+  "cold-coffee": {
+   "cooked_weight_g": 250,
+   "ingredients_g": {
+    "milk": 200.0,
+    "sugar": 15.0,
+    "ice-cream": 30.0
+   }
+  },
+  "cornflakes": {
+   "cooked_weight_g": 240,
+   "ingredients_g": {
+    "corn-flakes": 40.0,
+    "milk": 200.0
+   }
+  },
+  "curd-rice": {
+   "cooked_weight_g": 455,
+   "ingredients_g": {
+    "rice": 70.0,
+    "curd": 200.0,
+    "milk": 50.0,
+    "oil": 5.0
+   }
+  },
+  "dabeli": {
+   "cooked_weight_g": 120,
+   "ingredients_g": {
+    "bread-roll": 45.0,
+    "potato": 50.0,
+    "peanuts": 8.0,
+    "butter": 5.0,
+    "sugar": 3.0,
+    "besan": 4.0,
+    "pomegranate": 5.0
+   }
+  },
+  "dal-baati": {
+   "cooked_weight_g": 370,
+   "ingredients_g": {
+    "atta": 100.0,
+    "ghee": 30.0,
+    "toor-dal": 25.0,
+    "moong-dal": 25.0
+   }
+  },
+  "dal-makhani": {
+   "cooked_weight_g": 500,
+   "ingredients_g": {
+    "urad-dal": 80.0,
+    "kidney-beans": 20.0,
+    "butter": 20.0,
+    "cream": 30.0,
+    "tomato": 100.0,
+    "onion": 50.0
+   }
+  },
+  "dhokla": {
+   "cooked_weight_g": 280,
+   "ingredients_g": {
+    "besan": 100.0,
+    "semolina": 10.0,
+    "curd": 50.0,
+    "oil": 12.0,
+    "sugar": 10.0
+   }
+  },
+  "dum-aloo": {
+   "cooked_weight_g": 600,
+   "ingredients_g": {
+    "potato": 400.0,
+    "curd": 80.0,
+    "tomato": 120.0,
+    "onion": 60.0,
+    "oil": 30.0
+   }
+  },
+  "egg-bhurji": {
+   "cooked_weight_g": 270,
+   "ingredients_g": {
+    "egg": 200.0,
+    "onion": 60.0,
+    "tomato": 50.0,
+    "oil": 14.0
+   }
+  },
+  "egg-curry": {
+   "cooked_weight_g": 500,
+   "ingredients_g": {
+    "egg": 200.0,
+    "onion": 100.0,
+    "tomato": 120.0,
+    "oil": 22.0
+   }
+  },
+  "filter-coffee": {
+   "cooked_weight_g": 170,
+   "ingredients_g": {
+    "milk": 110.0,
+    "sugar": 8.0
+   }
+  },
+  "fish-fry": {
+   "cooked_weight_g": 370,
+   "ingredients_g": {
+    "carp": 400.0,
+    "rice-flour": 20.0,
+    "oil": 30.0
+   }
+  },
+  "fruit-salad": {
+   "cooked_weight_g": 280,
+   "ingredients_g": {
+    "apple": 60.0,
+    "banana": 60.0,
+    "orange": 60.0,
+    "grapes": 40.0,
+    "papaya": 60.0
+   }
+  },
+  "gajar-halwa": {
+   "cooked_weight_g": 560,
+   "ingredients_g": {
+    "carrot": 500.0,
+    "milk": 500.0,
+    "sugar": 90.0,
+    "ghee": 35.0,
+    "almonds": 20.0
+   }
+  },
+  "greek-salad": {
+   "cooked_weight_g": 332,
+   "ingredients_g": {
+    "tomato": 120.0,
+    "cucumber": 100.0,
+    "feta": 50.0,
+    "olives": 30.0,
+    "onion": 20.0,
+    "olive-oil": 12.0
+   }
+  },
+  "gulab-jamun": {
+   "cooked_weight_g": 420,
+   "ingredients_g": {
+    "milk-powder": 100.0,
+    "maida": 25.0,
+    "milk": 40.0,
+    "ghee": 15.0,
+    "oil": 15.0,
+    "sugar": 140.0
+   }
+  },
+  "hakka-noodles": {
+   "cooked_weight_g": 375,
+   "ingredients_g": {
+    "noodles": 100.0,
+    "cabbage": 60.0,
+    "carrot": 40.0,
+    "capsicum": 40.0,
+    "oil": 18.0,
+    "soy-sauce": 10.0
+   }
+  },
+  "idiyappam": {
+   "cooked_weight_g": 245,
+   "ingredients_g": {
+    "rice-flour": 100.0
+   }
+  },
+  "jalebi": {
+   "cooked_weight_g": 315,
+   "ingredients_g": {
+    "maida": 100.0,
+    "curd": 30.0,
+    "oil": 30.0,
+    "sugar": 130.0
+   }
+  },
+  "jeera-aloo": {
+   "cooked_weight_g": 390,
+   "ingredients_g": {
+    "potato": 400.0,
+    "oil": 20.0,
+    "cumin": 4.0
+   }
+  },
+  "jeera-rice": {
+   "cooked_weight_g": 295,
+   "ingredients_g": {
+    "rice": 100.0,
+    "ghee": 8.0,
+    "cumin": 2.0
+   }
+  },
+  "kachori": {
+   "cooked_weight_g": 195,
+   "ingredients_g": {
+    "maida": 100.0,
+    "moong-dal": 30.0,
+    "oil": 35.0
+   }
+  },
+  "kadai-paneer": {
+   "cooked_weight_g": 500,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "capsicum": 120.0,
+    "onion": 80.0,
+    "tomato": 150.0,
+    "oil": 25.0
+   }
+  },
+  "kadhi": {
+   "cooked_weight_g": 650,
+   "ingredients_g": {
+    "curd": 250.0,
+    "besan": 30.0,
+    "oil": 10.0
+   }
+  },
+  "kaju-katli": {
+   "cooked_weight_g": 168,
+   "ingredients_g": {
+    "cashews": 100.0,
+    "sugar": 60.0
+   }
+  },
+  "kathi-roll": {
+   "cooked_weight_g": 190,
+   "ingredients_g": {
+    "maida": 60.0,
+    "chicken-breast": 80.0,
+    "egg": 25.0,
+    "onion": 25.0,
+    "oil": 14.0
+   }
+  },
+  "keema": {
+   "cooked_weight_g": 560,
+   "ingredients_g": {
+    "goat": 400.0,
+    "onion": 100.0,
+    "tomato": 100.0,
+    "peas": 80.0,
+    "oil": 25.0
+   }
+  },
+  "khakhra": {
+   "cooked_weight_g": 112,
+   "ingredients_g": {
+    "atta": 100.0,
+    "oil": 10.0
+   }
+  },
+  "khichdi": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "rice": 60.0,
+    "moong-dal": 60.0,
+    "ghee": 10.0,
+    "onion": 30.0
+   }
+  },
+  "kulcha": {
+   "cooked_weight_g": 140,
+   "ingredients_g": {
+    "maida": 100.0,
+    "curd": 25.0,
+    "butter": 8.0
+   }
+  },
+  "kulfi": {
+   "cooked_weight_g": 450,
+   "ingredients_g": {
+    "milk": 1000.0,
+    "sugar": 70.0,
+    "almonds": 20.0
+   }
+  },
+  "lassi": {
+   "cooked_weight_g": 280,
+   "ingredients_g": {
+    "curd": 200.0,
+    "sugar": 20.0
+   }
+  },
+  "lemon-rice": {
+   "cooked_weight_g": 335,
+   "ingredients_g": {
+    "rice": 100.0,
+    "oil": 15.0,
+    "peanuts": 20.0,
+    "lemon-juice": 20.0
+   }
+  },
+  "litti-chokha": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "atta": 100.0,
+    "besan": 50.0,
+    "ghee": 20.0,
+    "eggplant": 150.0,
+    "potato": 100.0,
+    "oil": 8.0
+   }
+  },
+  "maggi": {
+   "cooked_weight_g": 290,
+   "ingredients_g": {
+    "instant-noodles": 70.0
+   }
+  },
+  "makki-roti": {
+   "cooked_weight_g": 150,
+   "ingredients_g": {
+    "cornmeal": 100.0,
+    "ghee": 6.0
+   }
+  },
+  "malai-kofta": {
+   "cooked_weight_g": 580,
+   "ingredients_g": {
+    "paneer": 120.0,
+    "potato": 150.0,
+    "corn-starch": 15.0,
+    "cream": 50.0,
+    "cashews": 30.0,
+    "tomato": 200.0,
+    "onion": 60.0,
+    "oil": 35.0
+   }
+  },
+  "manchurian": {
+   "cooked_weight_g": 420,
+   "ingredients_g": {
+    "cabbage": 150.0,
+    "carrot": 50.0,
+    "onion": 30.0,
+    "maida": 40.0,
+    "corn-starch": 25.0,
+    "oil": 35.0,
+    "soy-sauce": 15.0
+   }
+  },
+  "masala-chai": {
+   "cooked_weight_g": 200,
+   "ingredients_g": {
+    "milk": 100.0,
+    "sugar": 8.0
+   }
+  },
+  "matar-paneer": {
+   "cooked_weight_g": 520,
+   "ingredients_g": {
+    "paneer": 150.0,
+    "peas": 150.0,
+    "tomato": 150.0,
+    "onion": 80.0,
+    "oil": 20.0
+   }
+  },
+  "misal-pav": {
+   "cooked_weight_g": 400,
+   "ingredients_g": {
+    "moth-beans": 50.0,
+    "onion": 40.0,
+    "tomato": 40.0,
+    "besan": 20.0,
+    "oil": 18.0,
+    "bread-roll": 80.0
+   }
+  },
+  "momos": {
+   "cooked_weight_g": 330,
+   "ingredients_g": {
+    "maida": 100.0,
+    "cabbage": 120.0,
+    "carrot": 40.0,
+    "onion": 30.0,
+    "oil": 6.0
+   }
+  },
+  "mutton-curry": {
+   "cooked_weight_g": 720,
+   "ingredients_g": {
+    "goat": 400.0,
+    "onion": 120.0,
+    "tomato": 120.0,
+    "oil": 35.0
+   }
+  },
+  "nimbu-pani": {
+   "cooked_weight_g": 250,
+   "ingredients_g": {
+    "lemon-juice": 20.0,
+    "sugar": 18.0
+   }
+  },
+  "paneer-bhurji": {
+   "cooked_weight_g": 340,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "onion": 80.0,
+    "tomato": 80.0,
+    "capsicum": 30.0,
+    "oil": 15.0
+   }
+  },
+  "paneer-butter-masala": {
+   "cooked_weight_g": 500,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "tomato": 250.0,
+    "butter": 30.0,
+    "cream": 40.0,
+    "cashews": 20.0,
+    "onion": 50.0
+   }
+  },
+  "paneer-tikka": {
+   "cooked_weight_g": 290,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "curd": 50.0,
+    "capsicum": 50.0,
+    "onion": 50.0,
+    "oil": 10.0
+   }
+  },
+  "pani-puri": {
+   "cooked_weight_g": 240,
+   "ingredients_g": {
+    "semolina": 30.0,
+    "maida": 10.0,
+    "oil": 10.0,
+    "potato": 60.0,
+    "chickpeas": 12.0
+   }
+  },
+  "pav-bhaji": {
+   "cooked_weight_g": 860,
+   "ingredients_g": {
+    "potato": 200.0,
+    "cauliflower": 100.0,
+    "peas": 60.0,
+    "capsicum": 60.0,
+    "tomato": 200.0,
+    "onion": 80.0,
+    "butter": 40.0,
+    "bread-roll": 240.0
+   }
+  },
+  "pesarattu": {
+   "cooked_weight_g": 240,
+   "ingredients_g": {
+    "moong-dal": 100.0,
+    "rice": 10.0,
+    "onion": 20.0,
+    "oil": 10.0
+   }
+  },
+  "poha": {
+   "cooked_weight_g": 330,
+   "ingredients_g": {
+    "rice": 100.0,
+    "potato": 50.0,
+    "onion": 50.0,
+    "peanuts": 20.0,
+    "oil": 15.0
+   }
+  },
+  "pongal": {
+   "cooked_weight_g": 450,
+   "ingredients_g": {
+    "rice": 75.0,
+    "moong-dal": 40.0,
+    "ghee": 15.0,
+    "cashews": 8.0
+   }
+  },
+  "prawn-curry": {
+   "cooked_weight_g": 700,
+   "ingredients_g": {
+    "shrimp": 400.0,
+    "coconut-milk": 200.0,
+    "onion": 80.0,
+    "tomato": 80.0,
+    "oil": 20.0
+   }
+  },
+  "puttu": {
+   "cooked_weight_g": 215,
+   "ingredients_g": {
+    "rice-flour": 100.0,
+    "coconut": 30.0
+   }
+  },
+  "raita": {
+   "cooked_weight_g": 290,
+   "ingredients_g": {
+    "curd": 200.0,
+    "cucumber": 80.0,
+    "onion": 10.0
+   }
+  },
+  "rajma": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "kidney-beans": 100.0,
+    "onion": 80.0,
+    "tomato": 120.0,
+    "oil": 15.0
+   }
+  },
+  "rasam": {
+   "cooked_weight_g": 500,
+   "ingredients_g": {
+    "tomato": 100.0,
+    "toor-dal": 10.0,
+    "tamarind": 5.0,
+    "ghee": 4.0
+   }
+  },
+  "rasgulla": {
+   "cooked_weight_g": 420,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "sugar": 110.0
+   }
+  },
+  "rasmalai": {
+   "cooked_weight_g": 560,
+   "ingredients_g": {
+    "paneer": 150.0,
+    "milk": 600.0,
+    "sugar": 90.0,
+    "almonds": 10.0
+   }
+  },
+  "sabudana-khichdi": {
+   "cooked_weight_g": 360,
+   "ingredients_g": {
+    "tapioca": 100.0,
+    "potato": 100.0,
+    "peanuts": 40.0,
+    "ghee": 18.0
+   }
+  },
+  "sarson-saag": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "mustard-greens": 400.0,
+    "spinach": 150.0,
+    "cornmeal": 15.0,
+    "ghee": 20.0,
+    "onion": 40.0
+   }
+  },
+  "sev-puri": {
+   "cooked_weight_g": 155,
+   "ingredients_g": {
+    "maida": 25.0,
+    "besan": 15.0,
+    "oil": 14.0,
+    "potato": 60.0,
+    "onion": 20.0,
+    "tamarind": 8.0,
+    "sugar": 6.0
+   }
+  },
+  "shahi-paneer": {
+   "cooked_weight_g": 460,
+   "ingredients_g": {
+    "paneer": 200.0,
+    "cashews": 30.0,
+    "cream": 50.0,
+    "onion": 80.0,
+    "curd": 50.0,
+    "ghee": 20.0
+   }
+  },
+  "shawarma": {
+   "cooked_weight_g": 195,
+   "ingredients_g": {
+    "chicken-breast": 100.0,
+    "pita": 60.0,
+    "mayonnaise": 12.0,
+    "cabbage": 20.0,
+    "tomato": 20.0,
+    "oil": 8.0
+   }
+  },
+  "sooji-halwa": {
+   "cooked_weight_g": 480,
+   "ingredients_g": {
+    "semolina": 100.0,
+    "sugar": 100.0,
+    "ghee": 60.0,
+    "cashews": 10.0
+   }
+  },
+  "spring-rolls": {
+   "cooked_weight_g": 185,
+   "ingredients_g": {
+    "maida": 60.0,
+    "cabbage": 80.0,
+    "carrot": 30.0,
+    "oil": 20.0
+   }
+  },
+  "sprouts-salad": {
+   "cooked_weight_g": 268,
+   "ingredients_g": {
+    "mung-sprouts": 150.0,
+    "onion": 30.0,
+    "tomato": 40.0,
+    "cucumber": 40.0,
+    "lemon-juice": 8.0
+   }
+  },
+  "tandoori-chicken": {
+   "cooked_weight_g": 320,
+   "ingredients_g": {
+    "chicken-thigh": 400.0,
+    "curd": 60.0,
+    "oil": 10.0
+   }
+  },
+  "thepla": {
+   "cooked_weight_g": 165,
+   "ingredients_g": {
+    "atta": 80.0,
+    "besan": 20.0,
+    "fenugreek-leaves": 40.0,
+    "curd": 30.0,
+    "oil": 18.0
+   }
+  },
+  "uttapam": {
+   "cooked_weight_g": 270,
+   "ingredients_g": {
+    "rice": 75.0,
+    "urad-dal": 25.0,
+    "onion": 40.0,
+    "tomato": 30.0,
+    "oil": 8.0
+   }
+  },
+  "vada-pav": {
+   "cooked_weight_g": 165,
+   "ingredients_g": {
+    "potato": 80.0,
+    "besan": 25.0,
+    "oil": 14.0,
+    "bread-roll": 45.0
+   }
+  },
+  "paneer": {
+   "ingredients_g": {
+    "paneer": 100
+   },
+   "cooked_weight_g": 100,
+   "note": "Values of queso fresco, a similar fresh cheese pressed from milk. USDA's own paneer record is not used: it lists 22.5 g carbohydrate per 100 g, more than four times as much as the milk itself."
+  }
+ }
+}

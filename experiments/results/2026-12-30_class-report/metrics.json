@@ -1,0 +1,30 @@
+{
+  "measured_at": "2026-12-30T13:44:19+00:00",
+  "model": "2026-12-28_licensed",
+  "licensed_test": {
+    "photos": 516,
+    "dishes": 68,
+    "accuracy": 0.6124,
+    "macro_precision": 0.7501,
+    "macro_recall": 0.6121,
+    "macro_f1": 0.6461,
+    "weighted_f1": 0.6642,
+    "macro_f1_dishes_with_10_or_more_photos": {
+      "dishes": 20,
+      "f1": 0.6983
+    }
+  },
+  "research_test": {
+    "photos": 2461,
+    "dishes": 45,
+    "accuracy": 0.781,
+    "macro_precision": 0.8935,
+    "macro_recall": 0.7828,
+    "macro_f1": 0.8292,
+    "weighted_f1": 0.8285,
+    "macro_f1_dishes_with_10_or_more_photos": {
+      "dishes": 45,
+      "f1": 0.8292
+    }
+  }
+}

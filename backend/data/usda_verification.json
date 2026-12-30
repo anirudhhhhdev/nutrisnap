@@ -1,82 +1,193 @@
 {
- "verified": 95,
- "total": 188,
- "median_relative_kcal_error_of_old_estimates": 0.106,
- "largest_differences": [
-  {
-   "food": "pakora",
-   "estimate_kcal": 320.0,
-   "usda_kcal": 125.0
-  },
-  {
-   "food": "falafel",
-   "estimate_kcal": 333.0,
-   "usda_kcal": 514.0
-  },
-  {
-   "food": "barfi",
-   "estimate_kcal": 400.0,
-   "usda_kcal": 284.0
-  },
-  {
-   "food": "sandwich",
-   "estimate_kcal": 230.0,
-   "usda_kcal": 120.0
-  },
-  {
-   "food": "popcorn",
-   "estimate_kcal": 430.0,
-   "usda_kcal": 518.0
-  },
-  {
-   "food": "french-fries",
-   "estimate_kcal": 312.0,
-   "usda_kcal": 225.0
-  },
-  {
-   "food": "waffles",
-   "estimate_kcal": 290.0,
-   "usda_kcal": 373.0
-  },
-  {
-   "food": "chicken-momos",
-   "estimate_kcal": 190.0,
-   "usda_kcal": 113.0
-  },
-  {
-   "food": "hummus",
-   "estimate_kcal": 166.0,
-   "usda_kcal": 243.0
-  },
-  {
-   "food": "chicken-biryani",
-   "estimate_kcal": 180.0,
-   "usda_kcal": 104.0
-  },
-  {
-   "food": "nachos",
-   "estimate_kcal": 340.0,
-   "usda_kcal": 266.0
-  },
-  {
-   "food": "brownie",
-   "estimate_kcal": 466.0,
-   "usda_kcal": 405.0
-  },
-  {
-   "food": "puri",
-   "estimate_kcal": 350.0,
-   "usda_kcal": 409.0
-  },
-  {
-   "food": "palak-paneer",
-   "estimate_kcal": 160.0,
-   "usda_kcal": 101.0
-  },
-  {
-   "food": "besan-ladoo",
-   "estimate_kcal": 470.0,
-   "usda_kcal": 411.0
-  }
- ]
+ "foods": 189,
+ "from_usda_record": 96,
+ "from_recipe": 93,
+ "serving_weights": 260,
+ "serving_weights_from_usda": 78,
+ "old_estimates_vs_usda": {
+  "foods": 96,
+  "median_relative_kcal_difference": 0.095,
+  "largest_differences": [
+   {
+    "food": "pakora",
+    "old_kcal": 320.0,
+    "new_kcal": 125.0
+   },
+   {
+    "food": "falafel",
+    "old_kcal": 333.0,
+    "new_kcal": 514.0
+   },
+   {
+    "food": "barfi",
+    "old_kcal": 400.0,
+    "new_kcal": 284.0
+   },
+   {
+    "food": "sandwich",
+    "old_kcal": 230.0,
+    "new_kcal": 120.0
+   },
+   {
+    "food": "popcorn",
+    "old_kcal": 430.0,
+    "new_kcal": 518.0
+   },
+   {
+    "food": "french-fries",
+    "old_kcal": 312.0,
+    "new_kcal": 225.0
+   },
+   {
+    "food": "waffles",
+    "old_kcal": 290.0,
+    "new_kcal": 373.0
+   },
+   {
+    "food": "chicken-momos",
+    "old_kcal": 190.0,
+    "new_kcal": 113.0
+   },
+   {
+    "food": "hummus",
+    "old_kcal": 166.0,
+    "new_kcal": 243.0
+   },
+   {
+    "food": "chicken-biryani",
+    "old_kcal": 180.0,
+    "new_kcal": 104.0
+   },
+   {
+    "food": "nachos",
+    "old_kcal": 340.0,
+    "new_kcal": 266.0
+   },
+   {
+    "food": "brownie",
+    "old_kcal": 466.0,
+    "new_kcal": 405.0
+   },
+   {
+    "food": "puri",
+    "old_kcal": 350.0,
+    "new_kcal": 409.0
+   },
+   {
+    "food": "palak-paneer",
+    "old_kcal": 160.0,
+    "new_kcal": 101.0
+   },
+   {
+    "food": "besan-ladoo",
+    "old_kcal": 470.0,
+    "new_kcal": 411.0
+   }
+  ]
+ },
+ "old_estimates_vs_recipe": {
+  "foods": 92,
+  "median_relative_kcal_difference": 0.12,
+  "largest_differences": [
+   {
+    "food": "dal-baati",
+    "old_kcal": 380.0,
+    "new_kcal": 211.5
+   },
+   {
+    "food": "mutton-curry",
+    "old_kcal": 190.0,
+    "new_kcal": 113.2
+   },
+   {
+    "food": "poha",
+    "old_kcal": 130.0,
+    "new_kcal": 202.9
+   },
+   {
+    "food": "appam",
+    "old_kcal": 150.0,
+    "new_kcal": 219.1
+   },
+   {
+    "food": "litti-chokha",
+    "old_kcal": 250.0,
+    "new_kcal": 187.2
+   },
+   {
+    "food": "keema",
+    "old_kcal": 200.0,
+    "new_kcal": 139.2
+   },
+   {
+    "food": "butter-chicken",
+    "old_kcal": 200.0,
+    "new_kcal": 139.6
+   },
+   {
+    "food": "bhatura",
+    "old_kcal": 330.0,
+    "new_kcal": 389.2
+   },
+   {
+    "food": "rasgulla",
+    "old_kcal": 185.0,
+    "new_kcal": 243.7
+   },
+   {
+    "food": "dhokla",
+    "old_kcal": 160.0,
+    "new_kcal": 213.7
+   },
+   {
+    "food": "sooji-halwa",
+    "old_kcal": 330.0,
+    "new_kcal": 279.6
+   },
+   {
+    "food": "chilli-chicken",
+    "old_kcal": 230.0,
+    "new_kcal": 185.1
+   },
+   {
+    "food": "pani-puri",
+    "old_kcal": 180.0,
+    "new_kcal": 135.2
+   },
+   {
+    "food": "sprouts-salad",
+    "old_kcal": 70.0,
+    "new_kcal": 26.9
+   },
+   {
+    "food": "vada-pav",
+    "old_kcal": 290.0,
+    "new_kcal": 247.1
+   }
+  ]
+ },
+ "values_not_known": {
+  "kcal": [],
+  "protein": [],
+  "carbs": [],
+  "fat": [],
+  "fibre": [
+   "prawn-curry",
+   "misal-pav"
+  ],
+  "sugar": [
+   "bisi-bele-bath",
+   "dal-makhani",
+   "rasam",
+   "prawn-curry",
+   "uttapam",
+   "dhokla",
+   "pani-puri",
+   "misal-pav",
+   "dal-baati",
+   "sooji-halwa",
+   "caesar-salad"
+  ],
+  "satfat": []
+ }
 }

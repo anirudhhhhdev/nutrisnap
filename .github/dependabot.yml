@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups: { frontend: { patterns: ["*"] } }
+  - package-ecosystem: pip
+    directory: /backend
+    schedule: { interval: weekly }
+    groups: { backend: { patterns: ["*"] } }
+    ignore:
+      # these change the quantised model file: upgrade by hand and re-fit (docs/DEPLOYMENT.md)
+      - dependency-name: onnx
+      - dependency-name: onnxruntime
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups: { actions: { patterns: ["*"] } }

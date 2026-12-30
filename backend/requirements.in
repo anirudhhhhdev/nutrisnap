@@ -1,0 +1,21 @@
+# Runtime dependencies of the API (human-readable). The pinned lock file is requirements.txt:
+#   pip-compile --strip-extras --output-file=requirements.txt requirements.in    (run with Python 3.11)
+fastapi
+uvicorn[standard]
+motor
+pymongo
+pydantic[email]
+pydantic-settings
+pyjwt
+bcrypt
+python-multipart
+cachetools          # bounded TTL caches for the rate limiters
+numpy
+pillow
+# Pinned exactly: CPU kernels and quantisation output have changed between versions before
+# (the 2026-11-26 int8 incident). Upgrading either means re-running the self-check and the
+# qemu "no VNNI" check described in docs/DEPLOYMENT.md, then re-fitting if the vision SHA-256 changes.
+onnxruntime==1.32.0
+onnx==1.24.0        # needed by scripts.download_models to quantise the vision model
+# tokenizers 1.0 removed Tokenizer.encode (found 2026-12-19: 9 model tests failed).
+tokenizers>=0.15,<1

@@ -18,4 +18,11 @@ describe("NutritionSource", () => {
     expect(badge).toHaveClass("src-estimate");
     expect(screen.queryByRole("link")).toBeNull();
   });
+
+  it("shows the recipe behind a calculated value, and never calls it verified", () => {
+    render(<NutritionSource food={food({ verified: false, source_type: "recipe", source_id: "recipe:rajma", source_url: null, source_note: "kidney beans 100 g (raw) → 480 g cooked" })} />);
+    const badge = screen.getByTestId("nutrition-source");
+    expect(badge).toHaveTextContent("Calculated from a recipe · USDA values for each ingredient: kidney beans 100 g (raw) → 480 g cooked");
+    expect(badge).not.toHaveTextContent(/verified/i);
+  });
 });

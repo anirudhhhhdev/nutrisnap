@@ -9,7 +9,8 @@ pip install -r requirements-ml.txt
 python -m scripts.download_models          # CLIP ONNX weights
 python -m ml.datasets                      # Food-101 + Indian food samples (see data/README.md)
 python -m ml.fetch_testset                 # Commons OOD / non-food images
-python ../experiments/run.py --config ../experiments/configs/main.yaml
+python -m ml.licensed.collect fetch        # openly licensed training photos
+python ../experiments/run.py --config ../experiments/configs/licensed.yaml   # the app model
 python ../experiments/bench_latency.py     # API latency
 ```
 
@@ -36,7 +37,17 @@ See [compare/README.md](compare/README.md) for the comparison, ONNX and CLIP-ana
 | `2026-09-16_commons-phase1` | Phase-1 check: single prompt vs ensemble, no split | 79 Commons photos, 20 classes | top-1 36.7% → 50.6% | (numbers only, `metrics.json`) |
 | `2026-09-16_main` | Baselines, linear probe, hybrid, calibration, abstention, not-food guard | Food-101 (30 cl.) + Indian Food Images (15 cl.); 1800 / 900 / 2461 | hybrid top-1 79.4%, top-5 97.3%; ECE 0.443 → 0.062 | [reports/2026-09-16_main.md](reports/2026-09-16_main.md) |
 | `2026-09-16_latency` | `/api/recognize` wall-clock, 20 requests each | test fixtures | 70.6 ms median (whole image), 352 ms with crops | `latency.json` |
-| `2026-11-26_main-int8rr` | **Current app model.** Hotfix: vision model re-quantised with reduce_range (safe on CPUs without VNNI); startup self-check | as main + Commons | hybrid top-1 78.0%, Commons 86.1%, ECE 0.052, vision 22 ms | [reports/2026-11-26_vision-hotfix.md](reports/2026-11-26_vision-hotfix.md) |
+| `2026-12-30_class-report` | Precision, recall, F1 per dish and confusion matrix of the app model | 516 + 2,461 photos | macro F1 0.646 and 0.829 | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-30_robustness` | Damaged photos, non-food photos, blank and text images | 516 photos in 10 versions, 125 non-food images | no non-food image was named as a food | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-30_performance` | Loading time, time per photo, memory | build machine | 34 ms, 240 MB | [docs/TESTING_REPORT.md](../docs/TESTING_REPORT.md) |
+| `2026-12-28_licensed` | **Current app model.** Probe trained only on openly licensed photos; new not-food threshold | 734 / 248 / 516 licensed photos + the research test set | top-1 61.2% licensed, 78.1% research; right 86.2% of the time when it answers | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-28_licensing-options` | Five training options, including dishes hidden from training | same | licensed probe +3.5 points on licensed test | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-28_before-after` | Old and new app model at their own cut-offs | same | right when answering 74.2% → 86.2% | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-28_main-paneer-bhurji` | `main-int8rr` with paneer bhurji added | as main | nothing else changed | – |
+| `2026-12-28_multi-dish` | Thali photos: dishes found, and marked dishes | 51 photos, 130 dishes | marked dish in top-5: 81.5% | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-28_personalize-gate` | When corrections may change a result | research val and test | 78.1% → 84.4% with all corrections | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-12-28_browser-resize` | Same photos before and after the browser shrinks them | 79 photos | same top answer for 90% | [docs/MODEL_EVALUATION.md](../docs/MODEL_EVALUATION.md) |
+| `2026-11-26_main-int8rr` | App model until December 2026. Hotfix: vision model re-quantised with reduce_range (safe on CPUs without VNNI); startup self-check | as main + Commons | hybrid top-1 78.0%, Commons 86.1%, ECE 0.052, vision 22 ms | [reports/2026-11-26_vision-hotfix.md](reports/2026-11-26_vision-hotfix.md) |
 | `2026-11-26_main-int8vision` | **Superseded (wrong answers on Render).** As `2026-11-26_main`, with the per-channel int8 vision model quantised by `download_models` | as main + Commons | hybrid top-1 79.1%, ECE 0.044, recognition 22 ms (was 47) | [reports/2026-11-26_main-int8vision.md](reports/2026-11-26_main-int8vision.md) |
 | `2026-11-26_main` | Same as `2026-09-16_main`, re-fitted with label embeddings from the fp32 text tower | Food-101 + Indian (as main) + Commons | hybrid top-1 77.3% (was 79.4%), Commons 86.1% (was 63.3%), ECE 0.046 | [reports/2026-11-26_main.md](reports/2026-11-26_main.md) |
 | `2026-11-26_dataset` | Datasheet statistics: balance, sizes, brightness, duplicates | same as main | 49 test photos duplicate train/val | [docs/DATASET.md](../docs/DATASET.md) |

@@ -22,10 +22,42 @@ from .datasets import MAPPING, PROCESSED
 
 BACKEND = Path(__file__).resolve().parents[1]
 TESTSET = BACKEND / "ml" / "testset"
+LICENSED = BACKEND / "ml" / "licensed"
+
+
+def load_licensed() -> list[dict]:
+    """The openly licensed Commons photos (ml/licensed), without those rejected by eye."""
+    spec = json.loads((LICENSED / "classes.json").read_text(encoding="utf-8"))
+    rejected = set(json.loads((LICENSED / "rejected.json").read_text(encoding="utf-8"))["files"])
+    rows = []
+    for it in json.loads((LICENSED / "manifest.json").read_text(encoding="utf-8"))["items"]:
+        p = LICENSED / "images" / it["file"]
+        if it["file"] in rejected or not p.exists():
+            continue
+        exact = spec["exact"].get(it["category"])
+        accept = [exact] if exact else spec["classes"][it["label"]]["accept"]
+        rows.append({"image": p.read_bytes(), "dataset": "licensed", "split": it["split"],
+                     "source_class": it["label"], "row_id": it["file"], "accept": accept})
+    return rows
+
+
+NEAR_DUPLICATE = 0.96   # cosine; the same scene photographed twice
+
+
+def licensed_splits(rows: list[dict], E: np.ndarray, others: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """train/val/test indices. Train and val photos nearly identical to a test photo (or to `others`,
+    another test set) are left out, and val photos nearly identical to a train photo."""
+    split = np.array([r["split"] for r in rows])
+    te = np.where(split == "test")[0]
+    dup = (E @ np.concatenate([E[te], others]).T).max(1) >= NEAR_DUPLICATE
+    tr, va = np.where((split == "train") & ~dup)[0], np.where((split == "val") & ~dup)[0]
+    return tr, va[(E[va] @ E[tr].T).max(1) < NEAR_DUPLICATE], te
 
 
 def load_set(name: str) -> list[dict]:
     """Rows with keys: image (bytes), dataset, split, source_class, row_id, accept (food ids)."""
+    if name == "licensed":
+        return load_licensed()
     if name == "commons":
         items = json.loads((TESTSET / "manifest.json").read_text(encoding="utf-8"))["items"]
         rows = []

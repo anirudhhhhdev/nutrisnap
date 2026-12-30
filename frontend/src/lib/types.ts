@@ -1,18 +1,26 @@
 export type NutrientKey = "kcal" | "protein" | "carbs" | "fat" | "fibre";
-export type Nutrients = Record<NutrientKey, number>;
+/** Shown without a daily target. */
+export type ExtraKey = "sugar" | "satfat";
+export type Nutrients = Record<NutrientKey, number> & Partial<Record<ExtraKey, number>>;
+/** A value the user didn't give for their own food is null: unknown, never guessed. */
+export type MaybeNutrients = { kcal: number } & Record<Exclude<NutrientKey, "kcal">, number | null> & Partial<Record<ExtraKey, number | null>>;
+export type Size = "small" | "medium" | "large";
 export type MealType = "breakfast" | "lunch" | "snacks" | "dinner";
-export type Serving = { label: string; grams: number };
+export type Serving = { label: string; grams: number | null };
 
 export type Food = {
   id: string;
   name: string;
-  cuisine: "indian" | "global";
+  cuisine: "indian" | "global" | "custom";
   category: string;
-  per100g: Nutrients;
+  per100g: MaybeNutrients | null;
+  per_serving?: MaybeNutrients;
+  custom?: boolean;
   servings: Serving[];
   aliases: string[];
   source: string;
   verified?: boolean;
+  source_type?: "usda" | "recipe";
   source_id?: string | null;
   source_url?: string | null;
   source_note?: string;
@@ -22,11 +30,11 @@ export type Food = {
 export type Candidate = { food: Food; confidence: number; zero_shot: number };
 
 export type Recognition = {
-  photo_id: string;
+  photo_id: string | null;
   candidates: Candidate[];
   not_food: boolean;
   food_score: number;
-  also_detected: { food: Food; confidence: number }[];
+  also_detected: { food: Food; confidence: number; box?: [number, number, number, number] }[];
   personalized: boolean;
   personal_weight: number;
   suggested_meal_type: MealType;
@@ -61,7 +69,8 @@ export type ModelCard = {
 
 export type FoodsMeta = {
   total: number; verified: number; indian_total: number; indian_verified: number;
-  verified_source: string; servings_verified: boolean;
+  verified_source: string; from_recipe: number;
+  servings_total: number; servings_verified: number;
 };
 
 export type Meal = {
@@ -72,11 +81,13 @@ export type Meal = {
   food_name: string;
   serving_label: string;
   quantity: number;
-  grams: number;
-  nutrients: Nutrients;
+  size?: Size;
+  grams: number | null;
+  nutrients: MaybeNutrients;
   photo_id: string | null;
   servings: Serving[];
   nutrition_verified?: boolean;
+  custom_food?: Food | null;
   created_at: string;
 };
 
@@ -84,11 +95,13 @@ export type DayLog = {
   date: string;
   groups: { meal_type: MealType; totals: Nutrients; items: Meal[] }[];
   totals: Nutrients;
+  not_known?: Partial<Record<NutrientKey | ExtraKey, number>>;
 };
 
 export type Profile = {
+  targets_enabled?: boolean;
   age: number;
-  sex: "male" | "female";
+  sex: "male" | "female" | "unspecified";
   height_cm: number;
   weight_kg: number;
   activity: "sedentary" | "light" | "moderate" | "active" | "very_active";
@@ -102,9 +115,16 @@ export type Targets = Nutrients & {
   };
 };
 
+export type Eligibility = {
+  allowed_goals: Profile["goal"][];
+  notices: ("under_18" | "low_bmi" | "log_only")[];
+  bmi: number | null;
+};
+
 export type ProfileResp = {
   profile: Profile | null;
   targets: Targets | null;
+  eligibility?: Eligibility | null;
   activity_levels: { id: Profile["activity"]; factor: number; label: string }[];
 };
 
@@ -121,3 +141,5 @@ export type Trends = {
   top_foods: { food_id: string; name: string; count: number; kcal: number }[];
   by_meal_type: Partial<Record<MealType, number>>;
 };
+
+export type Usual = { serving_label: string; quantity: number; size: Size; times: number };

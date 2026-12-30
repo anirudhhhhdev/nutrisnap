@@ -34,7 +34,8 @@ async def ensure_indexes() -> None:
     await db.meals.create_index([("user_id", ASCENDING), ("date", ASCENDING), ("created_at", ASCENDING)])
     await db.meals.create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
     await db.photos.create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
-    # photos never attached to a meal expire after a day
+    # every photo (thumbnail and embedding) is deleted 24 hours after upload, logged or not
     await db.photos.create_index("expires_at", expireAfterSeconds=0)
+    await db.custom_foods.create_index([("user_id", ASCENDING), ("name", ASCENDING)])
     await db.corrections.create_index([("user_id", ASCENDING), ("created_at", DESCENDING)])
     await db.corrections.create_index([("user_id", ASCENDING), ("photo_id", ASCENDING)], unique=True)

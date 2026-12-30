@@ -1,0 +1,2037 @@
+{
+ "about": "Dishes on the plate that can be recognised by eye, one entry per dish. Several ids when the photo doesn't settle which one it is (roti or paratha). Dishes missing from the food list (papad, pickles) and unclear bowls are left out. Labelled before any model ran on these photos.",
+ "photos": {
+  "thali/146420408.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "plain-rice",
+    "jeera-rice"
+   ]
+  ],
+  "thali/201493185.jpg": [
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "pulao",
+    "veg-biryani",
+    "lemon-rice",
+    "fried-rice"
+   ],
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "aloo-gobi",
+    "mixed-veg"
+   ]
+  ],
+  "thali/83134609.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "mutton-curry",
+    "chicken-curry",
+    "butter-chicken"
+   ],
+   [
+    "mixed-veg"
+   ]
+  ],
+  "thali/126280536.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "chicken-curry"
+   ]
+  ],
+  "thali/102012113.jpg": [
+   [
+    "gulab-jamun"
+   ],
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "mutton-curry",
+    "chicken-curry",
+    "butter-chicken"
+   ]
+  ],
+  "thali/101610992.jpg": [
+   [
+    "gulab-jamun"
+   ],
+   [
+    "masala-dosa",
+    "uttapam",
+    "paratha"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/185361900.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "naan",
+    "butter-naan"
+   ],
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "butter-chicken",
+    "paneer-butter-masala"
+   ]
+  ],
+  "thali/62285619.jpg": [
+   [
+    "palak-paneer",
+    "sarson-saag"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/83135139.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "paratha",
+    "roti"
+   ],
+   [
+    "mutton-curry",
+    "chicken-curry",
+    "butter-chicken"
+   ]
+  ],
+  "thali/152903914.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "omelette"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "sambar"
+   ]
+  ],
+  "thali/146420938.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "green-salad"
+   ]
+  ],
+  "thali/140840612.jpg": [
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "sambar"
+   ]
+  ],
+  "thali/40961253.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "pakora"
+   ],
+   [
+    "kheer"
+   ]
+  ],
+  "thali/180964181.jpg": [
+   [
+    "pulao",
+    "veg-biryani",
+    "lemon-rice",
+    "fried-rice"
+   ],
+   [
+    "roti",
+    "paratha",
+    "naan"
+   ],
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "egg-curry"
+   ]
+  ],
+  "thali/203976398.jpg": [
+   [
+    "roti",
+    "paratha"
+   ]
+  ],
+  "thali/83135038.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "mutton-curry",
+    "chicken-curry",
+    "butter-chicken"
+   ]
+  ],
+  "thali/84664391.jpg": [
+   [
+    "bhatura",
+    "puri",
+    "kachori"
+   ],
+   [
+    "dum-aloo",
+    "jeera-aloo"
+   ]
+  ],
+  "thali/126281195.jpg": [
+   [
+    "mutton-curry",
+    "keema"
+   ]
+  ],
+  "thali/160527548.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "mutton-curry",
+    "chicken-curry",
+    "butter-chicken"
+   ],
+   [
+    "roti",
+    "paratha"
+   ]
+  ],
+  "thali/147097338.jpg": [
+   [
+    "hakka-noodles"
+   ],
+   [
+    "watermelon"
+   ],
+   [
+    "manchurian"
+   ]
+  ],
+  "thali/102913319.jpg": [
+   [
+    "samosa"
+   ]
+  ],
+  "thali/40979784.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "sambar",
+    "rasam"
+   ]
+  ],
+  "thali/31264071.jpg": [
+   [
+    "roti",
+    "paratha",
+    "puri"
+   ],
+   [
+    "sambar",
+    "rasam",
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/125613951.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "sambar"
+   ],
+   [
+    "green-salad"
+   ]
+  ],
+  "thali/414658.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "raita",
+    "curd",
+    "chaas"
+   ],
+   [
+    "aloo-tikki"
+   ]
+  ],
+  "thali/146420001.jpg": [
+   [
+    "roti",
+    "paratha"
+   ]
+  ],
+  "thali/57326557.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ]
+  ],
+  "thali/18501801.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/40849430.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "chole"
+   ]
+  ],
+  "thali/57017817.jpg": [
+   [
+    "pulao",
+    "veg-biryani",
+    "lemon-rice",
+    "fried-rice"
+   ],
+   [
+    "mutton-curry",
+    "keema"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ],
+  "thali/129733298.jpg": [
+   [
+    "puri"
+   ],
+   [
+    "medu-vada"
+   ]
+  ],
+  "thali/160620992.jpg": [
+   [
+    "mutton-curry"
+   ]
+  ],
+  "thali/169007703.jpg": [
+   [
+    "puri"
+   ],
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "pakora"
+   ]
+  ],
+  "thali/204053673.jpg": [
+   [
+    "roti",
+    "paratha"
+   ]
+  ],
+  "thali/40689064.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "rajma",
+    "chole"
+   ]
+  ],
+  "thali/101572269.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/103396385.jpg": [
+   [
+    "pulao",
+    "veg-biryani",
+    "lemon-rice",
+    "fried-rice",
+    "poha",
+    "upma"
+   ],
+   [
+    "gajar-halwa"
+   ],
+   [
+    "potato-chips"
+   ]
+  ],
+  "thali/103578320.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ]
+  ],
+  "thali/40733603.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "chicken-curry",
+    "chicken-65"
+   ]
+  ],
+  "thali/40947562.jpg": [
+   [
+    "roti",
+    "paratha"
+   ]
+  ],
+  "thali/75767634.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "green-salad"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "sambar"
+   ],
+   [
+    "raita",
+    "curd",
+    "chaas"
+   ],
+   [
+    "kadhi"
+   ]
+  ],
+  "thali/20190442.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "raita",
+    "curd"
+   ],
+   [
+    "sambar",
+    "rasam",
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ],
+  "thali/6914670.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "naan",
+    "butter-naan",
+    "roti"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/151614522.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "green-salad"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ],
+  "thali/40893839.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/31264099.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "sambar",
+    "rasam",
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "kadhi",
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ],
+  "thali/65103410.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ],
+  "thali/158378877.jpg": [
+   [
+    "roti",
+    "paratha"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani",
+    "khichdi"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/101815573.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "fish-fry"
+   ]
+  ],
+  "thali/40825168.jpg": [
+   [
+    "pulao",
+    "veg-biryani",
+    "lemon-rice",
+    "fried-rice"
+   ],
+   [
+    "naan",
+    "butter-naan",
+    "roti"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ],
+   [
+    "raita",
+    "curd"
+   ]
+  ],
+  "thali/11404695.jpg": [
+   [
+    "plain-rice",
+    "jeera-rice"
+   ],
+   [
+    "dal-tadka",
+    "dal-makhani"
+   ]
+  ]
+ },
+ "boxes_about": "Where a dish is, as fractions of the photo (x0, y0, x1, y1): what a user would mark in 'Add another item from this photo'.",
+ "boxes": {
+  "thali/201493185.jpg": [
+   {
+    "box": [
+     0.142,
+     0.214,
+     0.363,
+     0.397
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   },
+   {
+    "box": [
+     0.596,
+     0.214,
+     0.829,
+     0.387
+    ],
+    "accept": [
+     "pulao",
+     "veg-biryani",
+     "lemon-rice",
+     "fried-rice"
+    ]
+   },
+   {
+    "box": [
+     0.712,
+     0.466,
+     0.92,
+     0.788
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.026,
+     0.622,
+     0.337,
+     0.881
+    ],
+    "accept": [
+     "aloo-gobi",
+     "mixed-veg"
+    ]
+   }
+  ],
+  "thali/83134609.jpg": [
+   {
+    "box": [
+     0.052,
+     0.155,
+     0.324,
+     0.466
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.026,
+     0.415,
+     0.44,
+     0.881
+    ],
+    "accept": [
+     "mutton-curry",
+     "chicken-curry",
+     "butter-chicken"
+    ]
+   },
+   {
+    "box": [
+     0.661,
+     0.311,
+     0.959,
+     0.639
+    ],
+    "accept": [
+     "mixed-veg"
+    ]
+   }
+  ],
+  "thali/126280536.jpg": [
+   {
+    "box": [
+     0.376,
+     0.225,
+     0.622,
+     0.553
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.22,
+     0.131,
+     0.415,
+     0.363
+    ],
+    "accept": [
+     "chicken-curry"
+    ]
+   }
+  ],
+  "thali/102012113.jpg": [
+   {
+    "box": [
+     0.798,
+     0.373,
+     0.948,
+     0.553
+    ],
+    "accept": [
+     "gulab-jamun"
+    ]
+   },
+   {
+    "box": [
+     0.394,
+     0.259,
+     0.661,
+     0.57
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.264,
+     0.594,
+     0.531,
+     0.926
+    ],
+    "accept": [
+     "mutton-curry",
+     "chicken-curry",
+     "butter-chicken"
+    ]
+   }
+  ],
+  "thali/101610992.jpg": [
+   {
+    "box": [
+     0.842,
+     0.337,
+     0.99,
+     0.466
+    ],
+    "accept": [
+     "gulab-jamun"
+    ]
+   }
+  ],
+  "thali/185361900.jpg": [
+   {
+    "box": [
+     0.299,
+     0.609,
+     0.781,
+     0.824
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.732,
+     0.583,
+     1,
+     0.855
+    ],
+    "accept": [
+     "naan",
+     "butter-naan"
+    ]
+   },
+   {
+    "box": [
+     0.53,
+     0.79,
+     0.954,
+     0.99
+    ],
+    "accept": [
+     "butter-chicken",
+     "paneer-butter-masala"
+    ]
+   }
+  ],
+  "thali/62285619.jpg": [
+   {
+    "box": [
+     0.505,
+     0.485,
+     0.964,
+     0.962
+    ],
+    "accept": [
+     "palak-paneer",
+     "sarson-saag"
+    ]
+   }
+  ],
+  "thali/83135139.jpg": [
+   {
+    "box": [
+     0.047,
+     0.349,
+     0.363,
+     0.698
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.155,
+     0.524,
+     0.609,
+     0.931
+    ],
+    "accept": [
+     "mutton-curry",
+     "chicken-curry",
+     "butter-chicken"
+    ]
+   }
+  ],
+  "thali/152903914.jpg": [
+   {
+    "box": [
+     0.207,
+     0.479,
+     0.916,
+     0.92
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.422,
+     0.402,
+     0.94,
+     0.609
+    ],
+    "accept": [
+     "omelette"
+    ]
+   },
+   {
+    "box": [
+     0.052,
+     0.422,
+     0.373,
+     0.642
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani",
+     "sambar"
+    ]
+   }
+  ],
+  "thali/146420938.jpg": [
+   {
+    "box": [
+     0.342,
+     0.489,
+     0.518,
+     0.892
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.427,
+     0.19,
+     0.601,
+     0.518
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   },
+   {
+    "box": [
+     0.246,
+     0.489,
+     0.342,
+     0.979
+    ],
+    "accept": [
+     "green-salad"
+    ]
+   }
+  ],
+  "thali/140840612.jpg": [
+   {
+    "box": [
+     0.635,
+     0.466,
+     0.808,
+     0.708
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/40961253.jpg": [
+   {
+    "box": [
+     0.285,
+     0.324,
+     0.583,
+     0.928
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.402,
+     0,
+     0.694,
+     0.397
+    ],
+    "accept": [
+     "pakora"
+    ]
+   },
+   {
+    "box": [
+     0.176,
+     0.013,
+     0.42,
+     0.38
+    ],
+    "accept": [
+     "kheer"
+    ]
+   }
+  ],
+  "thali/180964181.jpg": [
+   {
+    "box": [
+     0.345,
+     0.376,
+     0.575,
+     0.705
+    ],
+    "accept": [
+     "pulao",
+     "veg-biryani",
+     "lemon-rice",
+     "fried-rice"
+    ]
+   },
+   {
+    "box": [
+     0.161,
+     0.162,
+     0.435,
+     0.625
+    ],
+    "accept": [
+     "roti",
+     "paratha",
+     "naan"
+    ]
+   },
+   {
+    "box": [
+     0.453,
+     0.625,
+     0.679,
+     0.96
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   },
+   {
+    "box": [
+     0.591,
+     0.486,
+     0.785,
+     0.775
+    ],
+    "accept": [
+     "egg-curry"
+    ]
+   }
+  ],
+  "thali/203976398.jpg": [
+   {
+    "box": [
+     0.037,
+     0.155,
+     0.599,
+     0.531
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   }
+  ],
+  "thali/83135038.jpg": [
+   {
+    "box": [
+     0.083,
+     0.406,
+     0.549,
+     0.889
+    ],
+    "accept": [
+     "mutton-curry",
+     "chicken-curry",
+     "butter-chicken"
+    ]
+   }
+  ],
+  "thali/84664391.jpg": [
+   {
+    "box": [
+     0.231,
+     0.008,
+     0.775,
+     0.427
+    ],
+    "accept": [
+     "bhatura",
+     "puri",
+     "kachori"
+    ]
+   },
+   {
+    "box": [
+     0.112,
+     0.479,
+     0.592,
+     0.927
+    ],
+    "accept": [
+     "dum-aloo",
+     "jeera-aloo"
+    ]
+   }
+  ],
+  "thali/126281195.jpg": [
+   {
+    "box": [
+     0.484,
+     0.18,
+     0.751,
+     0.511
+    ],
+    "accept": [
+     "mutton-curry",
+     "keema"
+    ]
+   }
+  ],
+  "thali/160527548.jpg": [
+   {
+    "box": [
+     0.578,
+     0.513,
+     0.956,
+     0.824
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.344,
+     0.28,
+     0.568,
+     0.427
+    ],
+    "accept": [
+     "mutton-curry",
+     "chicken-curry",
+     "butter-chicken"
+    ]
+   },
+   {
+    "box": [
+     0.114,
+     0.635,
+     0.619,
+     0.894
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   }
+  ],
+  "thali/147097338.jpg": [
+   {
+    "box": [
+     0,
+     0.337,
+     0.645,
+     0.648
+    ],
+    "accept": [
+     "hakka-noodles"
+    ]
+   },
+   {
+    "box": [
+     0.668,
+     0.197,
+     0.997,
+     0.342
+    ],
+    "accept": [
+     "watermelon"
+    ]
+   },
+   {
+    "box": [
+     0,
+     0.668,
+     0.634,
+     0.824
+    ],
+    "accept": [
+     "manchurian"
+    ]
+   }
+  ],
+  "thali/102913319.jpg": [
+   {
+    "box": [
+     0.718,
+     0.565,
+     0.982,
+     0.751
+    ],
+    "accept": [
+     "samosa"
+    ]
+   }
+  ],
+  "thali/40979784.jpg": [
+   {
+    "box": [
+     0.28,
+     0.728,
+     0.798,
+     0.996
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.609,
+     0.313,
+     0.886,
+     0.715
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani",
+     "sambar",
+     "rasam"
+    ]
+   }
+  ],
+  "thali/31264071.jpg": [
+   {
+    "box": [
+     0.259,
+     0.173,
+     0.756,
+     0.674
+    ],
+    "accept": [
+     "roti",
+     "paratha",
+     "puri"
+    ]
+   },
+   {
+    "box": [
+     0.358,
+     0.684,
+     0.601,
+     0.995
+    ],
+    "accept": [
+     "sambar",
+     "rasam",
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   },
+   {
+    "box": [
+     0.272,
+     0.086,
+     0.461,
+     0.304
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/125613951.jpg": [
+   {
+    "box": [
+     0.194,
+     0.345,
+     0.712,
+     0.984
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0,
+     0.035,
+     0.176,
+     0.318
+    ],
+    "accept": [
+     "green-salad"
+    ]
+   }
+  ],
+  "thali/414658.jpg": [
+   {
+    "box": [
+     0.453,
+     0.511,
+     0.661,
+     0.767
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.363,
+     0.235,
+     0.539,
+     0.456
+    ],
+    "accept": [
+     "raita",
+     "curd",
+     "chaas"
+    ]
+   },
+   {
+    "box": [
+     0.197,
+     0.38,
+     0.35,
+     0.587
+    ],
+    "accept": [
+     "aloo-tikki"
+    ]
+   }
+  ],
+  "thali/57326557.jpg": [
+   {
+    "box": [
+     0,
+     0.449,
+     0.583,
+     0.991
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   }
+  ],
+  "thali/18501801.jpg": [
+   {
+    "box": [
+     0.453,
+     0.456,
+     0.731,
+     0.753
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   }
+  ],
+  "thali/40849430.jpg": [
+   {
+    "box": [
+     0.254,
+     0.389,
+     0.853,
+     0.642
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.609,
+     0.596,
+     1,
+     0.79
+    ],
+    "accept": [
+     "chole"
+    ]
+   }
+  ],
+  "thali/57017817.jpg": [
+   {
+    "box": [
+     0.168,
+     0.442,
+     0.505,
+     0.891
+    ],
+    "accept": [
+     "mutton-curry",
+     "keema"
+    ]
+   },
+   {
+    "box": [
+     0.505,
+     0.56,
+     0.782,
+     0.915
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/129733298.jpg": [
+   {
+    "box": [
+     0.184,
+     0.746,
+     0.486,
+     0.933
+    ],
+    "accept": [
+     "puri"
+    ]
+   },
+   {
+    "box": [
+     0.46,
+     0.746,
+     0.685,
+     0.907
+    ],
+    "accept": [
+     "medu-vada"
+    ]
+   }
+  ],
+  "thali/160620992.jpg": [
+   {
+    "box": [
+     0.427,
+     0.421,
+     0.782,
+     0.933
+    ],
+    "accept": [
+     "mutton-curry"
+    ]
+   }
+  ],
+  "thali/169007703.jpg": [
+   {
+    "box": [
+     0.712,
+     0.318,
+     1,
+     0.684
+    ],
+    "accept": [
+     "puri"
+    ]
+   },
+   {
+    "box": [
+     0.337,
+     0.525,
+     0.679,
+     0.875
+    ],
+    "accept": [
+     "pakora"
+    ]
+   },
+   {
+    "box": [
+     0.117,
+     0.057,
+     0.376,
+     0.261
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/204053673.jpg": [
+   {
+    "box": [
+     0.466,
+     0.294,
+     0.816,
+     0.967
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   }
+  ],
+  "thali/40689064.jpg": [
+   {
+    "box": [
+     0.544,
+     0.161,
+     0.868,
+     0.761
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.207,
+     0.484,
+     0.705,
+     0.959
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.22,
+     0.184,
+     0.394,
+     0.461
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   },
+   {
+    "box": [
+     0.389,
+     0.138,
+     0.635,
+     0.406
+    ],
+    "accept": [
+     "rajma",
+     "chole"
+    ]
+   }
+  ],
+  "thali/101572269.jpg": [
+   {
+    "box": [
+     0.035,
+     0.402,
+     0.449,
+     0.622
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.311,
+     0.142,
+     0.76,
+     0.466
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/103396385.jpg": [
+   {
+    "box": [
+     0.202,
+     0.439,
+     0.446,
+     0.754
+    ],
+    "accept": [
+     "pulao",
+     "veg-biryani",
+     "lemon-rice",
+     "fried-rice",
+     "poha",
+     "upma"
+    ]
+   },
+   {
+    "box": [
+     0.544,
+     0.415,
+     0.751,
+     0.637
+    ],
+    "accept": [
+     "gajar-halwa"
+    ]
+   },
+   {
+    "box": [
+     0.324,
+     0.678,
+     0.549,
+     0.965
+    ],
+    "accept": [
+     "potato-chips"
+    ]
+   }
+  ],
+  "thali/40733603.jpg": [
+   {
+    "box": [
+     0.246,
+     0.507,
+     0.738,
+     0.991
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   }
+  ],
+  "thali/75767634.jpg": [
+   {
+    "box": [
+     0.259,
+     0.486,
+     0.642,
+     0.972
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.073,
+     0.226,
+     0.311,
+     0.434
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0,
+     0.625,
+     0.194,
+     0.955
+    ],
+    "accept": [
+     "green-salad"
+    ]
+   },
+   {
+    "box": [
+     0.746,
+     0.382,
+     0.995,
+     0.66
+    ],
+    "accept": [
+     "raita",
+     "curd",
+     "chaas"
+    ]
+   }
+  ],
+  "thali/20190442.jpg": [
+   {
+    "box": [
+     0.531,
+     0.303,
+     0.842,
+     0.776
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.161,
+     0.38,
+     0.466,
+     0.717
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/6914670.jpg": [
+   {
+    "box": [
+     0.304,
+     0.446,
+     0.615,
+     0.725
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.57,
+     0.376,
+     0.802,
+     0.798
+    ],
+    "accept": [
+     "naan",
+     "butter-naan",
+     "roti"
+    ]
+   },
+   {
+    "box": [
+     0.708,
+     0.668,
+     0.999,
+     0.881
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/151614522.jpg": [
+   {
+    "box": [
+     0.394,
+     0.415,
+     0.764,
+     0.898
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.124,
+     0.328,
+     0.427,
+     0.794
+    ],
+    "accept": [
+     "green-salad"
+    ]
+   },
+   {
+    "box": [
+     0.583,
+     0.104,
+     0.868,
+     0.449
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/40893839.jpg": [
+   {
+    "box": [
+     0.135,
+     0.089,
+     0.479,
+     0.445
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.109,
+     0.379,
+     0.44,
+     0.741
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.627,
+     0.261,
+     0.974,
+     0.617
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/31264099.jpg": [
+   {
+    "box": [
+     0.187,
+     0.041,
+     0.427,
+     0.397
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.155,
+     0.535,
+     0.394,
+     0.857
+    ],
+    "accept": [
+     "kadhi",
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   },
+   {
+    "box": [
+     0.363,
+     0.639,
+     0.609,
+     0.974
+    ],
+    "accept": [
+     "sambar",
+     "rasam",
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/65103410.jpg": [
+   {
+    "box": [
+     0.238,
+     0.225,
+     0.738,
+     0.656
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.505,
+     0.373,
+     0.933,
+     0.87
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.117,
+     0.052,
+     0.389,
+     0.345
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/158378877.jpg": [
+   {
+    "box": [
+     0.166,
+     0.168,
+     0.708,
+     0.518
+    ],
+    "accept": [
+     "roti",
+     "paratha"
+    ]
+   },
+   {
+    "box": [
+     0.121,
+     0.661,
+     0.387,
+     0.868
+    ],
+    "accept": [
+     "raita",
+     "curd"
+    ]
+   }
+  ],
+  "thali/101815573.jpg": [
+   {
+    "box": [
+     0.078,
+     0.426,
+     0.409,
+     0.846
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.746,
+     0.371,
+     1,
+     0.695
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/40825168.jpg": [
+   {
+    "box": [
+     0.181,
+     0.345,
+     0.609,
+     0.732
+    ],
+    "accept": [
+     "pulao",
+     "veg-biryani",
+     "lemon-rice",
+     "fried-rice"
+    ]
+   },
+   {
+    "box": [
+     0.531,
+     0.318,
+     0.972,
+     0.76
+    ],
+    "accept": [
+     "naan",
+     "butter-naan",
+     "roti"
+    ]
+   },
+   {
+    "box": [
+     0.306,
+     0.104,
+     0.687,
+     0.328
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ],
+  "thali/11404695.jpg": [
+   {
+    "box": [
+     0.601,
+     0.398,
+     0.738,
+     0.663
+    ],
+    "accept": [
+     "plain-rice",
+     "jeera-rice"
+    ]
+   },
+   {
+    "box": [
+     0.668,
+     0.281,
+     0.842,
+     0.546
+    ],
+    "accept": [
+     "dal-tadka",
+     "dal-makhani"
+    ]
+   }
+  ]
+ }
+}

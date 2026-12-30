@@ -4,21 +4,24 @@ import { api } from "../lib/api";
 import { kcal } from "../lib/nutrition";
 import type { Food } from "../lib/types";
 
-export default function FoodSearch({ onPick, placeholder = "Search 180+ foods — dal, dosa, pizza…", autoFocus }: {
-  onPick: (f: Food) => void; placeholder?: string; autoFocus?: boolean;
+export default function FoodSearch({ onPick, placeholder = "Search foods — dal, dosa, pizza…", autoFocus, onCreate }: {
+  onPick: (f: Food) => void; placeholder?: string; autoFocus?: boolean; onCreate?: (name: string) => void;
 }) {
   const [q, setQ] = useState("");
-  const [items, setItems] = useState<Food[]>([]);
+  const [mine, setMine] = useState<Food[]>([]);
+  const [found, setItems] = useState<Food[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [loading, setLoading] = useState(false);
   const listId = useId();
+  useEffect(() => { api<{ items: Food[] }>("/api/custom-foods").then((r) => setMine(r.items ?? [])).catch(() => undefined); }, []);
+  const term = q.trim().toLowerCase();
+  const items = term ? [...mine.filter((f) => f.name.toLowerCase().includes(term)), ...found] : [];
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const term = q.trim();
-    if (!term) { setItems([]); return; }
-    setLoading(true);
+    if (!term) return;
     const ctrl = new AbortController();
     const t = setTimeout(() => {
       api<{ items: Food[] }>(`/api/foods?limit=8&q=${encodeURIComponent(term)}`, { signal: ctrl.signal })
@@ -35,6 +38,7 @@ export default function FoodSearch({ onPick, placeholder = "Search 180+ foods �
     return () => document.removeEventListener("mousedown", close);
   }, []);
 
+  const create = () => { setOpen(false); onCreate?.(q.trim()); setQ(""); };
   const pick = (f: Food) => { onPick(f); setQ(""); setOpen(false); };
 
   return (
@@ -44,7 +48,7 @@ export default function FoodSearch({ onPick, placeholder = "Search 180+ foods �
         className="input search-input" type="search" value={q} placeholder={placeholder} autoFocus={autoFocus}
         role="combobox" aria-expanded={open && items.length > 0} aria-controls={listId} aria-autocomplete="list"
         aria-label="Search foods"
-        onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+        onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); setLoading(!!e.target.value.trim()); }}
         onFocus={() => setOpen(true)}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(items.length - 1, a + 1)); }
@@ -60,10 +64,11 @@ export default function FoodSearch({ onPick, placeholder = "Search 180+ foods �
               className={i === active ? "active" : ""} onMouseEnter={() => setActive(i)}
               onMouseDown={(e) => { e.preventDefault(); pick(f); }}>
               <span>{f.name}</span>
-              <span className="faint xs num">{f.verified ? "" : "≈ "}{kcal(f.per100g.kcal)} kcal / 100 g{f.verified ? " · USDA" : " · estimate"}</span>
+              <span className="faint xs num">{f.custom ? `${kcal(f.per_serving!.kcal)} kcal / ${f.servings[0].label} · yours` : `${f.verified ? "" : "≈ "}${kcal(f.per100g!.kcal)} kcal / 100 g · ${f.verified ? "USDA" : f.source_type === "recipe" ? "recipe" : "estimate"}`}</span>
             </li>
           ))}
-          {!loading && items.length === 0 && <li className="search-empty">No match for “{q}”. Try a simpler name.</li>}
+          {!loading && items.length === 0 && <li className="search-empty" role="presentation">No match for “{q}”. Try a simpler name.</li>}
+          {onCreate && <li className="search-create" role="presentation"><button type="button" className="linklike" onMouseDown={(e) => { e.preventDefault(); create(); }} onClick={create}>Add “{q.trim()}” with my own calories</button></li>}
         </ul>
       )}
     </div>

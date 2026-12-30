@@ -1,22 +1,43 @@
-import { MACROS, fmt, kcal } from "../lib/nutrition";
-import type { Nutrients } from "../lib/types";
+import { EXTRAS, MACROS, fmt, kcal } from "../lib/nutrition";
+import type { DayLog, MaybeNutrients, Nutrients } from "../lib/types";
+
+/** Sugar and saturated fat. A value nobody knows is a dash, and a day's total says how many meals it misses. */
+export function ExtraNutrients({ n, notKnown }: { n: Partial<MaybeNutrients>; notKnown?: DayLog["not_known"] }) {
+  return (
+    <dl className="extras small">
+      {EXTRAS.map((e) => {
+        const v = n[e.key] ?? null;
+        const missing = notKnown?.[e.key] ?? 0;
+        return (
+          <div key={e.key} data-testid={`extra-${e.key}`}>
+            <dt>{e.label}</dt>
+            <dd className="num">{v === null ? <span title="Not known">–</span> : `${fmt(v)} g`}</dd>
+            {missing > 0 && <dd className="xs muted">without {missing} {missing === 1 ? "meal" : "meals"} where it isn’t known</dd>}
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
 
 /** Compact readout for a single food/portion. */
-export function NutrientReadout({ n, estimated }: { n: Nutrients; estimated?: boolean }) {
+export function NutrientReadout({ n, estimated, range }: { n: MaybeNutrients; estimated?: boolean; range?: [number, number] | null }) {
   return (
     <div className={`readout ${estimated ? "estimated" : ""}`} aria-live="polite">
       <div className="readout-kcal">
         <span className="num big">{estimated && <span className="approx" aria-label="approximately">≈</span>}<span data-testid="portion-kcal">{kcal(n.kcal)}</span></span>
         <span className="muted">kcal</span>
+        {range && <span className="xs muted num" data-testid="kcal-range">≈ {kcal(range[0])}–{kcal(range[1])} kcal</span>}
       </div>
       <dl className="readout-macros">
         {MACROS.map((m) => (
           <div key={m.key} className={`rm rm-${m.key}`}>
             <dt>{m.label}</dt>
-            <dd className="num">{fmt(n[m.key])}<small> g</small></dd>
+            <dd className="num">{n[m.key] === null ? <span title="Not known">–</span> : <>{fmt(n[m.key])}<small> g</small></>}</dd>
           </div>
         ))}
       </dl>
+      <ExtraNutrients n={n} />
     </div>
   );
 }

@@ -33,7 +33,7 @@ def get_food(food_id: str) -> dict:
 
 
 PUBLIC_FIELDS = ("id", "name", "cuisine", "category", "per100g", "servings", "aliases", "source", "verified",
-                 "source_id", "source_url", "source_note", "servings_source")
+                 "source_type", "source_id", "source_url", "source_note", "servings_source")
 
 
 def public_food(f: dict) -> dict:
@@ -75,14 +75,16 @@ async def search_foods(q: str = Query("", max_length=60), limit: int = Query(20,
 
 @router.get("/meta")
 async def foods_meta():
-    """How much of the nutrition data is verified against a database."""
+    """Where the nutrition values come from."""
     foods = catalogue()
     ver = [f for f in foods if f.get("verified")]
+    servings = [s for f in foods for s in f["servings"] if s["label"] != "gram"]
     return {"total": len(foods), "verified": len(ver),
             "indian_total": sum(f["cuisine"] == "indian" for f in foods),
             "indian_verified": sum(f["cuisine"] == "indian" for f in ver),
             "verified_source": "USDA FoodData Central (FNDDS 2021-2023, SR Legacy)",
-            "servings_verified": False}
+            "from_recipe": sum(f["source_type"] == "recipe" for f in foods),
+            "servings_total": len(servings), "servings_verified": sum(s.get("source") == "usda" for s in servings)}
 
 
 @router.get("/{food_id}")

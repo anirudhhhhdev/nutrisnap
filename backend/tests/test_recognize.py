@@ -199,3 +199,18 @@ def test_selfcheck_refuses_a_model_that_computes_different_embeddings(tmp_path):
     (tmp_path / "selfcheck.json").write_text(json.dumps(ref))
     with pytest.raises(RuntimeError, match="self-check failed"):
         FoodRecognizer(s.model_dir, catalogue(), tmp_path)
+
+
+# --- A8: recognition is rate limited ---------------------------------------------------------------
+@needs_model
+def test_recognize_rate_limited_per_user(client, new_user, monkeypatch):
+    from app import ratelimit
+    from app.config import get_settings
+    monkeypatch.setattr(get_settings(), "recognize_per_hour_user", 2)
+    ratelimit.reset()
+    bad = b"not an image"
+    for _ in range(2):
+        assert upload(client, new_user, data=bad, ctype="image/jpeg").status_code == 415
+    r = upload(client, new_user, data=bad, ctype="image/jpeg")
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) > 0
+    assert r.json()["code"] == "rate_limited"

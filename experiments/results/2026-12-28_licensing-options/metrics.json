@@ -1,0 +1,562 @@
+{
+  "measured_at": "2026-12-28T09:24:34+00:00",
+  "shipped_run": "2026-11-26_main-int8rr",
+  "licensed_photos": {
+    "train": 734,
+    "val": 248,
+    "test": 516,
+    "dishes_in_train": 68,
+    "dropped_near_duplicates": 0
+  },
+  "chosen_on_val": {
+    "licensed_probe": {
+      "C": 100,
+      "weight": 1
+    },
+    "licensed_tip": {
+      "alpha": 5,
+      "beta": 0.5
+    },
+    "both_probe": {
+      "C": 30,
+      "weight": 3
+    }
+  },
+  "results": {
+    "shipped": {
+      "licensed_val": {
+        "n": 248,
+        "top1": 0.5847,
+        "hidden_top1": null,
+        "top5": 0.8831,
+        "macro_top1": 0.5344,
+        "ece": 0.0555,
+        "top1_vs_shipped": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 0.8
+          },
+          "kathi-roll -> shawarma": {
+            "n": 5,
+            "share": 0.2,
+            "top1": 0.8
+          }
+        }
+      },
+      "licensed_test": {
+        "n": 516,
+        "top1": 0.5775,
+        "hidden_top1": null,
+        "top5": 0.8566,
+        "macro_top1": 0.5689,
+        "ece": 0.0484,
+        "top1_vs_shipped": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 12,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "kathi-roll -> shawarma": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "naan -> aloo-paratha": {
+            "n": 6,
+            "share": 0.167,
+            "top1": 0.167
+          }
+        }
+      },
+      "old_test": {
+        "n": 2461,
+        "top1": 0.7802,
+        "hidden_top1": null,
+        "top5": 0.9573,
+        "macro_top1": 0.7824,
+        "ece": 0.0518,
+        "top1_vs_shipped": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 34,
+            "share": 0.0,
+            "top1": 0.794
+          },
+          "kathi-roll -> shawarma": {
+            "n": 68,
+            "share": 0.294,
+            "top1": 0.5
+          },
+          "naan -> aloo-paratha": {
+            "n": 71,
+            "share": 0.014,
+            "top1": 0.732
+          }
+        }
+      },
+      "commons_79": {
+        "n": 79,
+        "top1": 0.8608,
+        "hidden_top1": null,
+        "top5": 0.9873,
+        "macro_top1": 0.8625,
+        "ece": 0.1629,
+        "top1_vs_shipped": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.75
+          }
+        }
+      }
+    },
+    "zero_shot": {
+      "licensed_val": {
+        "n": 248,
+        "top1": 0.5887,
+        "hidden_top1": 0.583,
+        "top5": 0.879,
+        "macro_top1": 0.5377,
+        "ece": 0.0501,
+        "top1_vs_shipped": [
+          0.004,
+          -0.0161,
+          0.0242
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 1.0
+          },
+          "kathi-roll -> shawarma": {
+            "n": 5,
+            "share": 0.2,
+            "top1": 0.8
+          }
+        }
+      },
+      "licensed_test": {
+        "n": 516,
+        "top1": 0.5717,
+        "hidden_top1": 0.5644,
+        "top5": 0.8624,
+        "macro_top1": 0.5576,
+        "ece": 0.0392,
+        "top1_vs_shipped": [
+          -0.0058,
+          -0.0213,
+          0.0078
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 12,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "kathi-roll -> shawarma": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "naan -> aloo-paratha": {
+            "n": 6,
+            "share": 0.167,
+            "top1": 0.167
+          }
+        }
+      },
+      "old_test": {
+        "n": 2461,
+        "top1": 0.7737,
+        "hidden_top1": 0.7703,
+        "top5": 0.9334,
+        "macro_top1": 0.776,
+        "ece": 0.0874,
+        "top1_vs_shipped": [
+          -0.0065,
+          -0.0126,
+          -0.0004
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 34,
+            "share": 0.0,
+            "top1": 0.794
+          },
+          "kathi-roll -> shawarma": {
+            "n": 68,
+            "share": 0.279,
+            "top1": 0.426
+          },
+          "naan -> aloo-paratha": {
+            "n": 71,
+            "share": 0.014,
+            "top1": 0.746
+          }
+        }
+      },
+      "commons_79": {
+        "n": 79,
+        "top1": 0.8481,
+        "hidden_top1": 0.8533,
+        "top5": 0.9873,
+        "macro_top1": 0.85,
+        "ece": 0.1954,
+        "top1_vs_shipped": [
+          -0.0127,
+          -0.038,
+          0.0
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.75
+          }
+        }
+      }
+    },
+    "licensed_probe": {
+      "licensed_val": {
+        "n": 248,
+        "top1": 0.6452,
+        "hidden_top1": 0.5787,
+        "top5": 0.879,
+        "macro_top1": 0.5905,
+        "ece": 0.0772,
+        "top1_vs_shipped": [
+          0.0605,
+          0.0242,
+          0.1008
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 1.0
+          },
+          "kathi-roll -> shawarma": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 0.8
+          }
+        }
+      },
+      "licensed_test": {
+        "n": 516,
+        "top1": 0.6124,
+        "hidden_top1": 0.5603,
+        "top5": 0.874,
+        "macro_top1": 0.6121,
+        "ece": 0.0503,
+        "top1_vs_shipped": [
+          0.0349,
+          0.0078,
+          0.062
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 12,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "kathi-roll -> shawarma": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "naan -> aloo-paratha": {
+            "n": 6,
+            "share": 0.0,
+            "top1": 0.167
+          }
+        }
+      },
+      "old_test": {
+        "n": 2461,
+        "top1": 0.781,
+        "hidden_top1": 0.7614,
+        "top5": 0.9362,
+        "macro_top1": 0.7828,
+        "ece": 0.1029,
+        "top1_vs_shipped": [
+          0.0008,
+          -0.0098,
+          0.0114
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 34,
+            "share": 0.0,
+            "top1": 0.706
+          },
+          "kathi-roll -> shawarma": {
+            "n": 68,
+            "share": 0.015,
+            "top1": 0.632
+          },
+          "naan -> aloo-paratha": {
+            "n": 71,
+            "share": 0.056,
+            "top1": 0.732
+          }
+        }
+      },
+      "commons_79": {
+        "n": 79,
+        "top1": 0.8608,
+        "hidden_top1": 0.84,
+        "top5": 0.9873,
+        "macro_top1": 0.8625,
+        "ece": 0.2138,
+        "top1_vs_shipped": [
+          0.0,
+          -0.0506,
+          0.0506
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.75
+          }
+        }
+      }
+    },
+    "licensed_tip": {
+      "licensed_val": {
+        "n": 248,
+        "top1": 0.6089,
+        "hidden_top1": 0.5787,
+        "top5": 0.8831,
+        "macro_top1": 0.5563,
+        "ece": 0.0451,
+        "top1_vs_shipped": [
+          0.0242,
+          -0.004,
+          0.0525
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 1.0
+          },
+          "kathi-roll -> shawarma": {
+            "n": 5,
+            "share": 0.2,
+            "top1": 0.8
+          }
+        }
+      },
+      "licensed_test": {
+        "n": 516,
+        "top1": 0.593,
+        "hidden_top1": 0.5583,
+        "top5": 0.8682,
+        "macro_top1": 0.5761,
+        "ece": 0.05,
+        "top1_vs_shipped": [
+          0.0155,
+          -0.0019,
+          0.0329
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 12,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "kathi-roll -> shawarma": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.5
+          },
+          "naan -> aloo-paratha": {
+            "n": 6,
+            "share": 0.167,
+            "top1": 0.167
+          }
+        }
+      },
+      "old_test": {
+        "n": 2461,
+        "top1": 0.781,
+        "hidden_top1": 0.756,
+        "top5": 0.937,
+        "macro_top1": 0.784,
+        "ece": 0.0829,
+        "top1_vs_shipped": [
+          0.0008,
+          -0.0069,
+          0.0085
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 34,
+            "share": 0.0,
+            "top1": 0.794
+          },
+          "kathi-roll -> shawarma": {
+            "n": 68,
+            "share": 0.309,
+            "top1": 0.368
+          },
+          "naan -> aloo-paratha": {
+            "n": 71,
+            "share": 0.014,
+            "top1": 0.746
+          }
+        }
+      },
+      "commons_79": {
+        "n": 79,
+        "top1": 0.8481,
+        "hidden_top1": 0.84,
+        "top5": 0.9873,
+        "macro_top1": 0.85,
+        "ece": 0.1728,
+        "top1_vs_shipped": [
+          -0.0127,
+          -0.0506,
+          0.0253
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.75
+          }
+        }
+      }
+    },
+    "both_probe": {
+      "licensed_val": {
+        "n": 248,
+        "top1": 0.6573,
+        "hidden_top1": 0.5745,
+        "top5": 0.8347,
+        "macro_top1": 0.6044,
+        "ece": 0.1828,
+        "top1_vs_shipped": [
+          0.0726,
+          0.0282,
+          0.121
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 1.0
+          },
+          "kathi-roll -> shawarma": {
+            "n": 5,
+            "share": 0.0,
+            "top1": 0.6
+          }
+        }
+      },
+      "licensed_test": {
+        "n": 516,
+        "top1": 0.6318,
+        "hidden_top1": 0.5562,
+        "top5": 0.8062,
+        "macro_top1": 0.6127,
+        "ece": 0.1694,
+        "top1_vs_shipped": [
+          0.0543,
+          0.0213,
+          0.0853
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 12,
+            "share": 0.083,
+            "top1": 0.667
+          },
+          "kathi-roll -> shawarma": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 0.75
+          },
+          "naan -> aloo-paratha": {
+            "n": 6,
+            "share": 0.0,
+            "top1": 0.167
+          }
+        }
+      },
+      "old_test": {
+        "n": 2461,
+        "top1": 0.8643,
+        "hidden_top1": 0.7556,
+        "top5": 0.959,
+        "macro_top1": 0.8618,
+        "ece": 0.2784,
+        "top1_vs_shipped": [
+          0.0841,
+          0.0727,
+          0.0963
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 34,
+            "share": 0.0,
+            "top1": 0.824
+          },
+          "kathi-roll -> shawarma": {
+            "n": 68,
+            "share": 0.0,
+            "top1": 0.882
+          },
+          "naan -> aloo-paratha": {
+            "n": 71,
+            "share": 0.0,
+            "top1": 0.986
+          }
+        }
+      },
+      "commons_79": {
+        "n": 79,
+        "top1": 0.8987,
+        "hidden_top1": 0.8267,
+        "top5": 0.9747,
+        "macro_top1": 0.9,
+        "ece": 0.3705,
+        "top1_vs_shipped": [
+          0.038,
+          -0.0127,
+          0.1013
+        ],
+        "confusions": {
+          "masala-dosa -> aloo-paratha": {
+            "n": 4,
+            "share": 0.0,
+            "top1": 1.0
+          }
+        }
+      }
+    }
+  }
+}

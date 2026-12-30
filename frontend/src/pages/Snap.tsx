@@ -1,22 +1,26 @@
-import { AlertTriangle, Camera, Check, HelpCircle, ImageUp, Info, RotateCcw, Sparkles, Video } from "lucide-react";
+import { AlertTriangle, Camera, Check, Crop, HelpCircle, ImageUp, Info, RotateCcw, Sparkles, Video } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import CustomFoodForm from "../components/CustomFoodForm";
 import FoodSearch from "../components/FoodSearch";
 import NutritionSource from "../components/NutritionSource";
 import { useToast } from "../components/Toast";
 import { KcalRing, NutrientReadout } from "../components/Macros";
-import PortionControl, { defaultQty } from "../components/PortionControl";
+import PortionControl from "../components/PortionControl";
+import RegionPicker from "../components/RegionPicker";
 import Webcam from "../components/Webcam";
-import { api, ApiError } from "../lib/api";
+import { api, ApiError, upload } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { dayLabel, today } from "../lib/dates";
-import { MEAL_TYPES, gramsFor, kcal, mealTypeForHour, nutrientsFor } from "../lib/nutrition";
+import { prepareImage, type Box } from "../lib/image";
+import { MEAL_TYPES, gramsFor, kcal, kcalRange, mealTypeForHour, nutrientsFor, type Portion } from "../lib/nutrition";
+import { defaultPortion } from "../lib/portion";
 import { QUALITY_TEXT, describeResult, pct } from "../lib/recognition";
-import type { DayLog, Food, Meal, MealType, ProfileResp, Recognition } from "../lib/types";
+import type { DayLog, Food, Meal, MealType, ProfileResp, Recognition, Usual } from "../lib/types";
 
 type Phase = "idle" | "analysing" | "ready" | "error";
 const MAX_MB = 8;
-
+const STAGES = ["Uploading", "Recognising", "Done"];
 
 export default function Snap() {
   const { user } = useAuth();
@@ -30,8 +34,13 @@ export default function Snap() {
   const [preview, setPreview] = useState<string | null>(null);
   const [rec, setRec] = useState<Recognition | null>(null);
   const [food, setFood] = useState<Food | null>(null);
-  const [serving, setServing] = useState("");
-  const [qty, setQty] = useState(1);
+  const [portion, setPortion] = useState<Portion>({ serving: "", qty: 1, size: "medium" });
+  const [usual, setUsual] = useState<Usual | null>(null);
+  const [stage, setStage] = useState(0);
+  const [creating, setCreating] = useState<string | null>(null);
+  // the whole photo stays here while the user logs several dishes from it
+  const [source, setSource] = useState<{ file: File; url: string; hints: Recognition["also_detected"] } | null>(null);
+  const [picking, setPicking] = useState(false);
   const [mealType, setMealType] = useState<MealType>(presetMeal ?? mealTypeForHour(new Date().getHours()));
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<Meal | null>(null);
@@ -53,37 +62,52 @@ export default function Snap() {
   }, [loadDay]);
 
   const chooseFood = (f: Food) => {
-    setFood(f);
-    const first = f.servings[0].label;
-    setServing(first);
-    setQty(defaultQty(first));
+    setFood(f); setCreating(null);
+    setPortion(defaultPortion(f));
+    setUsual(null);
+    api<{ usual: Usual | null }>(`/api/meals/usual?food_id=${encodeURIComponent(f.id)}`)
+      .then((r) => { if (r.usual && f.servings.some((s) => s.label === r.usual!.serving_label)) setUsual(r.usual); })
+      .catch(() => undefined);
   };
 
+  const dropPreview = () => { if (preview && preview !== source?.url) URL.revokeObjectURL(preview); };
   const reset = () => {
-    setPhase("idle"); setRec(null); setFood(null); setError(null); setSaved(null);
-    if (preview) URL.revokeObjectURL(preview);
-    setPreview(null); setManual(false);
+    setPhase("idle"); setRec(null); setFood(null); setError(null); setSaved(null); setPicking(false); setCreating(null);
+    dropPreview();
+    if (source) URL.revokeObjectURL(source.url);
+    setSource(null); setPreview(null); setManual(false);
     if (params.has("manual")) { params.delete("manual"); setParams(params, { replace: true }); }
   };
 
-  const analyse = async (file: File) => {
-    setWebcam(false); setSaved(null); setManual(false); setError(null);
-    if (!file.type.startsWith("image/")) { setPhase("error"); setError("That isn't an image. Pick a JPEG, PNG or WebP photo."); return; }
-    if (file.size > MAX_MB * 1024 * 1024) { setPhase("error"); setError(`That photo is over ${MAX_MB} MB. Try a smaller one.`); return; }
-    if (preview) URL.revokeObjectURL(preview);
-    setPreview(URL.createObjectURL(file));
-    setPhase("analysing"); setRec(null); setFood(null);
-    const fd = new FormData();
-    fd.append("image", file);
+  /** Recognise a new photo, or one part (box) of the current photo. */
+  const analyse = async (file: File, box?: Box) => {
+    setWebcam(false); setSaved(null); setManual(false); setError(null); setPicking(false); setCreating(null);
+    if (file.type && !file.type.startsWith("image/")) { setPhase("error"); setError("That isn't an image. Pick a JPEG, PNG or WebP photo."); return; }
+    dropPreview();
+    let whole = source;
+    if (!box) {
+      if (source) URL.revokeObjectURL(source.url);
+      whole = { file, url: URL.createObjectURL(file), hints: [] };
+      setSource(whole);
+      setPreview(whole.url);
+    }
+    setPhase("analysing"); setStage(0); setRec(null); setFood(null);
     try {
-      const r = await api<Recognition>(`/api/recognize?hour=${new Date().getHours()}`, { method: "POST", body: fd });
+      const small = await prepareImage(file, box);
+      if (box) setPreview(URL.createObjectURL(small));
+      if (small.size > MAX_MB * 1024 * 1024) throw new ApiError(413, `That photo is over ${MAX_MB} MB. Try a smaller one.`);
+      const fd = new FormData();
+      fd.append("image", small);
+      const r = await upload<Recognition>(`/api/recognize?hour=${new Date().getHours()}${box ? "&multi=false" : ""}`, fd, () => setStage(1));
+      setStage(2);
       setRec(r);
+      if (!box) setSource({ ...whole!, hints: r.also_detected });
       if (describeResult(r).preselect) chooseFood(r.candidates[0].food);
-      if (!presetMeal) setMealType(r.suggested_meal_type);
+      if (!presetMeal && !box) setMealType(r.suggested_meal_type); // several dishes from one photo are one meal
       setPhase("ready");
     } catch (e) {
       setPhase("error");
-      setError(e instanceof ApiError ? e.message : "Couldn't reach the server. Check your connection and try again.");
+      setError(e instanceof ApiError || (box && e instanceof Error && e.message !== "network") ? (e as Error).message : "Couldn't reach the server. Check your connection and try again.");
     }
   };
 
@@ -93,7 +117,7 @@ export default function Snap() {
     try {
       const m = await api<Meal>("/api/meals", {
         method: "POST",
-        json: { food_id: food.id, date, meal_type: mealType, serving_label: serving, quantity: qty, photo_id: rec?.photo_id ?? null },
+        json: { food_id: food.id, date, meal_type: mealType, serving_label: portion.serving, quantity: portion.qty, size: portion.size, photo_id: rec?.photo_id ?? null },
       });
       setSaved(m);
       toast(`Logged ${m.food_name} · ${kcal(m.nutrients.kcal)} kcal`);
@@ -105,8 +129,8 @@ export default function Snap() {
     }
   };
 
-  const grams = food ? gramsFor(food, serving, qty) : 0;
-  const n = food ? nutrientsFor(food, grams) : null;
+  const grams = food ? gramsFor(food, portion) : null;
+  const n = food ? nutrientsFor(food, portion) : null;
   const top = rec?.candidates[0];
   const pickedIsTop = food && top && food.id === top.food.id;
   const state = rec ? describeResult(rec) : null;
@@ -158,7 +182,7 @@ export default function Snap() {
             </svg>
           </div>
           <h2>Snap your meal</h2>
-          <p className="muted">We’ll guess the dish, you pick the portion. Works best with one dish, shot from above in good light.</p>
+          <p className="muted"><strong>Photo → dish. You choose the amount.</strong> Works best with one dish, shot from above in good light.</p>
           <div className="dz-actions">
             <button className="btn btn-primary btn-lg only-touch" onClick={() => cameraInput.current?.click()}>
               <Camera aria-hidden="true" /> Take photo
@@ -184,14 +208,28 @@ export default function Snap() {
         <div className={`workbench ${manual && !preview ? "no-photo" : ""}`}>
           {preview && (
             <section className="photo-panel" aria-label="Your photo">
-              <div className="photo-frame">
-                <img src={preview} alt="Your meal" />
-                {phase === "analysing" && (
-                  <div className="scan"><span className="spinner" /> Looking at your plate…</div>
-                )}
-              </div>
+              {picking && source ? (
+                <RegionPicker src={source.url} onCancel={() => setPicking(false)} onPick={(b) => analyse(source.file, b)}
+                  suggestions={source.hints.filter((h) => h.box).map((h) => ({ name: h.food.name, box: h.box! }))} />
+              ) : (
+                <div className="photo-frame">
+                  <img src={preview} alt="Your meal" />
+                </div>
+              )}
+              {phase === "analysing" && (
+                <ol className="stages" aria-label="Progress" aria-live="polite">
+                  {STAGES.map((label, i) => (
+                    <li key={label} className={i < stage ? "done" : i === stage ? "now" : ""} aria-current={i === stage ? "step" : undefined}>
+                      {i === stage ? <span className="spinner" aria-hidden="true" /> : i < stage ? <Check aria-hidden="true" /> : null}{label}
+                    </li>
+                  ))}
+                </ol>
+              )}
               <div className="photo-actions">
                 <button className="btn btn-sm" onClick={reset}><RotateCcw aria-hidden="true" /> New photo</button>
+                {source && (phase === "ready" || phase === "error") && !picking && (
+                  <button className="btn btn-sm" onClick={() => setPicking(true)}><Crop aria-hidden="true" /> Add another item from this photo</button>
+                )}
                 {rec && <span className="xs faint num">Analysed in {rec.timing_ms} ms · <Link to="/model">CLIP ViT-B/32{rec.probe_used ? " + probe" : ""}</Link></span>}
               </div>
             </section>
@@ -232,7 +270,7 @@ export default function Snap() {
                       {rec?.personalized && pickedIsTop && <span className="tag"><Sparkles aria-hidden="true" /> learned from your fixes</span>}
                     </p>
                     <h2 className="guess-name" data-testid="picked-food">{food.name}</h2>
-                    <p className="small muted">{food.cuisine === "indian" ? "Indian" : "International"} · {food.category.replace("-", " ")} · {kcal(food.per100g.kcal)} kcal per 100 g</p>
+                    <p className="small muted">{food.custom ? "Your own food" : `${food.cuisine === "indian" ? "Indian" : "International"} · ${food.category.replace("-", " ")} · ${kcal(food.per100g!.kcal)} kcal per 100 g`}</p>
                   </div>
                 ) : rec ? (
                   <div className="guess"><h2 data-testid="picked-food">Pick the dish</h2><p className="small muted">Tap one of the matches or search below. Nothing is logged until you choose.</p></div>
@@ -258,7 +296,7 @@ export default function Snap() {
                     </div>
                     {rec.also_detected.length > 0 && (
                       <p className="xs muted multi">
-                        Parts of the photo also look like {rec.also_detected.map((a) => a.food.name).join(", ")}. Log them as separate items after saving this one.
+                        Parts of the photo also look like {rec.also_detected.map((a) => a.food.name).join(", ")}. After logging this one, use “Add another item from this photo”.
                       </p>
                     )}
                   </div>
@@ -266,17 +304,17 @@ export default function Snap() {
 
                 <div className="field">
                   <span>{rec ? "None of these? Search" : "Food"}</span>
-                  <FoodSearch onPick={chooseFood} autoFocus={manual && !food} />
+                  <FoodSearch onPick={chooseFood} autoFocus={manual && !food} onCreate={setCreating} />
                 </div>
+                {creating !== null && <CustomFoodForm key={creating} name={creating} onSaved={chooseFood} onCancel={() => setCreating(null)} />}
 
                 {food && n && (
                   <>
-                    <PortionControl food={food} servingLabel={serving} quantity={qty}
-                      onChange={(s, q) => { setServing(s); setQty(q); }} />
-                    <NutrientReadout n={n} estimated={!food.verified} />
+                    <PortionControl food={food} portion={portion} onChange={setPortion} usual={usual} />
+                    <NutrientReadout n={n} estimated={!food.verified && !food.custom} range={kcalRange(food, portion)} />
                     <div className="source-row">
                       <NutritionSource food={food} />
-                      <span className="xs faint">{grams} g · serving weights are estimates</span>
+                      {!food.custom && <span className="xs muted">{grams} g{portion.serving !== "gram" && " · serving weights are estimates, so we show a range of ±25%"}</span>}
                     </div>
 
                     <div className="field">
@@ -297,6 +335,7 @@ export default function Snap() {
                         </div>
                         <div className="saved-actions">
                           <Link className="btn btn-sm" to={date === today() ? "/diary" : `/diary?date=${date}`}>View diary</Link>
+                          {source && <button className="btn btn-sm" onClick={() => setPicking(true)}>Add another item</button>}
                           <button className="btn btn-sm btn-primary" onClick={reset}>Snap another</button>
                         </div>
                       </div>

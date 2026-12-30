@@ -1,0 +1,23 @@
+{
+  "measured_at": "2026-12-27T11:06:13+00:00",
+  "app_model": "2026-11-26_main-int8rr",
+  "photos": 51,
+  "dishes": 130,
+  "share_of_dishes_found": {
+    "top1": 0.0538,
+    "top5": 0.1923,
+    "app": 0.2462,
+    "crops_top5": 0.3231,
+    "grid_top5": 0.4231
+  },
+  "app_list_length_mean": 5.82,
+  "also_detected": {
+    "shown": 42,
+    "on_the_plate": 14
+  },
+  "marked": {
+    "dishes": 108,
+    "top1": 0.5278,
+    "top5": 0.8519
+  }
+}

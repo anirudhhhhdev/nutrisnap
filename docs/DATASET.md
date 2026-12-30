@@ -7,6 +7,18 @@ licences and download commands are in [data/README.md](../data/README.md). All n
 measured on the same snapshot as the committed experiments: the row-id hashes `7d1fdca089516c59`
 (Food-101) and `56d709d246578e58` (Indian Food Images) match.
 
+**Since 28 December 2026 the app's model is trained only on section 0.** Sections 1 to 6 describe the research sets, which are now used only
+for testing.
+
+## 0. Openly licensed photos (the training set)
+
+- **Source:** Wikimedia Commons, about 500 px wide. Only CC0, public domain, CC BY and CC BY-SA photos. Title, author, licence and page of each photo are in
+  [`manifest.json`](../backend/ml/licensed/manifest.json); the photos themselves are not committed.
+- **Checked by eye** before any model saw them. 783 photos are listed in [`rejected.json`](../backend/ml/licensed/rejected.json): the dish was not visible, not the main thing, raw or packaged.
+- **Used:** 734 train, 248 val and 516 test photos of about 70 dishes, plus 314 non-food photos and 51 thali photos. Near-duplicates of test photos are kept out of training.
+- **Weak points:** uneven (some dishes have fewer than ten photos, spaghetti has none), and photographers on Commons are not typical users.
+- **Reproduce:** `python -m ml.licensed.collect fetch`.
+
 ## 1. Motivation
 
 NutriSnap needs to recognise everyday dishes, Indian home food first. There was no large, clearly

@@ -4,6 +4,8 @@ import { Link } from "react-router-dom";
 import { Wordmark } from "../components/Logo";
 import { ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "../lib/demo";
+import { passwordProblem } from "../lib/password";
 
 export default function Auth({ mode }: { mode: "login" | "register" }) {
   const { login, register } = useAuth();
@@ -13,8 +15,11 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const pwProblem = mode === "register" && password ? passwordProblem(password) : null;
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === "register" && passwordProblem(password)) { setError(passwordProblem(password)); return; }
     setBusy(true); setError(null);
     try {
       // PublicOnly (App.tsx) redirects once the user is set: to Snap, or to Profile for new accounts
@@ -42,7 +47,7 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
       </div>
       <main className="auth-main">
         <form className="auth-form" onSubmit={submit}>
-          <div className="auth-brand"><Wordmark /></div>
+          <Link to="/" className="home-link" aria-label="NutriSnap home"><Wordmark /></Link>
           <h1>{mode === "login" ? "Sign in" : "Create your account"}</h1>
           <p className="muted">Log meals from a photo and see calories and macros against your own target.</p>
           {mode === "register" && (
@@ -54,8 +59,12 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
             <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" name="email" />
           </label>
           <label className="field"><span>Password</span>
-            <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6}
+            <input className="input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required
+              minLength={mode === "register" ? 8 : undefined} aria-describedby={mode === "register" ? "pw-help" : undefined}
               autoComplete={mode === "login" ? "current-password" : "new-password"} name="password" />
+            {mode === "register" && (
+              <small id="pw-help" className={pwProblem ? "xs field-err" : "xs muted"}>{pwProblem ?? "8 or more characters."}</small>
+            )}
           </label>
           {error && <div className="alert alert-error" role="alert"><AlertTriangle aria-hidden="true" />{error}</div>}
           <button className="btn btn-primary btn-lg btn-block" disabled={busy} type="submit">
@@ -64,13 +73,14 @@ export default function Auth({ mode }: { mode: "login" | "register" }) {
           {mode === "login" ? (
             <p className="small muted">
               New here? <Link to="/register">Create an account</Link> ·{" "}
-              <button type="button" className="linklike" onClick={() => { setEmail("demo@nutrisnap.app"); setPassword("demo1234"); }}>
+              <button type="button" className="linklike" onClick={() => { setEmail(DEMO_EMAIL); setPassword(DEMO_PASSWORD); }}>
                 Use demo account
               </button>
             </p>
           ) : (
             <p className="small muted">Already have an account? <Link to="/login">Sign in</Link></p>
           )}
+          <p className="xs muted"><Link to="/privacy">Privacy: what we store and for how long</Link></p>
         </form>
       </main>
     </div>

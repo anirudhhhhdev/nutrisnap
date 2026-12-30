@@ -1,0 +1,8 @@
+# Tests, lint and e2e. Lock: requirements-dev.txt
+-c requirements-ml.txt
+-r requirements-ml.in
+pytest
+pytest-asyncio
+httpx
+playwright
+ruff
