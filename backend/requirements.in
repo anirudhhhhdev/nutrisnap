@@ -18,4 +18,4 @@ pillow
 onnxruntime==1.32.0
 onnx==1.24.0        # needed by scripts.download_models to quantise the vision model
 # tokenizers 1.0 removed Tokenizer.encode (found 2026-12-19: 9 model tests failed).
-tokenizers>=0.15,<1
+tokenizers>=1.0.1,<2

@@ -51,7 +51,7 @@ email-validator==2.4.0
     # via
     #   -c requirements.txt
     #   pydantic
-fastapi==0.168.3
+fastapi==0.169.0
     # via
     #   -c requirements.txt
     #   -r requirements.in
@@ -156,7 +156,7 @@ protobuf==7.37.1
     #   -c requirements.txt
     #   onnx
     #   onnxruntime
-pyarrow==26.0.1
+pyarrow==27.0.0
     # via -r requirements-ml.in
 pydantic==2.14.4
     # via
@@ -212,7 +212,7 @@ starlette==1.11.2
     #   fastapi
 threadpoolctl==3.8.0
     # via scikit-learn
-tokenizers==0.23.3
+tokenizers==1.0.1
     # via
     #   -c requirements.txt
     #   -r requirements.in
