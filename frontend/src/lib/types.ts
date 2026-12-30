@@ -1,7 +1,9 @@
 export type NutrientKey = "kcal" | "protein" | "carbs" | "fat" | "fibre";
-export type Nutrients = Record<NutrientKey, number>;
+/** Shown without a daily target. */
+export type ExtraKey = "sugar" | "satfat";
+export type Nutrients = Record<NutrientKey, number> & Partial<Record<ExtraKey, number>>;
 /** A value the user didn't give for their own food is null: unknown, never guessed. */
-export type MaybeNutrients = { kcal: number } & Record<Exclude<NutrientKey, "kcal">, number | null>;
+export type MaybeNutrients = { kcal: number } & Record<Exclude<NutrientKey, "kcal">, number | null> & Partial<Record<ExtraKey, number | null>>;
 export type Size = "small" | "medium" | "large";
 export type MealType = "breakfast" | "lunch" | "snacks" | "dinner";
 export type Serving = { label: string; grams: number | null };
@@ -93,6 +95,7 @@ export type DayLog = {
   date: string;
   groups: { meal_type: MealType; totals: Nutrients; items: Meal[] }[];
   totals: Nutrients;
+  not_known?: Partial<Record<NutrientKey | ExtraKey, number>>;
 };
 
 export type Profile = {

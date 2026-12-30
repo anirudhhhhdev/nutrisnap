@@ -3,7 +3,7 @@ import { useState } from "react";
 import { api, ApiError } from "../lib/api";
 import type { Food } from "../lib/types";
 
-const OPTIONAL = [["protein", "Protein"], ["carbs", "Carbs"], ["fat", "Fat"], ["fibre", "Fibre"]] as const;
+const OPTIONAL = [["protein", "Protein"], ["carbs", "Carbs"], ["fat", "Fat"], ["fibre", "Fibre"], ["sugar", "Sugar"], ["satfat", "Saturated fat"]] as const;
 
 /** A food that isn't in the list, with calories the user types in. Blank fields are saved as unknown. */
 export default function CustomFoodForm({ name: initial, onSaved, onCancel }: { name: string; onSaved: (f: Food) => void; onCancel: () => void }) {

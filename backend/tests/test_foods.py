@@ -1,6 +1,7 @@
 import json
 
 from app.config import get_settings
+from app.foods import catalogue
 from scripts.usda_verify import recipe_per100g
 
 
@@ -41,10 +42,12 @@ def test_every_food_has_a_source():
 
 
 def test_recipe_arithmetic():
-    records = {"1": {"per100g": {"kcal": 300, "protein": 20, "carbs": 60, "fat": 1}}, "2": {"per100g": {"kcal": 900, "fat": 100}}}
+    records = {"1": {"per100g": {"kcal": 300, "protein": 20, "carbs": 60, "fat": 1, "fibre": 20, "satfat": 0.2}},
+               "2": {"per100g": {"kcal": 900, "protein": 0, "carbs": 0, "fat": 100, "satfat": 10}}}
     got = recipe_per100g({"cooked_weight_g": 400, "ingredients_g": {"beans": 100, "oil": 10}},
                          {"beans": {"fdc_id": 1}, "oil": {"fdc_id": 2}}, records)
-    assert got == {"kcal": 97.5, "protein": 5.0, "carbs": 15.0, "fat": 2.8, "fibre": 0.0}
+    assert got == {"kcal": 97.5, "protein": 5.0, "carbs": 15.0, "fat": 2.8, "fibre": 5.0,
+                   "sugar": None, "satfat": 0.3}   # beans without a sugar value: not known. Oil has no carbs, so no fibre
 
 
 def test_search_prefix_alias_and_text(client):
@@ -76,3 +79,17 @@ def test_foods_meta(client):
     assert m["total"] >= 120 and 0 < m["verified"] < m["total"]
     assert m["indian_verified"] <= m["indian_total"] and m["verified"] + m["from_recipe"] == m["total"]
     assert 0 < m["servings_verified"] < m["servings_total"]
+
+
+def test_sugar_and_saturated_fat_fit_inside_carbs_and_fat():
+    for f in catalogue():
+        n = f["per100g"]
+        assert n["satfat"] is not None and n["satfat"] <= n["fat"] + 0.2, f["id"]
+        assert n["sugar"] is None or n["sugar"] <= n["carbs"] + 0.3, f["id"]   # milk: USDA measures 5.05 g sugar, 4.8 g carbs
+        assert f["source_type"] == "recipe" or None not in n.values(), f["id"]   # USDA has every value for its foods
+
+
+def test_paneer_has_no_more_carbohydrate_than_a_fresh_cheese_can():
+    """USDA's paneer record says 22.5 g per 100 g; milk has 4.8 g and most of it leaves with the whey."""
+    paneer = next(f for f in catalogue() if f["id"] == "paneer")
+    assert paneer["per100g"]["carbs"] < 5 and paneer["verified"] is False

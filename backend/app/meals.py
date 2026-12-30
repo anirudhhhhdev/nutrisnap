@@ -12,7 +12,7 @@ from .demo import is_demo, writer
 from .foods import by_id
 from .schemas import MealIn, MealPatch
 from .security import current_user
-from .services.nutrition import NUTRIENTS, SIZE_FACTOR, grams_for, portion_nutrients
+from .services.nutrition import ALL_NUTRIENTS, SIZE_FACTOR, grams_for, portion_nutrients
 
 router = APIRouter(prefix="/api/meals", tags=["meals"])
 MEAL_ORDER = ["breakfast", "lunch", "snacks", "dinner"]
@@ -105,15 +105,17 @@ async def meals_for_day(date: Date, user: dict = Depends(current_user)):
     db = get_db()
     d = date.isoformat()
     meals = await db.meals.find({"user_id": user["_id"], "date": d}).sort("created_at", 1).to_list(200)
-    group = {"_id": "$meal_type", **{k: {"$sum": f"$nutrients.{k}"} for k in NUTRIENTS}}
+    group = {"_id": "$meal_type", **{k: {"$sum": f"$nutrients.{k}"} for k in ALL_NUTRIENTS}}
     rows = await db.meals.aggregate([{"$match": {"user_id": user["_id"], "date": d}}, {"$group": group}]).to_list(10)
-    by_type = {r["_id"]: {k: round(r[k], 1) for k in NUTRIENTS} for r in rows}
-    totals = {k: round(sum(v[k] for v in by_type.values()), 1) for k in NUTRIENTS}
+    by_type = {r["_id"]: {k: round(r[k], 1) for k in ALL_NUTRIENTS} for r in rows}
+    totals = {k: round(sum(v[k] for v in by_type.values()), 1) for k in ALL_NUTRIENTS}
     return {
         "date": d,
-        "groups": [{"meal_type": t, "totals": by_type.get(t, {k: 0 for k in NUTRIENTS}),
+        "groups": [{"meal_type": t, "totals": by_type.get(t, {k: 0 for k in ALL_NUTRIENTS}),
                     "items": [meal_out(m) for m in meals if m["meal_type"] == t]} for t in MEAL_ORDER],
         "totals": totals,
+        # how many of the day's meals have no value for a nutrient, so a total is never shown as complete when it isn't
+        "not_known": {k: sum(m["nutrients"].get(k) is None for m in meals) for k in ALL_NUTRIENTS},
     }
 
 

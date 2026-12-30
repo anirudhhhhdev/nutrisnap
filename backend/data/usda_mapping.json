@@ -94,11 +94,6 @@
    "usda_description": "Palak Paneer",
    "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
   },
-  "paneer": {
-   "fdc_id": 2705740,
-   "usda_description": "Cheese, paneer",
-   "dataset": "FNDDS 2021-2023 (Survey, release 2024-10-31)"
-  },
   "chicken-curry": {
    "fdc_id": 2706437,
    "usda_description": "Chicken curry",

@@ -1,5 +1,24 @@
-import { MACROS, fmt, kcal } from "../lib/nutrition";
-import type { MaybeNutrients, Nutrients } from "../lib/types";
+import { EXTRAS, MACROS, fmt, kcal } from "../lib/nutrition";
+import type { DayLog, MaybeNutrients, Nutrients } from "../lib/types";
+
+/** Sugar and saturated fat. A value nobody knows is a dash, and a day's total says how many meals it misses. */
+export function ExtraNutrients({ n, notKnown }: { n: Partial<MaybeNutrients>; notKnown?: DayLog["not_known"] }) {
+  return (
+    <dl className="extras small">
+      {EXTRAS.map((e) => {
+        const v = n[e.key] ?? null;
+        const missing = notKnown?.[e.key] ?? 0;
+        return (
+          <div key={e.key} data-testid={`extra-${e.key}`}>
+            <dt>{e.label}</dt>
+            <dd className="num">{v === null ? <span title="Not known">–</span> : `${fmt(v)} g`}</dd>
+            {missing > 0 && <dd className="xs muted">without {missing} {missing === 1 ? "meal" : "meals"} where it isn’t known</dd>}
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
 
 /** Compact readout for a single food/portion. */
 export function NutrientReadout({ n, estimated, range }: { n: MaybeNutrients; estimated?: boolean; range?: [number, number] | null }) {
@@ -14,10 +33,11 @@ export function NutrientReadout({ n, estimated, range }: { n: MaybeNutrients; es
         {MACROS.map((m) => (
           <div key={m.key} className={`rm rm-${m.key}`}>
             <dt>{m.label}</dt>
-            <dd className="num">{n[m.key] === null ? <span title="You didn’t enter this">–</span> : <>{fmt(n[m.key])}<small> g</small></>}</dd>
+            <dd className="num">{n[m.key] === null ? <span title="Not known">–</span> : <>{fmt(n[m.key])}<small> g</small></>}</dd>
           </div>
         ))}
       </dl>
+      <ExtraNutrients n={n} />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 {
  "foods": 189,
- "from_usda_record": 97,
- "from_recipe": 92,
+ "from_usda_record": 96,
+ "from_recipe": 93,
  "serving_weights": 260,
  "serving_weights_from_usda": 78,
  "old_estimates_vs_usda": {
-  "foods": 97,
+  "foods": 96,
   "median_relative_kcal_difference": 0.095,
   "largest_differences": [
    {
@@ -86,7 +86,7 @@
   ]
  },
  "old_estimates_vs_recipe": {
-  "foods": 91,
+  "foods": 92,
   "median_relative_kcal_difference": 0.12,
   "largest_differences": [
    {
@@ -165,5 +165,29 @@
     "new_kcal": 247.1
    }
   ]
+ },
+ "values_not_known": {
+  "kcal": [],
+  "protein": [],
+  "carbs": [],
+  "fat": [],
+  "fibre": [
+   "prawn-curry",
+   "misal-pav"
+  ],
+  "sugar": [
+   "bisi-bele-bath",
+   "dal-makhani",
+   "rasam",
+   "prawn-curry",
+   "uttapam",
+   "dhokla",
+   "pani-puri",
+   "misal-pav",
+   "dal-baati",
+   "sooji-halwa",
+   "caesar-salad"
+  ],
+  "satfat": []
  }
 }

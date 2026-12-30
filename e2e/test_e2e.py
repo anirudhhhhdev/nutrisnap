@@ -114,6 +114,8 @@ def test_full_journey():
         page.get_by_role("button", name="More").click()
         expect(page.get_by_test_id("qty")).to_have_value("2")
         expect(page.get_by_test_id("portion-kcal")).to_have_text("458")
+        expect(page.get_by_test_id("extra-sugar")).to_contain_text(" g")
+        expect(page.get_by_test_id("extra-satfat")).to_contain_text(" g")
         page.get_by_role("group", name="Meal").get_by_role("button", name="Dinner").click()
         page.get_by_test_id("save-meal").click()
         expect(page.get_by_test_id("saved")).to_contain_text("Logged Margherita Pizza")
@@ -223,6 +225,17 @@ def test_full_journey():
         gp.get_by_test_id("guest-input").set_input_files(str(FIXTURES / "dosa.jpg"))
         expect(gp.locator(".guest-list li")).to_have_count(5, timeout=30000)
         g.close()
+
+        # 7c. tablet, upright and sideways
+        for w, hgt in ((768, 1024), (1024, 768)):
+            t = browser.new_context(viewport={"width": w, "height": hgt}, has_touch=True)
+            tp = t.new_page()
+            login(tp, "demo@nutrisnap.app", "demo1234")
+            for path in ("/diary", "/trends", "/profile", "/model", "/"):
+                tp.goto(BASE + path)
+                tp.wait_for_load_state("networkidle")
+                fits(tp, f"{path} at {w}px")
+            t.close()
 
         # 8. mobile (375 px): snap result, diary, trends
         m = browser.new_context(viewport={"width": 375, "height": 812}, device_scale_factor=2, is_mobile=True, has_touch=True)

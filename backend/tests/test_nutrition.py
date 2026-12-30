@@ -31,7 +31,7 @@ def test_portions():
     with pytest.raises(ValueError):
         grams_for(FOOD, "1 plate", 1)
     n = nutrients_for(FOOD, 80)
-    assert n == {"kcal": 224.0, "protein": 7.2, "carbs": 40.0, "fat": 3.6, "fibre": 4.8}
+    assert n == {"kcal": 224.0, "protein": 7.2, "carbs": 40.0, "fat": 3.6, "fibre": 4.8, "sugar": None, "satfat": None}  # not known, not 0
 
 
 @pytest.mark.parametrize("hour,meal", [(7, "breakfast"), (13, "lunch"), (17, "snacks"), (21, "dinner"), (2, "dinner")])

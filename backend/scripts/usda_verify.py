@@ -9,10 +9,13 @@ Source: https://fdc.nal.usda.gov/download-datasets (public domain, U.S. Governme
 
 Every food gets one of two sources, recorded in `source_type`:
   * "usda": data/usda_mapping.json names a USDA record of the same food (matched by hand, by reading
-    the description). Energy, protein, carbohydrate, fat and fibre per 100 g are copied from it.
+    the description). Energy, protein, carbohydrate, fat, fibre, total
+    sugars and saturated fat per 100 g are copied from it.
   * "recipe": data/recipes.json lists raw ingredients and the cooked weight. Per 100 g = the sum of the
     ingredients' USDA values / cooked weight. The ingredient values are sourced, the recipe is a choice,
     so these foods stay `verified: false` and the app shows them as approximate.
+    When USDA has no value for an ingredient (for example the sugar in toor dal), the dish's value is
+    null, "not known", unless the ingredient could add at most 0.5 g per 100 g of the dish.
 The old hand-written estimate is kept in `estimate_per100g` so the difference stays visible. A serving
 weight is copied from the USDA portion table where the mapping names one (`"source": "usda"`);
 the other serving weights are estimates.
@@ -40,9 +43,13 @@ DATASETS = {
 }
 # FNDDS files use legacy nutrient numbers, SR Legacy uses FDC nutrient ids
 NUTRIENTS = {"1008": "kcal", "208": "kcal", "1003": "protein", "203": "protein", "1005": "carbs", "205": "carbs",
-             "1004": "fat", "204": "fat", "1079": "fibre", "291": "fibre"}
+             "1004": "fat", "204": "fat", "1079": "fibre", "291": "fibre", "2000": "sugar", "269": "sugar",
+             "1258": "satfat", "606": "satfat"}
+# sugar and fibre are part of the carbohydrate, saturated fat is part of the fat
+PART_OF = {"fibre": "carbs", "sugar": "carbs", "satfat": "fat"}
+NEGLIGIBLE_G = 0.5   # per 100 g of the finished dish
 RECIPE_SOURCE = "Calculated from a typical recipe using USDA values for each ingredient"
-KEYS = ("kcal", "protein", "carbs", "fat", "fibre")
+KEYS = ("kcal", "protein", "carbs", "fat", "fibre", "sugar", "satfat")
 
 
 def download(name: str) -> Path:
@@ -86,11 +93,16 @@ def portions(path: Path, wanted: set[str]) -> dict[str, dict[str, float]]:
 
 def recipe_per100g(recipe: dict, ingredients: dict, records: dict) -> dict:
     total = dict.fromkeys(KEYS, 0.0)
+    unknown = dict.fromkeys(KEYS, 0.0)   # the most that ingredients without a value could add
     for name, grams in recipe["ingredients_g"].items():
         values = records[str(ingredients[name]["fdc_id"])]["per100g"]
         for k in KEYS:
-            total[k] += grams * values.get(k, 0.0) / 100
-    return {k: round(v / recipe["cooked_weight_g"] * 100, 1) for k, v in total.items()}
+            if k in values:
+                total[k] += grams * values[k] / 100
+            else:
+                unknown[k] += grams * values[PART_OF[k]] / 100
+    per100 = 100 / recipe["cooked_weight_g"]
+    return {k: None if unknown[k] * per100 > NEGLIGIBLE_G else round(v * per100, 1) for k, v in total.items()}
 
 
 def main() -> int:
@@ -121,7 +133,7 @@ def main() -> int:
         if m:
             p = records[str(m["fdc_id"])]["per100g"]
             food.update({
-                "per100g": {k: round(p.get(k, 0.0), 1) for k in KEYS}, "verified": True, "source_type": "usda",
+                "per100g": {k: round(p[k], 1) if k in p else None for k in KEYS}, "verified": True, "source_type": "usda",
                 "source": f"USDA FoodData Central - {m['dataset']}: \"{m['usda_description']}\"",
                 "source_id": f"fdc:{m['fdc_id']}",
                 "source_url": f"https://fdc.nal.usda.gov/food-details/{m['fdc_id']}/nutrients",
@@ -135,7 +147,7 @@ def main() -> int:
                 "per100g": recipe_per100g(r, book["ingredients"], records),
                 "verified": False, "source_type": "recipe", "source": RECIPE_SOURCE,
                 "source_id": f"recipe:{fid}", "source_url": None,
-                "source_note": f"{parts} (raw) → {r['cooked_weight_g']} g cooked",
+                "source_note": r.get("note") or f"{parts} (raw) → {r['cooked_weight_g']} g cooked",
             })
         else:
             print(f"no source for {fid}: add it to usda_mapping.json or recipes.json")
@@ -164,6 +176,7 @@ def main() -> int:
         report[f"old_estimates_vs_{kind}"] = {
             "foods": len(rows), "median_relative_kcal_difference": round(rel[len(rel) // 2], 3),
             "largest_differences": [{"food": f, "old_kcal": o, "new_kcal": n} for f, o, n in rows[:15]]}
+    report["values_not_known"] = {k: [f["id"] for f in foods if f["per100g"][k] is None] for k in KEYS}
     print(json.dumps(report, indent=1))
     doc["note"] = (f"{report['from_usda_record']} foods have per-100 g values copied from USDA FoodData Central "
                    f"(verified: true); {report['from_recipe']} are calculated from data/recipes.json with USDA "

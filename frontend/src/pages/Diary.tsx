@@ -5,7 +5,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 import FoodThumb from "../components/FoodThumb";
 import NutritionSource from "../components/NutritionSource";
 import { useToast } from "../components/Toast";
-import { KcalRing, MacroBars } from "../components/Macros";
+import { ExtraNutrients, KcalRing, MacroBars } from "../components/Macros";
 import PortionControl from "../components/PortionControl";
 import { api, ApiError } from "../lib/api";
 import { addDays, dayLabel, longDate, today } from "../lib/dates";
@@ -140,6 +140,7 @@ export default function Diary() {
         <section className="day-summary" aria-label="Day summary">
           <KcalRing value={day?.totals.kcal ?? 0} target={targets?.kcal ?? null} />
           <MacroBars totals={day?.totals ?? { kcal: 0, protein: 0, carbs: 0, fat: 0, fibre: 0 }} targets={targets} />
+          {day && <ExtraNutrients n={day.totals} notKnown={day.not_known} />}
           {!targets && <p className="xs muted">No calorie target. <Link to="/profile">Profile</Link> lets you set one up or keep logging only.</p>}
         </section>
 

@@ -1,7 +1,9 @@
 """Pure nutrition maths (no I/O) - easy to unit test and to explain."""
 from __future__ import annotations
 
-NUTRIENTS = ("kcal", "protein", "carbs", "fat", "fibre")
+NUTRIENTS = ("kcal", "protein", "carbs", "fat", "fibre")   # these have a daily target
+EXTRA = ("sugar", "satfat")   # shown without a target: total sugars and saturated fat
+ALL_NUTRIENTS = NUTRIENTS + EXTRA
 
 ACTIVITY = {
     "sedentary": (1.2, "desk job, little exercise"),
@@ -37,8 +39,9 @@ def grams_for(food: dict, serving_label: str, quantity: float) -> float | None:
 
 
 def nutrients_for(food: dict, grams: float) -> dict:
-    f = grams / 100.0
-    return {k: round(food["per100g"][k] * f, 1) for k in NUTRIENTS}
+    """A value nobody knows stays None. It must never turn into 0."""
+    per100g = food["per100g"]
+    return {k: None if per100g.get(k) is None else round(per100g[k] * grams / 100.0, 1) for k in ALL_NUTRIENTS}
 
 
 def portion_nutrients(food: dict, serving_label: str, quantity: float, size: str = "medium") -> dict:
@@ -47,9 +50,9 @@ def portion_nutrients(food: dict, serving_label: str, quantity: float, size: str
     if serving_label != "gram":
         quantity = quantity * SIZE_FACTOR[size]
     if food.get("custom") and serving_label != "gram":
-        return {k: None if v is None else round(v * quantity, 1) for k, v in food["per_serving"].items()}
-    f = grams_for(food, serving_label, quantity) / 100.0
-    return {k: None if food["per100g"][k] is None else round(food["per100g"][k] * f, 1) for k in NUTRIENTS}
+        own = food["per_serving"]
+        return {k: None if own.get(k) is None else round(own[k] * quantity, 1) for k in ALL_NUTRIENTS}
+    return nutrients_for(food, grams_for(food, serving_label, quantity))
 
 
 def bmr_mifflin(sex: str, weight_kg: float, height_cm: float, age: int) -> float:

@@ -1,10 +1,15 @@
-import type { Food, MaybeNutrients, MealType, NutrientKey, Size } from "./types";
+import type { ExtraKey, Food, MaybeNutrients, MealType, NutrientKey, Size } from "./types";
 
 export const MACROS: { key: Exclude<NutrientKey, "kcal">; label: string; unit: string }[] = [
   { key: "protein", label: "Protein", unit: "g" },
   { key: "carbs", label: "Carbs", unit: "g" },
   { key: "fat", label: "Fat", unit: "g" },
   { key: "fibre", label: "Fibre", unit: "g" },
+];
+
+export const EXTRAS: { key: ExtraKey; label: string }[] = [
+  { key: "sugar", label: "Sugar" },
+  { key: "satfat", label: "Saturated fat" },
 ];
 
 export const MEAL_TYPES: { key: MealType; label: string }[] = [
@@ -31,8 +36,9 @@ export function nutrientsFor(food: Food, p: Portion): MaybeNutrients {
   const own = food.custom && p.serving !== "gram";
   const base = own ? food.per_serving! : food.per100g!;
   const f = own ? p.qty * SIZE_FACTOR[p.size] : (gramsFor(food, p) ?? 0) / 100;
-  const v = (x: number | null) => (x === null ? null : r1(x * f));
-  return { kcal: v(base.kcal)!, protein: v(base.protein), carbs: v(base.carbs), fat: v(base.fat), fibre: v(base.fibre) };
+  const v = (x: number | null | undefined) => (x == null ? null : r1(x * f));
+  return { kcal: v(base.kcal)!, protein: v(base.protein), carbs: v(base.carbs), fat: v(base.fat), fibre: v(base.fibre),
+    sugar: v(base.sugar), satfat: v(base.satfat) };
 }
 
 /** Calories if the portion is 25% lighter or heavier than listed. Serving weights are estimates, so we

@@ -222,8 +222,8 @@
    "usda_description": "Oranges, raw, all commercial varieties"
   },
   "paneer": {
-   "fdc_id": 2705740,
-   "usda_description": "Cheese, paneer"
+   "fdc_id": 172223,
+   "usda_description": "Cheese, fresh, queso fresco"
   },
   "papaya": {
    "fdc_id": 169926,
@@ -1165,6 +1165,13 @@
     "oil": 14.0,
     "bread-roll": 45.0
    }
+  },
+  "paneer": {
+   "ingredients_g": {
+    "paneer": 100
+   },
+   "cooked_weight_g": 100,
+   "note": "Values of queso fresco, a similar fresh cheese pressed from milk. USDA's own paneer record is not used: it lists 22.5 g carbohydrate per 100 g, more than four times as much as the milk itself."
   }
  }
 }

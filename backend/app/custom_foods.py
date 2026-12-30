@@ -13,7 +13,7 @@ from .db import get_db
 from .demo import writer
 from .foods import get_food
 from .security import current_user
-from .services.nutrition import NUTRIENTS
+from .services.nutrition import ALL_NUTRIENTS
 
 router = APIRouter(prefix="/api/custom-foods", tags=["custom foods"])
 PREFIX = "custom-"
@@ -28,6 +28,8 @@ class CustomFoodIn(BaseModel):
     carbs: float | None = Field(default=None, ge=0, le=1000)
     fat: float | None = Field(default=None, ge=0, le=500)
     fibre: float | None = Field(default=None, ge=0, le=200)
+    sugar: float | None = Field(default=None, ge=0, le=1000)
+    satfat: float | None = Field(default=None, ge=0, le=500)
     grams: float | None = Field(default=None, gt=0, le=3000)
 
     @field_validator("name", "serving_label")
@@ -51,9 +53,9 @@ def public_custom(d: dict) -> dict:
     per100g = None
     if d.get("grams"):
         servings.append({"label": "gram", "grams": 1.0})
-        per100g = {k: None if d.get(k) is None else round(d[k] * 100 / d["grams"], 2) for k in NUTRIENTS}
+        per100g = {k: None if d.get(k) is None else round(d[k] * 100 / d["grams"], 2) for k in ALL_NUTRIENTS}
     return {"id": f"{PREFIX}{d['_id']}", "name": d["name"], "cuisine": "custom", "category": "your food",
-            "per100g": per100g, "per_serving": {k: d.get(k) for k in NUTRIENTS}, "servings": servings, "aliases": [],
+            "per100g": per100g, "per_serving": {k: d.get(k) for k in ALL_NUTRIENTS}, "servings": servings, "aliases": [],
             "source": "Typed in by you", "verified": False, "custom": True, "servings_source": "you"}
 
 

@@ -11,7 +11,8 @@ def test_missing_values_stay_unknown(client, new_user):
     f = make(client, new_user, protein=5).json()
     assert f["verified"] is False and f["source"] == "Typed in by you" and f["per100g"] is None
     m = log(client, new_user, f["id"]).json()
-    assert m["nutrients"] == {"kcal": 260, "protein": 10, "carbs": None, "fat": None, "fibre": None}
+    assert m["nutrients"] == {"kcal": 260, "protein": 10, "carbs": None, "fat": None, "fibre": None,
+                              "sugar": None, "satfat": None}
     assert m["grams"] is None
     day = client.get("/api/meals", params={"date": "2026-03-10"}, headers=new_user).json()
     assert day["totals"]["kcal"] == 260 and day["totals"]["carbs"] == 0

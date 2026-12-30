@@ -20,7 +20,7 @@ describe("portions", () => {
   });
   it("keeps unknown values unknown for the user's own food", () => {
     const q = p({ serving: "1 katori" });
-    expect(nutrientsFor(own, q)).toEqual({ kcal: 260, protein: 10, carbs: null, fat: null, fibre: null });
+    expect(nutrientsFor(own, q)).toEqual({ kcal: 260, protein: 10, carbs: null, fat: null, fibre: null, sugar: null, satfat: null });
     expect(gramsFor(own, q)).toBeNull();
     expect(portionText("1 katori", 2, null)).toBe("2 × 1 katori");
   });

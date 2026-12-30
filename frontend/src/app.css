@@ -67,6 +67,11 @@
 .rm dt { font-size: 12px; color: var(--ink-2); }
 .rm dd { margin: 0; font-size: 18px; font-weight: 600; }
 .rm dd small { font-size: 12px; font-weight: 500; color: var(--ink-3); }
+.extras { display: flex; flex-wrap: wrap; gap: var(--s1, 4px) var(--s4); margin: 0; grid-column: 1 / -1; width: 100%; }
+.extras > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.extras dt { color: var(--ink-2); }
+.extras dd { margin: 0; font-weight: 600; }
+.extras dd.xs { flex-basis: 100%; font-weight: 400; }
 .rm-protein { border-color: var(--protein); }
 .rm-carbs { border-color: var(--carbs); }
 .rm-fat { border-color: var(--fat); }
