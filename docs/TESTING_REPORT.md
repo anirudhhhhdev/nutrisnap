@@ -37,8 +37,19 @@ Build machine, 2 CPU threads ([file](../experiments/results/2026-12-30_performan
 | One photo, also looking for other dishes | 172 ms |
 | Peak memory of the recognition part | 240 MB (Render's free limit is 512 MB for the whole API) |
 
+## Live site (30 December 2026, after the release)
+
+| Check | Result |
+|---|---|
+| Health, demo login | `ok`; login 2.0 s |
+| Photo (pizza), also looking for other dishes | right, 99%; 3.5 to 3.9 s (6 requests) |
+| Photo without that search | right, 99%; 1.1 to 1.2 s (6 requests) |
+| Save, edit and delete a meal | worked; the meal was gone afterwards |
+| Diary without a login | refused (401) |
+| All pages in a browser, desktop; diary on a phone width | no errors, nothing cut off |
+| GitHub's browser test on `main` | passed |
+
 ## Not tested
 
-- The new version on the live site, and the speed there. The live API is down.
+- Photos of many different dishes on the live site; one pizza photo was used there.
 - Photos from real users, and calories against weighed meals.
-- GitHub's own browser test runs only on `main`, so it was skipped for this branch.

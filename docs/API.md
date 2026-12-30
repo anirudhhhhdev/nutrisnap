@@ -54,7 +54,7 @@ Every error, including unknown URLs, has the same JSON shape:
 | GET | `/api/photos/{id}` | Your own thumbnail, until it expires |
 | GET / DELETE | `/api/corrections` | What personalisation has learned from you; forget it |
 
-`/api/recognize` returns `candidates` (five foods with `probability`), `decision` (`confident`, `uncertain` or
+`/api/recognize` returns `candidates` (five foods with `confidence`), `decision` (`confident`, `uncertain` or
 `not_food`), `confidence`, `abstain_below`, `food_score`, `also_detected` (other dishes, each with the `box` where it was
 seen), `quality_warnings`, `personalized` and `photo_id`.
 

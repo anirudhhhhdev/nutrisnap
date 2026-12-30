@@ -1,5 +1,5 @@
-# Status (28 December 2026)
+# Status (30 December 2026)
 
-STATUS: IN PROGRESS (built; waiting for the owner and the live deployment)
-PRODUCTION VERIFIED: NO. The live app still runs the old version from `main`.
-REMAINING BLOCKERS: see BLOCKERS.md
+STATUS: COMPLETED
+PRODUCTION VERIFIED: YES (docs/TESTING_REPORT.md, "Live site")
+REMAINING BLOCKERS: none for the app; optional points for the owner in BLOCKERS.md
