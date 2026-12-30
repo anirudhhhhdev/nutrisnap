@@ -7,4 +7,6 @@
 - Photos are stored for 24 hours only.
 - The model is trained only on openly licensed photos. The research sets are used only for testing (B8, waiting for the owner's confirmation).
 - A dish without its own USDA record is calculated from a written recipe with USDA ingredient values and shown as approximate, never as verified.
+- Paneer uses USDA's queso fresco record, because USDA's own paneer record (22.5 g carbohydrate) can't be right for a fresh cheese.
+- A value USDA doesn't have is "not known", never 0, unless it could change the dish by at most 0.5 g per 100 g.
 - Hints for other dishes on a plate stay strict: a lower limit found a few more dishes but showed wrong hints on many single-dish photos.

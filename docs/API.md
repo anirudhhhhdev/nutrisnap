@@ -67,7 +67,7 @@ seen), `quality_warnings`, `personalized` and `photo_id`.
 | GET / POST | `/api/custom-foods` | Your own foods |
 | DELETE | `/api/custom-foods/{id}` | Remove one (meals already logged keep their numbers) |
 | POST | `/api/meals` | Log a food. The server works out the nutrients |
-| GET | `/api/meals?date=` | One day, grouped by meal |
+| GET | `/api/meals?date=` | One day, grouped by meal. `not_known` counts the meals without a value for a nutrient |
 | GET | `/api/meals/history?limit=&before=` | Older meals, page by page |
 | GET | `/api/meals/usual?food_id=` | The portion you usually log for this food |
 | PATCH / DELETE | `/api/meals/{id}` | Edit or delete |

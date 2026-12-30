@@ -44,11 +44,44 @@ top-1 52.8% → 49.1%, top-5 85.2% → **81.5%** of 108 dishes (also worse, by f
 **Browser resize (B6):** for 79 photos shrunk by the app's own code in Chromium, the top answer changed for 10% of them. Top-1 was 59.5% for the originals and 65.8% after
 shrinking, so shrinking changes some answers but shows no loss. The files went from 265 to 97 KB (median).
 
-**Nutrition (B5, B2)** (`backend/data/usda_verification.json`): 97 foods copy a USDA record and 92 are calculated from a recipe. The old hand-written
+**Nutrition (B5, B2)** (`backend/data/usda_verification.json`): 96 foods copy a USDA record and 93 are calculated from a recipe. The old hand-written
 numbers differed by 10% (median) from the USDA records and by 12% from the recipes; the largest gaps were dal baati (380 → 212 kcal per 100 g, now with its dal), mutton curry (190 → 113) and poha (130 → 203).
 78 of 260 serving weights come from USDA portion tables.
 
-Files: `experiments/results/2026-12-28_*`.
+**Precision, recall and F1** ([files](../experiments/results/2026-12-30_class-report/)). Precision: of all photos called "idli", how many are idli.
+Recall: of all idli photos, how many are called "idli". F1 combines both. "Macro" means every dish counts the same.
+
+| Test set | Accuracy | Macro precision | Macro recall | Macro F1 |
+|---|---|---|---|---|
+| Licensed (516 photos, 68 dishes) | 61.2% | 0.750 | 0.612 | 0.646 |
+| Research (2,461 photos, 45 dishes) | 78.1% | 0.894 | 0.783 | 0.829 |
+
+Licensed set, dishes with at least 10 photos. Weakest: shawarma 0.17, dal 0.27, aloo paratha 0.46. Best: chole bhature 0.95, burger 0.95, hot dog 0.92.
+Most dishes have fewer than 10 test photos, so single values are rough.
+
+![Confusion matrix](../experiments/results/2026-12-30_class-report/licensed_test_confusion.png)
+
+**Damaged photos** ([file](../experiments/results/2026-12-30_robustness/metrics.json)), the same 516 photos:
+
+| Photo | Top-1 | Top-5 | Names a dish | Right when it does | Warns about the photo |
+|---|---|---|---|---|---|
+| Original | 61.2% | 87.4% | 43.2% | 86.1% | 0% |
+| Light blur | 55.4% | 82.2% | 37.4% | 87.1% | 1% |
+| Blur | 29.3% | 49.4% | 14.0% | 79.2% | 99% |
+| Strong blur | 6.0% | 13.4% | 2.3% | 50.0% (12 photos) | 100% |
+| Dark | 51.9% | 80.2% | 32.6% | 84.5% | 83% |
+| Overexposed | 41.1% | 64.3% | 21.9% | 79.7% | 5% |
+| Noise | 48.8% | 77.1% | 29.8% | 85.1% | 0% |
+| Strong JPEG compression | 41.7% | 68.2% | 21.5% | 74.8% | 0% |
+| 64 pixels | 38.6% | 64.3% | 20.5% | 84.0% | 58% |
+| Turned by 90° | 55.2% | 82.0% | 36.8% | 83.2% | 0% |
+
+The app gets careful when a photo is bad, which is what it should do. Weak point: it rarely warns about overexposed photos.
+
+**Not food, same run.** False acceptance (a non-food photo gets a dish name): **0 of 88 photos** and 0 of 37 blank, noise, text and screenshot images.
+Six of the 88 got "not sure" instead of "not food". False rejection (a food photo is called "not food"): 0.8%.
+
+Files: `experiments/results/2026-12-28_*` and `2026-12-30_*`.
 
 ## Earlier model and history
 

@@ -1,1 +1,1 @@
-Start with [project/CLAUDE.md](project/CLAUDE.md) (rules and checks) and [project/SESSION_HANDOFF.md](project/SESSION_HANDOFF.md) (where the work stands).
+Start with [NUTRISNAP_PROGRESS.md](NUTRISNAP_PROGRESS.md) (where the work stands), [PROJECT_AUDIT.md](PROJECT_AUDIT.md) and [project/CLAUDE.md](project/CLAUDE.md) (rules and checks).

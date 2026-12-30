@@ -42,7 +42,7 @@ The photo gives only the **name of the dish**. The amount always comes from you.
 The model runs with ONNX Runtime on a normal processor. The image part is stored with 8-bit instead of 32-bit numbers
 (*int8 quantisation*). On the build machine a photo took 19.0 ms instead of 56 ms
 ([report](../experiments/reports/2026-11-26_vision-hotfix.md)). On Render's much slower free server the original model took about 4.5 s per photo
-([measured in September](RESULTS.md)); the current one has not been measured there yet.
+([measured in September](MODEL_EVALUATION.md)); the current one has not been measured there yet.
 The text part is needed only once, when the app is built; its result is saved.
 
 ### The int8 incident
@@ -62,9 +62,14 @@ measured on a new processor.
 
 *Two rotis:* 80 g × 299 kcal ÷ 100 = 239 kcal. "Small" and "large" mean 25% less and more; that is a rule of thumb.
 
-**Where the values come from:** 97 of the 189 foods copy a USDA record. For the other 92 there is no USDA record of the same dish, so
+**Where the values come from:** 96 of the 189 foods copy a USDA record. For the other 93 there is no usable USDA record of the same dish, so
 they are calculated from a typical recipe in [recipes.json](../backend/data/recipes.json): add up the USDA values of the raw ingredients and divide by the
 cooked weight. The app marks them as approximate and shows the recipe. 78 of 260 serving weights come from USDA tables; the rest, such as 150 g for a katori, are estimates.
+
+**Unknown values:** USDA has no sugar value for a few ingredients, such as toor dal. Then the dish shows "–". Writing 0 would be a lie.
+
+**Even a good source can be wrong:** USDA's paneer record lists 22.5 g carbohydrate per 100 g. Milk has 4.8 g, and most of it drains off with the whey.
+So the app uses queso fresco, a similar fresh cheese, and says so.
 
 **Daily target:** the Mifflin-St Jeor formula gives the energy used at rest: `10 × kg + 6.25 × cm − 5 × age + 5` for men,
 `− 161` for women, `− 78` (the middle) if you prefer not to say. It is multiplied by activity (1.2 to 1.9), then −500 kcal to lose
@@ -101,7 +106,7 @@ are only for the final score.
 ## 6. Known weaknesses
 
 - The portion is your choice, so calories are only as good as that choice.
-- 92 foods use a typical recipe and most serving weights are estimates.
+- 93 foods use a typical recipe and most serving weights are estimates.
 - About half of the foods have no accuracy test, and many others only a few photos.
 - A dish outside the 189 is pushed onto the nearest one, or the app says "not sure".
 - Similar dishes are confused, for example shawarma with burrito and dal with rasam.

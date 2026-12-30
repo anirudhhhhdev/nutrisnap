@@ -1,6 +1,6 @@
 # Working on NutriSnap
 
-Read first: SESSION_HANDOFF.md, then TASK_TRACKER.md, BLOCKERS.md and `git log`. Check the real state before trusting these notes.
+Read first: ../NUTRISNAP_PROGRESS.md and ../PROJECT_AUDIT.md, then TASK_TRACKER.md, BLOCKERS.md and `git log`. Check the real state before trusting these notes.
 
 Rules from the owner:
 - Never invent or estimate a metric or a nutrition value. README numbers come from scripts whose output is in `experiments/results/`.

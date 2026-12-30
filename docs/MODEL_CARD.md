@@ -38,17 +38,19 @@ The same information is served at `GET /api/model` and shown on the app's **Mode
 - **Hand-picked Commons photos (79):** 86.1% / 98.7%. ±4 points is noise.
 - **Not food:** 93.2% of 88 non-food test photos caught; 0.8% of 516 food photos wrongly refused.
 - **Thali photos (51, 130 dishes):** the suggestions contain 20.8% of the dishes. With one dish marked: top-1 49.1%, top-5 81.5% (108 dishes).
+- **Per dish:** macro precision 0.75, recall 0.61, F1 0.65 (licensed); 0.89, 0.78, 0.83 (research).
+- **Blurred photos** (1.5% of the short side): top-1 29.3%, but the app names a dish for only 14% of them.
 - **Browser resize:** on 79 photos the top answer changed for 10%; top-1 was 59.5% for the originals and 65.8% after shrinking.
 - **Latency, vision model:** about 20 ms per image on the build machine. Not measured on Render's CPUs. Peak RSS 243 MB (measured in November).
 
-Files: `experiments/results/2026-12-28_*`.
+Files: `experiments/results/2026-12-28_*` and `2026-12-30_*`.
 
 ## Intended use and limits
 
 - Intended for logging personal meals, with a human confirming every entry. It is not for medical or dietary decisions.
 - The list is closed: anything not among the 189 foods is forced onto the nearest one.
 - It classifies the whole photo. A thali or mixed plate gets one label, plus a crop hint.
-- Portion size is not estimated. Nutrition values are copied from USDA records for 97 foods and **calculated from a typical recipe** for 92.
+- Portion size is not estimated. Nutrition values are copied from USDA records for 96 foods and **calculated from a typical recipe** for 93.
 - It was trained and evaluated on web and restaurant photos. It has not been evaluated on real users' phone photos (**Dataset required before evaluation**).
 - Known confusions: shawarma → burrito, paneer curries → sarson saag, butter chicken → chicken curry, dal → rasam, nachos → potato chips.
 - Privacy: stored per user are a 480 px thumbnail (EXIF dropped; deleted after 24 h if not logged) and the 512-d embedding. Embeddings of corrected photos are kept for personalisation until the user deletes them (`DELETE /api/corrections`).

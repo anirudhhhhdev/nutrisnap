@@ -14,7 +14,7 @@
 | B2 Portions | Done | 78 of 260 serving weights from USDA, the rest marked as estimates |
 | B3 Several dishes | Done, measured | Weak without marking a dish: 21% of dishes found |
 | B4 Paneer bhurji | Done | Only 2 test photos, so its accuracy is unknown |
-| B5 Source for every food | Done | 97 USDA records, 92 recipes with USDA ingredient values |
+| B5 Source for every food | Done | 96 USDA records, 93 recipes with USDA ingredient values |
 | B6 Speed | Resize built | Shrinking checked (no loss on 79 photos). Live time can only be measured after the API is back |
 | B8 Licence of the training photos | Measured and built on the branch | The owner confirms the licensed model before the merge |
 | B9 Not-food check | Done | 314 photos, 93% caught |

@@ -74,7 +74,7 @@ experiments/           run.py, bench_latency.py, configs/, results/<run>/, repor
 frontend/src/          pages/, components/, lib/ (+ *.test.tsx)
 e2e/                   test_e2e.py, run_e2e.sh
 data/README.md         dataset sources, licences, hashes
-docs/                  HOW_IT_WORKS, ARCHITECTURE, RESULTS, API, DEPLOYMENT, DATASET, MODEL_CARD, COMPARISON, CLIP, AUDIT, screenshots/
+docs/                  HOW_IT_WORKS, PROJECT_ARCHITECTURE, TECHNICAL_DOCUMENTATION, MODEL_EVALUATION, TESTING_REPORT, API, DEPLOYMENT, DATASET, MODEL_CARD, COMPARISON, CLIP, AUDIT, screenshots/
 ```
 
 ## Environment Variables
