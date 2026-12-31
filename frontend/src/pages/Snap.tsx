@@ -41,7 +41,7 @@ export default function Snap() {
   // the whole photo stays here while the user logs several dishes from it
   const [source, setSource] = useState<{ file: File; url: string; hints: Recognition["also_detected"] } | null>(null);
   const [picking, setPicking] = useState(false);
-  const [mealType, setMealType] = useState<MealType>(presetMeal ?? mealTypeForHour(new Date().getHours()));
+  const [mealType, setMealType] = useState<MealType>(() => presetMeal ?? mealTypeForHour(new Date().getHours()));
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState<Meal | null>(null);
   const [webcam, setWebcam] = useState(false);

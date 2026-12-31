@@ -12,6 +12,9 @@ updates:
       # these change the quantised model file: upgrade by hand and re-fit (docs/DEPLOYMENT.md)
       - dependency-name: onnx
       - dependency-name: onnxruntime
+      # 1.0 removed Tokenizer.encode, which clip_model.py needs
+      - dependency-name: tokenizers
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
