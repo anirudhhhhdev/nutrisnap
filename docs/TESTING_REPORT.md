@@ -44,6 +44,7 @@ Build machine, 2 CPU threads ([file](../experiments/results/2026-12-30_performan
 | Health, demo login | `ok`; login 2.0 s |
 | Photo (pizza), also looking for other dishes | right, 99%; 3.5 to 3.9 s (6 requests) |
 | Photo without that search | right, 99%; 1.1 to 1.2 s (6 requests) |
+| First visit after about 15 quiet minutes (one measurement) | 28 s until the API answers, because Render's free server sleeps; then 0.7 s |
 | Save, edit and delete a meal | worked; the meal was gone afterwards |
 | Diary without a login | refused (401) |
 | All pages in a browser, desktop; diary on a phone width | no errors, nothing cut off |
