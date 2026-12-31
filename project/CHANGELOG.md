@@ -2,6 +2,8 @@
 
 One commit per item; `git log main..cleanup-2026-12` is the full list.
 
+- 31 December: library updates released (pull request #9) and tested live; `tokenizers` stays at 0.23, because 1.0 breaks recognition
+- 31 December: sign-in was down for part of the evening: the password in Atlas had been changed but not in Render. Repaired by the owner
 - 30 December: **released** (pull request #3) and tested live
 - 30 December: database login repaired by the owner; the image build now fails if the model can't load (the old version broke when `tokenizers` 1.0 came out)
 - 30 December: sugar and saturated fat, unknown values, paneer corrected, F1 per dish, damaged-photo test, tablet check, new documents

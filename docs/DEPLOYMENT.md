@@ -21,6 +21,8 @@ to one origin and no CORS preflight is needed. No `localhost` URL is used in pro
    Password** and copy it. Under *Database User Privileges* choose **Specific Privileges** → Add →
    role `readWrite`, database `nutrisnap`, collection empty → Add User. This user can't touch other
    databases, create users or change the cluster, so a leaked password does less damage.
+   **Changing the password later:** change it in Atlas, click **Update User**, then put the same password into
+   `MONGO_URI` on Render and click **Save and deploy**. With only one of the two changed, sign-in stops working.
 3. Network Access → allow `0.0.0.0/0`. **This lets any computer try to log in**; only the password
    protects the data. The restricted user and the long random password above are what make it acceptable.
    Allow only Render's outbound addresses instead if your Render plan shows fixed ones (service → Connect → Outbound).
