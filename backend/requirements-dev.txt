@@ -72,7 +72,7 @@ email-validator==2.4.0
     #   -c requirements-ml.txt
     #   -c requirements.txt
     #   pydantic
-fastapi==0.169.0
+fastapi==0.170.1
     # via
     #   -c requirements-ml.txt
     #   -c requirements.txt
