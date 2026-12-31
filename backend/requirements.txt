@@ -28,7 +28,7 @@ dnspython==2.9.2
     #   pymongo
 email-validator==2.4.0
     # via pydantic
-fastapi==0.169.0
+fastapi==0.170.1
     # via -r requirements.in
 filelock==4.7.0
     # via huggingface-hub
