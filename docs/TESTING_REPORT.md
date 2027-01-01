@@ -51,7 +51,7 @@ Build machine, 2 CPU threads ([file](../experiments/results/2026-12-30_performan
 | GitHub's browser test on `main` | passed |
 
 After the library updates (31 December 2026) the same checks passed again: login 2.2 s, pizza right with 99% in 3.8 s (2 requests), meal saved,
-edited and deleted, all pages without errors.
+edited and deleted, all pages without errors. The same checks passed after the update of 1 January 2027.
 
 ## Not tested
 

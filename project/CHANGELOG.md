@@ -2,6 +2,8 @@
 
 One commit per item; `git log main..cleanup-2026-12` is the full list.
 
+- 1 January: `fastapi` 0.170.1, fonts and `oxlint` 1.100 released (pull request #13) and tested live
+- 1 January: sign-in was down again after a password change in Atlas; the API now has its own restricted database user
 - 31 December: library updates released (pull request #9) and tested live; `tokenizers` stays at 0.23, because 1.0 breaks recognition
 - 31 December: sign-in was down for part of the evening: the password in Atlas had been changed but not in Render. Repaired by the owner
 - 30 December: **released** (pull request #3) and tested live
