@@ -1,9 +1,9 @@
-# Progress (31 December 2026)
+# Progress (1 January 2027)
 
 **Start of a session:** read this file and [PROJECT_AUDIT.md](PROJECT_AUDIT.md), check `git status` and the real state, then continue at "Next".
 
-- **Stage:** released on 30 December 2026, library updates released on 31 December, both tested on the live site.
-- **Branch:** pull requests #3 and #9 are merged into `main`. New work goes on `cleanup-2026-12` and needs a new pull request.
+- **Stage:** released on 30 December 2026, library updates released on 31 December and 1 January, all tested on the live site.
+- **Branch:** pull requests #3, #9 and #13 are merged into `main`. New work goes on `cleanup-2026-12` and needs a new pull request.
 - **Architecture:** React on Vercel → FastAPI on Render → MongoDB Atlas; CLIP plus a classifier trained here ([details](docs/PROJECT_ARCHITECTURE.md)).
 
 **Completed last:** sugar and saturated fat, "not known" instead of 0, paneer values corrected, F1 per dish and confusion matrix, test with damaged and
